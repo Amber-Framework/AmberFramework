@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom creatures | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details open><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html" aria-current="page">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Creatures and characters</p><article><h1 id="custom-creatures">Custom creatures</h1>
+<p>Finished project: <code>ModSource/GiantAphid</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>A mod can add a creature with its own name, health, size and model, and give it a habitat where it lives. The example <code>ModSource/GiantAphid</code> adds the Giant Aphid. It is twice the size of an aphid, has 120 health and wears a hat and glasses. Three of them live east of the Snackbar</p>
+<p>The creature gets a class of its own when the mod is built, a child of the class of the game creature it is based on. Its habitat is one of the game's encounters, the same thing that keeps the game's own creatures in their places. The game handles both like its own content. It saves the creatures, keeps a killed one dead and brings new ones after the respawn time</p>
+<p><a class="image-link" href="assets/images/compare/new-creature-both.jpg" target="_blank" rel="noopener" aria-label="Open The Giant Aphid next to a game aphid"><img alt="The Giant Aphid next to a game aphid" src="assets/images/compare/new-creature-both.jpg" /></a></p>
+<p><a class="image-link" href="assets/images/compare/new-creature.jpg" target="_blank" rel="noopener" aria-label="Open The Giant Aphid&#x27;s name and health bar in the game"><img alt="The Giant Aphid's name and health bar in the game" src="assets/images/compare/new-creature.jpg" /></a></p>
+<p>The name comes from the mod's language files (<a href="tutorial-localization.html">Text and translations</a>)</p>
+<p>The <a href="native-creature-fields.html">native creature-row fields</a> cover placement, taming, pet and mount metadata. Health, movement and behavior belong to the creature's class and components described below</p>
+<h2 id="1-the-creature">1. The creature</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GiantAphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">creatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;aphid.name&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">wanderRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">loot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AphidMeat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;/Game/Mods/GiantAphid/Habitats/L_Habitats&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The creature's row name. The framework adds the namespace (<code>GiantAphid_Aphid</code>)</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>The game creature it is based on, a row of <code>Table_CharacterData</code>, for example <code>Aphid</code>, <code>Weevil</code> or <code>Spider_Wolf</code>. Its behaviour and attacks are used</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>The <code>creature</code> entry of <code>SourceArt/assets.json</code> that makes its class, see the next section</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>Instead of <code>model</code>, a Blueprint class of the mod's own, a child of a game creature's class</td>
+</tr>
+<tr>
+<td><code>displayName</code></td>
+<td>The name, a key of the mod's language files</td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td>Health</td>
+</tr>
+<tr>
+<td><code>wanderRange</code>, <code>loot</code></td>
+<td>How far it roams and what it drops, see section 5</td>
+</tr>
+</tbody>
+</table>
+<p><code>levels</code> loads the level with the creature's habitat, see section 4</p>
+<h2 id="2-its-class">2. Its class</h2>
+<p>The <code>creature</code> entry of <code>SourceArt/assets.json</code> makes the class <code>Creatures/BP_GiantAphid_Aphid</code> and its AI class <code>Creatures/BP_GiantAphid_AphidAI</code>. The mod's id in the name keeps them apart from the game's <code>BP_Aphid</code> and from other mods' classes</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;creature&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_GiantAphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;scale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;materials&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;M_MagicHat&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials/MI_GiantAphid_Hat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;M_CoolGlasses&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials/MI_GiantAphid_Glasses&quot;</span><span class="p">}}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The class name, and the name <code>model</code> and habitats use</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>The game creature whose class it derives from</td>
+</tr>
+<tr>
+<td><code>skeletal</code></td>
+<td>The creature's model, a <code>skeletalmesh</code> entry of the mod</td>
+</tr>
+<tr>
+<td><code>materials</code></td>
+<td>Materials by slot name, <code>material</code> entries of the mod or game materials. A slot named like a slot or a material of the template's model keeps the template's material</td>
+</tr>
+<tr>
+<td><code>animClass</code></td>
+<td>An animation Blueprint for a model on its own skeleton, see below</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Size as a multiple of the template's, 0.1 to 10. The model, the collision capsule and the creature's far record grow with it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-its-own-model">3. Its own model</h2>
+<p>The Giant Aphid's model is the game's aphid mesh edited in Blender, with a hat and glasses added. It stays on the aphid's skeleton, so the game's animations, hit areas and behaviour work on it</p>
+<ol>
+<li>Export the template's mesh with its textures. The mesh path is in the template's Blueprint. For the aphid it is <code>/Game/Art/Creatures/Aphid02/Mesh/SK_Aphid02</code></li>
+</ol>
+<p><code>powershell
+   python Tools/game_export.py export /Game/Art/Creatures/Aphid02/Mesh/SK_Aphid02</code></p>
+<p>It reads the game folder from <code>Tools/authoring.json</code> (<a href="authoring.html">Authoring setup</a>)</p>
+<ol start="2">
+<li>Open the mesh in Blender and save it as a <code>.blend</code> in the mod's <code>SourceArt</code>. Blender opens the <code>.glb</code> from step 1 directly. A <code>.psk</code> needs a PSK add-on</li>
+<li>Add and remove parts. Weight new parts to the game's bones. A part may use several material slots, each with its own UV map. Colors may be color attributes, which are baked into textures</li>
+<li>Do not move, turn or add bones. The game's animations set every bone, so a moved bone pulls the mesh out of shape</li>
+<li>Material slots named like the game's (<code>MI_Aphid02_Body</code>, <code>MI_Aphid02_Eye_V02</code>) keep the game's materials. New slots get their own</li>
+</ol>
+<p>Export the skinned mesh as FBX with the original bone names and reference pose. Bake any color attributes used by the hat and glasses into texture files</p>
+<p>The supplied FBX is ready for import. <code>SourceArt/assets.json</code> assigns the native skeleton and the materials for the new slots:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/Prepared/SK_GiantAphid.fbx&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_GiantAphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">   </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Creatures/Aphid02/Mesh/aphid02_Skeleton&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;fallbackMaterial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">   </span><span class="nt">&quot;physicsAsset&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;generate&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;color&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/Prepared/T_GiantAphid_Hat.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_GiantAphid_Hat&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;material&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MI_GiantAphid_Hat&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">   </span><span class="nt">&quot;parent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Grub_Armor/Textures/V01/MI_ArmorGrub_HelmMain_V01.MI_ArmorGrub_HelmMain_V01&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">   </span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Albedo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures/T_GiantAphid_Hat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Normal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures/T_Flat_N&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;RMA&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures/T_GiantAphid_Hat_RMA&quot;</span><span class="p">}}</span></span>
+<span class="code-line"><span class="p">]</span></span>
+</code></pre></div>
+<p><code>parent</code> is a game material. <code>RMA</code> holds roughness, metallic and ambient occlusion in its red, green and blue channels</p>
+<h3 id="own-skeleton-and-animations">Own skeleton and animations</h3>
+<p>The <strong>Custom Creature Rig</strong> example is in <code>ModSource/Tutorials/ChestMimic</code>. Its skeleton has a root, a body and a hinged lid. Open <code>Animation/ABP_ChestMimic</code> in Unreal to see how the creature moves. Its parent, <strong>Character Anim Instance</strong>, supplies <strong>Is Moving</strong>. A <strong>Blend Poses by Bool</strong> node uses that value to switch between <code>AS_Idle</code> and <code>AS_Hop</code>. The <strong>DefaultSlot</strong> node before <strong>Output Pose</strong> lets the bite montage take over</p>
+<p><a class="image-link" href="assets/images/chest-mimic.jpg" target="_blank" rel="noopener" aria-label="Open The Chest Mimic opening its hinged lid during the bite animation"><img alt="The Chest Mimic opening its hinged lid during the bite animation" src="assets/images/chest-mimic.jpg" /></a></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;creature&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mimic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Larva&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Mimic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;animClass&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Animation/ABP_ChestMimic.ABP_ChestMimic_C&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>Import the mesh without a <code>skeleton</code> field to create its own skeleton. Use <code>"physicsAsset": "generate"</code> for collision bodies and check their fit in the Physics Asset Editor. Each separate FBX clip names the new skeleton. The bite clip moves the root forward as the lid closes. Face the mesh and its lunge along the creature's forward axis. Enable root motion on this clip so the movement carries the creature into contact</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;animation&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AS_Snap&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Animation&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/AS_Snap.fbx&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Mimic_Skeleton&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;rootMotion&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span></span>
+</code></pre></div>
+<p>Open <code>AM_Bite</code> to edit the attack timing. Its <strong>DefaultSlot</strong> matches the AnimGraph. The native <strong>Hit Active</strong> notify state spans the closing motion. <strong>Hit Frame</strong> marks impact at 0.57 seconds. Set <strong>Use Secondary Damage Data</strong> and its index when a hit should use a secondary damage entry from the attack row</p>
+<p>Create an <strong>Attack Anim Effect</strong> data asset and assign the montage to <strong>Anim</strong>. In <code>content/mimic.lua</code>, the <a href="manifest.html#assets">assets list</a> keeps <code>DA_Bite</code> loaded. The example copies the Larva's melee <a href="manifest.html#rows">attack and ability rows</a>. The attack's <code>AttackAnim</code> points to <code>DA_Bite</code> and the ability's <code>AttackData</code> points to the new attack. The creature's <code>abilities</code> list lets its AI choose the ability, and <code>attacks</code> sets its basic combo</p>
+<p>A creature class authored directly in Unreal can use <code>class</code>. The game also needs a far record at <code>/Game/LiteData/Mods/&lt;mod&gt;/&lt;folder&gt;/LD_&lt;name&gt;</code> for <code>/Game/Mods/&lt;mod&gt;/&lt;folder&gt;/BP_&lt;name&gt;</code>. A <code>creature</code> entry creates both</p>
+<h2 id="4-its-habitat">4. Its habitat</h2>
+<p>A <code>habitat</code> entry of <code>SourceArt/assets.json</code> puts one of the game's encounters at a place. The build collects a mod's habitats in the level <code>Habitats/L_Habitats</code>, which the manifest loads with <code>levels</code></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;habitat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Snackbar&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;creature&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;at&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">-112900</span><span class="p">,</span><span class="w"> </span><span class="mi">121800</span><span class="p">,</span><span class="w"> </span><span class="mi">-2600</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;radius&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">800</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;respawnHours&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The habitat's name. The save keeps the habitat's state under it, so it should not change once players have the mod</td>
+</tr>
+<tr>
+<td><code>creature</code></td>
+<td>A <code>creature</code> entry of the mod, or a game creature's row such as <code>Weevil</code></td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>How many live there, 1 to 20. Default 3</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>The habitat's center <code>[x, y, z]</code>. The console command <code>cfwhere</code> prints your position</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>The creatures appear at random places within this distance of the center. Default 1000</td>
+</tr>
+<tr>
+<td><code>respawnHours</code></td>
+<td>Game hours until the killed ones are replaced. Default 24, as most of the game's habitats</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>Spawns only while a variable meets a condition, see <a href="tutorial-lever.html">Creature habitat controls</a></td>
+</tr>
+</tbody>
+</table>
+<p>Encounters do not spawn inside a player's base, so a habitat placed among buildings stays empty. Pick a place away from bases</p>
+<p>A habitat can also be placed by hand. Open the mod's level in Unreal and drag the game's encounter <code>/Game/_Augusta/Design/Encounters/BP_Encounter</code> into it. The authoring project has a stand-in of it after any build with a habitat entry. Each encounter placed gets its own ID, which the save uses to find it again</p>
+<h3 id="placed-once">Placed once</h3>
+<p>A <code>world</code> entry with <code>creature</code> places creatures once in each save, without a habitat. A killed one does not come back</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114980</span><span class="p">,</span><span class="w"> </span><span class="mi">121340</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2630</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>yaw</code> turns them. The creature is the mod's own or a game row</p>
+<h2 id="5-behavior-and-loot">5. Behavior and loot</h2>
+<p>The creature entry also sets how the creature behaves. The live creature reads these values from its AI class and a far one from its far record, and the framework changes both</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wanderRange</code></td>
+<td>How far it roams from where it spawned, in cm. The game's aphid has 3000</td>
+</tr>
+<tr>
+<td><code>tetherRange</code></td>
+<td>How far from where it spawned it may go, in cm. 0, which most game creatures have, means no limit</td>
+</tr>
+<tr>
+<td><code>stationary</code></td>
+<td><code>true</code> keeps it in place. The game's behavior trees check it, and some still move the creature in a fight, as the black soldier ant's does</td>
+</tr>
+<tr>
+<td><code>behavior</code></td>
+<td>What it does when nothing is around, <code>"wander"</code>, <code>"explore"</code> or <code>"none"</code></td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>A row of <code>Table_Teams</code>, for example <code>Ant_Soldier</code> or <code>Spider</code>. The team decides which creatures and players it fights, flees or ignores</td>
+</tr>
+<tr>
+<td><code>abilities</code></td>
+<td>Rows of <code>Table_Abilities</code>, the attacks its AI picks from in a fight</td>
+</tr>
+<tr>
+<td><code>attacks</code></td>
+<td>Rows of <code>CreatureAttacks</code> for its basic attack combo</td>
+</tr>
+<tr>
+<td><code>loot</code></td>
+<td><a href="manifest.html#loot">Loot rules</a> without <code>source</code>. They apply to the creature's own class</td>
+</tr>
+<tr>
+<td><code>behaviorTree</code></td>
+<td>A behavior tree its AI runs, see below</td>
+</tr>
+</tbody>
+</table>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Guard&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ant_Soldier_Black&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Guard&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ant_Soldier&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">wanderRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nv">abilities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;AntBlackSoldierMultistrike&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">loot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">drop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">}}}},</span></span>
+</code></pre></div>
+<p>An attack plays an animation montage of the creature it was made for. Abilities and attacks of the template fit its skeleton, others may not play. The game has no attack rows for aphids, so a Giant Aphid has nothing to fight with. Own attack rows are copies of game rows made with <a href="manifest.html#rows">rows</a>, named with the namespace, such as <code>MyMod_Bite</code></p>
+<p>The same keys change a game creature, see the end of this page</p>
+<h3 id="own-behavior-tree">Own behavior tree</h3>
+<p><code>behaviorTree</code> replaces the behavior tree the creature's AI runs. It takes the object path of a tree, the mod's own or one of the game's in <code>/Game/AI/Behaviors</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Guard&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ant_Soldier_Black&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Guard&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">behaviorTree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/AI/BT_Guard.BT_Guard&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<p>The game's creatures run <code>/Game/AI/Behaviors/CreatureBehavior</code>. It picks a branch by the blackboard key <code>BehaviorType</code>, which the game's AI sets to wander, flee, fight and so on, and each branch runs a smaller tree of the game such as <code>Wander</code> or <code>Flee</code>. A tree of the mod is made in Unreal</p>
+<ol>
+<li>Add the game's blackboard to <code>SourceArt/assets.json</code> and build the mod once. The authoring project then has a stand-in of it with all the game's keys</li>
+</ol>
+<p><code>json
+   {"type": "gameAsset", "path": "/Game/AI/GenericBlackboardData"}</code></p>
+<ol start="2">
+<li>Make a Behavior Tree in the mod's folder in the editor, for example <code>AI/BT_Guard</code>, with <code>GenericBlackboardData</code> as its blackboard. The game's nodes are among the editor's tasks, decorators and services, for example <code>Maine Move To</code>, <code>Set Random Destination</code>, <code>Attack</code> and <code>Play Emote</code>. A game tree such as <code>/Game/AI/Behaviors/Wander</code> runs inside yours through a Run Behavior task once it is also a <code>gameAsset</code> entry</li>
+<li>List the tree in <code>SourceArt/assets.json</code> and build the mod again</li>
+</ol>
+<p><code>json
+   {"type": "asset", "folder": "AI", "name": "BT_Guard"}</code></p>
+<p>New creatures start with the tree, and the creatures already in the world switch to it when the mod applies. The game's AI keeps setting <code>BehaviorType</code> to wander, flee, fight and so on, so a tree can pick its branches by it as <code>CreatureBehavior</code> does. Other keys, such as <code>TargetLocation</code>, are written by the tree's own tasks</p>
+<h3 id="scripts">Scripts</h3>
+<p>A script of the mod reacts to its creatures. <code>content/scripts/giant_aphid.lua</code> makes a Giant Aphid drop a honeydew each time it is hit:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onCreature</span><span class="p">(</span><span class="s2">&quot;GiantAphid_Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">creature</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">creature</span><span class="p">.</span><span class="nf">onDamaged</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">api</span><span class="p">.</span><span class="nf">drop</span><span class="p">(</span><span class="s2">&quot;Honeydew&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">creature</span><span class="p">.</span><span class="nf">location</span><span class="p">())</span></span>
+<span class="code-line"><span class="w">        </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<p>All creature functions are in <a href="scripting.html#creatures">Scripting</a></p>
+<p>A creature card comes with <code>card</code> in the entry, see <a href="tutorial-data.html#3-a-creature-card">Data menu</a></p>
+<h2 id="changing-the-games-creatures">Changing the game's creatures</h2>
+<p>The game's own creatures change through <a href="manifest.html#classes">classes</a> and their row in <code>Table_CharacterData</code>. The short form for health is <code>health</code> or <code>healthMultiplier</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">creatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Weevil&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">healthMultiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>ModSource/GameTweaks</code> gives weevils three times their health this way. The keys of section 5 work here too, except <code>loot</code>, which is a <a href="manifest.html#loot">loot rule</a> on the creature's class. Several rows can use one class and one AI class. <code>Ant_Soldier_Black</code> and <code>Ant_Soldier_Black_Wave</code> do, so a change to one reaches both. Attacks are rows of <code>CreatureAttacks</code> and change with <a href="manifest.html#patches">patches</a></p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Visit the habitat east of the Snackbar. Giant Aphids use the new model, name and health values. With Custom Creature Rig enabled, strike the Chest Mimic. It hops toward the player and lunges as its lid snaps shut</p>
+<p>Next: <a href="tutorial-mount.html">Custom mounts</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#custom-creatures">Custom creatures</a><ul>
+<li><a href="#1-the-creature">1. The creature</a></li>
+<li><a href="#2-its-class">2. Its class</a></li>
+<li><a href="#3-its-own-model">3. Its own model</a><ul>
+<li><a href="#own-skeleton-and-animations">Own skeleton and animations</a></li>
+</ul>
+</li>
+<li><a href="#4-its-habitat">4. Its habitat</a><ul>
+<li><a href="#placed-once">Placed once</a></li>
+</ul>
+</li>
+<li><a href="#5-behavior-and-loot">5. Behavior and loot</a><ul>
+<li><a href="#own-behavior-tree">Own behavior tree</a></li>
+<li><a href="#scripts">Scripts</a></li>
+</ul>
+</li>
+<li><a href="#changing-the-games-creatures">Changing the game's creatures</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

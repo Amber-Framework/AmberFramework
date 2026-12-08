@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native recipe fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html" aria-current="page">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-recipe-fields">Native recipe fields</h1>
+<p>Use these assignments in a <code>recipes</code> entry's <code>fields</code>, in <code>rows.fields</code>, or in <code>patches.set</code> targeting <code>CraftingRecipeTable</code>. <code>result</code> selects a full item row name. <code>crafts</code> selects the short name of an item declared by this mod, so use one or the other</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SapRecipe&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BowWorkbench&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Sap&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">CraftedItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Requirements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">ingredients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FiberRaw&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The <code>result</code> helper and the native <code>CraftedItem</code> handle name the same output. <a href="manifest.html#recipes">Recipe helpers</a> provide shorter forms for ingredients and station requirements</p>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MetaRecipe</code></td>
+<td><code>FMetaRecipeIdentifier</code></td>
+<td>Category and variant references for native meta recipes</td>
+<td><a href="#example-metarecipe">Example</a></td>
+</tr>
+<tr>
+<td><code>Visibility</code></td>
+<td><code>ERecipeVisibility</code> (<a href="native-values.html#erecipevisibility">values</a>)</td>
+<td>Native recipe-visibility mode</td>
+<td><code>{enum = "Visible"}</code></td>
+</tr>
+<tr>
+<td><code>bWasCut</code></td>
+<td><code>bool</code></td>
+<td>Marks the item as cut content</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>bHideInCraftingMenu</code></td>
+<td><code>bool</code></td>
+<td>Hides the recipe from the crafting screen</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bHideInTechTreeMenu</code></td>
+<td><code>bool</code></td>
+<td>Hides the recipe from the tech-tree screen</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bQuestCritical</code></td>
+<td><code>bool</code></td>
+<td>Marks the recipe as quest-critical</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>bIsBrainpowerExclusive</code></td>
+<td><code>bool</code></td>
+<td>Restricts the recipe to its brainpower path</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>CategoryTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Tab and section tag in the crafting screen</td>
+<td><code>{tag = "Recipe.Crafting.Kiln"}</code></td>
+</tr>
+<tr>
+<td><code>Requirements</code></td>
+<td><code>TArray&lt;FRecipeRequirements&gt;</code> (<a href="native-values.html#freciperequirements">members</a>)</td>
+<td>Ingredients and other recipe requirements</td>
+<td><a href="#example-requirements">Example</a></td>
+</tr>
+<tr>
+<td><code>ReplaceRecipe</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Recipe row superseded by this recipe</td>
+<td><a href="#example-replacerecipe">Example</a></td>
+</tr>
+<tr>
+<td><code>CraftedItem</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Item row produced by crafting</td>
+<td><code>{handle = {table = "/Game/Blueprints/Items/Table_AllItems.Table_AllItems", row = "Bow"}}</code></td>
+</tr>
+<tr>
+<td><code>CraftedItemCount</code></td>
+<td><code>int32</code></td>
+<td>Number of items produced per craft</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>ToolRequired</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Item required as a crafting tool</td>
+<td><code>{unreal = "()"}</code></td>
+</tr>
+<tr>
+<td><code>CraftingBuildingTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Station tag required by the recipe</td>
+<td><code>{tag = "CraftingBuilding.Kiln"}</code></td>
+</tr>
+<tr>
+<td><code>bOverridesProductionTime</code></td>
+<td><code>bool</code></td>
+<td>Uses the recipe's own production duration</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bAlwaysDropIngredientsOnDestroy</code></td>
+<td><code>bool</code></td>
+<td>Always returns ingredients when the crafted object is destroyed</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ProductionTime</code></td>
+<td><code>float</code></td>
+<td>Native production-time value</td>
+<td><code>4.0</code></td>
+</tr>
+<tr>
+<td><code>RecipeMods</code></td>
+<td><code>TArray&lt;FRecipeMod&gt;</code> (<a href="native-values.html#frecipemod">members</a>)</td>
+<td>Modifier-item and resulting-item pairs</td>
+<td><a href="#example-recipemods">Example</a></td>
+</tr>
+<tr>
+<td><code>bBurgleQuestCanCraft</code></td>
+<td><code>bool</code></td>
+<td>Allows Ranger challenges to request this recipe</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>BurgleQuestCraftRewardLevel</code></td>
+<td><code>int32</code></td>
+<td>Reward level for those crafting challenges</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>BurgleQuestMinCount</code></td>
+<td><code>int32</code></td>
+<td>Minimum requested crafting count</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>BurgleQuestMaxCount</code></td>
+<td><code>int32</code></td>
+<td>Maximum requested crafting count</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>BurgleQuestMaxCountProgress</code></td>
+<td><code>float</code></td>
+<td>Progression scaling for the maximum requested count</td>
+<td><code>5.0</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-metarecipe"></a></p>
+<h3 id="example-metarecipe">Example: MetaRecipe</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">MetaRecipe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_MetaItems.Table_MetaItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Bait&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Variant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_MetaItemsVariant.Table_MetaItemsVariant&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;T1&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-requirements"></a></p>
+<h3 id="example-requirements">Example: Requirements</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">Requirements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Web&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">bShowCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-replacerecipe"></a></p>
+<h3 id="example-replacerecipe">Example: ReplaceRecipe</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ReplaceRecipe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_CraftingRecipes.Table_CraftingRecipes&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;OmniToolMining_Tier1&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-recipemods"></a></p>
+<h3 id="example-recipemods">Example: RecipeMods</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">RecipeMods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ModItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FoodChocolate&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ResultItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SmoothieAnt+&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ModItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GumSteel&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ResultItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SmoothieAntSticky&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ModItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PumpinSeed&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ResultItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SmoothieAntBeefy&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="metarecipe-members">MetaRecipe members</h2>
+<p>The field path includes <code>MetaRecipe.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;MetaRecipe.Category&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MetaRecipe.Category</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Meta-recipe category row</td>
+<td><code>{unreal = "()"}</code></td>
+</tr>
+<tr>
+<td><code>MetaRecipe.Variant</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Meta-recipe variant row</td>
+<td><a href="#example-metarecipe-variant">Example</a></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-metarecipe-variant"></a></p>
+<h3 id="example-metarecipevariant">Example: MetaRecipe.Variant</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;MetaRecipe.Variant&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_MetaItemsVariant.Table_MetaItemsVariant&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;T1&quot;</span><span class="p">}},</span></span>
+</code></pre></div></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-item-fields.html">Native item fields</a></div><div><span>Next</span><a href="native-building-fields.html">Native building fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-recipe-fields">Native recipe fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-metarecipe">Example: MetaRecipe</a></li>
+<li><a href="#example-requirements">Example: Requirements</a></li>
+<li><a href="#example-replacerecipe">Example: ReplaceRecipe</a></li>
+<li><a href="#example-recipemods">Example: RecipeMods</a></li>
+</ul>
+</li>
+<li><a href="#metarecipe-members">MetaRecipe members</a><ul>
+<li><a href="#example-metarecipevariant">Example: MetaRecipe.Variant</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

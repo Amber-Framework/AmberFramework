@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html" aria-current="page">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li><li><a href="trouble-launcher.html">Mod manager warnings</a></li><li><a href="trouble-playing.html">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="troubleshooting">Troubleshooting</h1>
+<p>Start with two checks:</p>
+<ul>
+<li>The mod manager. A red or yellow sign on a mod shows the problem. Hover over it or click the mod</li>
+<li><code>cfstatus</code> in the game console (<code>~</code>). It prints one line per mod: <code>applied</code>, <code>waiting</code>, <code>not ready</code> or <code>turned off</code> with the reason. The same lines are in <code>ue4ss/UE4SS.log</code> in the game's <code>Binaries/Win64</code> folder</li>
+</ul>
+<p><a class="image-link" href="assets/images/launcher-missing-dependency.png" target="_blank" rel="noopener" aria-label="Open A missing dependency shown on a mod row and in its tooltip"><img alt="A missing dependency shown on a mod row and in its tooltip" src="assets/images/launcher-missing-dependency.png" /></a></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="trouble-playing.html">Playing</a></td>
+<td>Mods don't load, Mods screen changes do nothing, a removed mod's buildings are gone, multiplayer problems</td>
+</tr>
+<tr>
+<td><a href="trouble-launcher.html">Mod manager warnings</a></td>
+<td>Two mods change the same thing, a required mod is missing</td>
+</tr>
+<tr>
+<td><a href="trouble-game-data.html">Game data</a></td>
+<td>cfstatus says a row or field was not found, or says waiting</td>
+</tr>
+<tr>
+<td><a href="trouble-text.html">Text and names</a></td>
+<td>An item has no name</td>
+</tr>
+<tr>
+<td><a href="trouble-models.html">Models</a></td>
+<td>The model sits wrong in the hand, is invisible or grey</td>
+</tr>
+<tr>
+<td><a href="trouble-buildings.html">Buildings</a></td>
+<td>A building is missing from the build menu</td>
+</tr>
+<tr>
+<td><a href="trouble-scripts.html">Scripts</a></td>
+<td>A script does nothing</td>
+</tr>
+<tr>
+<td><a href="trouble-crashes.html">Crashes</a></td>
+<td>The game crashes when a mod item appears, or at start with an old pak mod</td>
+</tr>
+<tr>
+<td><a href="trouble-console.html">Console and logs</a></td>
+<td>The UE4SS window does not open</td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Next</span><a href="trouble-launcher.html">Mod manager warnings</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

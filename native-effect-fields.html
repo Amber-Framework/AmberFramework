@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native status-effect fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html" aria-current="page">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-status-effect-fields">Native status-effect fields</h1>
+<p>Use these assignments in <code>rows.fields</code> or <code>patches.set</code> targeting <code>/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects</code>. <a href="tutorial-effects.html">Status effects</a> explains applying effects and combining damage and clearing masks</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">         </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Burn&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;InfusionBurnDoT&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>ExtraData</code> selects supporting rows for effects such as team changes and <a href="manifest.html#proximity-trigger-rows">proximity triggers</a>. <code>ActivationVFX</code> and <code>DeactivationVFX</code> take <code>VisualEffect</code> assets, as in <a href="tutorial-vfx.html">Particle effects</a></p>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DisplayData</code></td>
+<td><code>FStatusEffectUIData</code></td>
+<td>Icon and localized text for the status effect</td>
+<td><a href="#example-displaydata">Example</a></td>
+</tr>
+<tr>
+<td><code>Type</code></td>
+<td><code>EStatusEffectType</code> (<a href="native-values.html#estatuseffecttype">values</a>)</td>
+<td>The attribute or behavior changed by the effect</td>
+<td><code>{enum = "Food"}</code></td>
+</tr>
+<tr>
+<td><code>Value</code></td>
+<td><code>float</code></td>
+<td>Amount or multiplier interpreted by the selected effect type</td>
+<td><code>1.1</code></td>
+</tr>
+<tr>
+<td><code>DurationType</code></td>
+<td><code>EStatusEffectDurationType</code> (<a href="native-values.html#estatuseffectdurationtype">values</a>)</td>
+<td>Lifetime mode: timed, infinite, instant or day/night</td>
+<td><code>{enum = "Instant"}</code></td>
+</tr>
+<tr>
+<td><code>Duration</code></td>
+<td><code>float</code></td>
+<td>Lifetime in seconds for a timed effect</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>Interval</code></td>
+<td><code>float</code></td>
+<td>Seconds between applications of an over-time effect</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>MaxStackCount</code></td>
+<td><code>int32</code></td>
+<td>Maximum simultaneous stacks of this effect</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>DamageTypeFlags</code></td>
+<td><code>uint32</code></td>
+<td>Damage-category mask used by attack-related modifiers</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>DamageType</code></td>
+<td><code>TSubclassOf&lt;USurvivalDamageType&gt;</code></td>
+<td>Damage class used by effects that deal damage</td>
+<td><code>"/Game/Blueprints/Attacks/DamageTypes/BP_GasDamage.BP_GasDamage_C"</code></td>
+</tr>
+<tr>
+<td><code>ApplicationTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Tags used by the effect's application checks</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"StatusEffect.Gas\")))"}</code></td>
+</tr>
+<tr>
+<td><code>EffectTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Tags carried by the active effect</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"StatusEffect.Gas\")))"}</code></td>
+</tr>
+<tr>
+<td><code>DamageSourceTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Required tags on the damage source</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Stats.Attacks\")))"}</code></td>
+</tr>
+<tr>
+<td><code>BlockingDamageSourceTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Damage-source tags that block this modifier</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"States.InCombat\")))"}</code></td>
+</tr>
+<tr>
+<td><code>DamageTargetTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Required tags on the damage target</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Buggies\")))"}</code></td>
+</tr>
+<tr>
+<td><code>BlockingDamageTargetTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Damage-target tags that block this modifier</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"States.InCombat\")))"}</code></td>
+</tr>
+<tr>
+<td><code>UniqueTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Identity tag used to distinguish an effect group</td>
+<td><code>{tag = "StatusEffect.Rest1"}</code></td>
+</tr>
+<tr>
+<td><code>BlockTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Effect tags used by the blocking check</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"StatusEffect.NormalBodyTemperature\")))"}</code></td>
+</tr>
+<tr>
+<td><code>RequiredTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Tags required by the application filter</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Stats.Player\")))"}</code></td>
+</tr>
+<tr>
+<td><code>RequiredTagsToTakeEffect</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Tags required for the active effect to contribute</td>
+<td><code>{unreal = "(GameplayTags=())"}</code></td>
+</tr>
+<tr>
+<td><code>ApplyType</code></td>
+<td><code>EStatusEffectApplyType</code> (<a href="native-values.html#estatuseffectapplytype">values</a>)</td>
+<td>Applies a modifier, an over-time change or an instant change</td>
+<td><code>{enum = "Instant"}</code></td>
+</tr>
+<tr>
+<td><code>AttackChargeType</code></td>
+<td><code>EStatusEffectAttackChargeType</code> (<a href="native-values.html#estatuseffectattackchargetype">values</a>)</td>
+<td>Selects charged, uncharged or ordinary attack handling</td>
+<td><code>{enum = "Default"}</code></td>
+</tr>
+<tr>
+<td><code>ClearFlags</code></td>
+<td><code>uint32</code></td>
+<td>Event mask that removes the effect, see the status-effect guide</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>ExtraData</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Supporting data row for the selected type, such as team or proximity-trigger data</td>
+<td><code>{handle = {table = "/Game/Blueprints/Table_Teams.Table_Teams", row = "Charmed"}}</code></td>
+</tr>
+<tr>
+<td><code>AttackItemOwner</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Item row associated with the effect's owning attack</td>
+<td><code>{unreal = "()"}</code></td>
+</tr>
+<tr>
+<td><code>SpawnedActor</code></td>
+<td><code>TSoftClassPtr&lt;ASpawnedEffectActor&gt;</code></td>
+<td>Spawned-effect actor class, such as the game's web effect</td>
+<td><code>"/Game/Blueprints/Attacks/BP_WebEffect.BP_WebEffect_C"</code></td>
+</tr>
+<tr>
+<td><code>ScreenEffectData</code></td>
+<td><code>UScreenEffectData*</code></td>
+<td>Screen-effect data asset associated with the effect</td>
+<td><code>"/Game/Art/Effects/Blueprints/DataAssets/ScreenEffects/ScreenEffect_Rage.ScreenEffect_Rage"</code></td>
+</tr>
+<tr>
+<td><code>ActivationVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td>VisualEffect asset used when the effect starts</td>
+<td><code>"/Game/Art/Effects/Blueprints/DataAssets/DA_VFX_Poison_Nova.DA_VFX_Poison_Nova"</code></td>
+</tr>
+<tr>
+<td><code>DeactivationVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td>VisualEffect asset used when the effect ends</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>ActivationSFXAttached</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td>Start sound attached to the affected actor</td>
+<td><a href="#example-activationsfxattached">Example</a></td>
+</tr>
+<tr>
+<td><code>ActivationSFXAtLocation</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td>Start sound played at the effect's location</td>
+<td><a href="#example-activationsfxatlocation">Example</a></td>
+</tr>
+<tr>
+<td><code>DeactivationSFXAttached</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td>End sound attached to the affected actor</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>DeactivationSFXAtLocation</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td>End sound played at the effect's location</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>Anim</code></td>
+<td><code>UAnimMontage*</code></td>
+<td>Animation montage associated with the effect</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>bShowInUI</code></td>
+<td><code>bool</code></td>
+<td>Shows the effect in the player's effect UI</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bIsNegativeEffectInUI</code></td>
+<td><code>bool</code></td>
+<td>Uses the harmful-effect UI treatment</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bStackInUI</code></td>
+<td><code>bool</code></td>
+<td>Shows stack information in the effect UI</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bTickWhileMounted</code></td>
+<td><code>bool</code></td>
+<td>Keeps effect ticks active while the character is mounted</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ActorSpawnParameters</code></td>
+<td><code>FStatusEffectSpawnActorParams</code></td>
+<td>Actor class and recipient settings for an actor-spawn effect</td>
+<td><code>{struct = {ActorClass = "None", bSpawnOnSelf = false, bSpawnOnOtherPlayers = false}}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-displaydata"></a></p>
+<h3 id="example-displaydata">Example: DisplayData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">DisplayData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.text&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.description&quot;</span><span class="p">}}},</span></span>
+</code></pre></div>
+<p><a id="example-activationsfxattached"></a></p>
+<h3 id="example-activationsfxattached">Example: ActivationSFXAttached</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ActivationSFXAttached</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Sfx/User_Interface/HUD_Global/Corrosion/sfx_dst_corrosion_hit_enemy_Cue1.sfx_dst_corrosion_hit_enemy_Cue1&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<p><a id="example-activationsfxatlocation"></a></p>
+<h3 id="example-activationsfxatlocation">Example: ActivationSFXAtLocation</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ActivationSFXAtLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Sfx/Creature/StinkBug/sfx_cre_stinkbug_foley_spray_fast.sfx_cre_stinkbug_foley_spray_fast&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<h2 id="displaydata-members">DisplayData members</h2>
+<p>The field path includes <code>DisplayData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;DisplayData.Icon&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/UI/Images/Perks/T_Mut_Apex.T_Mut_Apex&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DisplayData.Icon</code></td>
+<td><code>UTexture2D*</code></td>
+<td>Effect icon texture</td>
+<td><code>"/Game/UI/Images/Perks/T_Mut_Apex.T_Mut_Apex"</code></td>
+</tr>
+<tr>
+<td><code>DisplayData.Name</code></td>
+<td><code>FLocString</code></td>
+<td>Localized effect name</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>DisplayData.Description</code></td>
+<td><code>FLocString</code></td>
+<td>Localized effect description</td>
+<td><code>{text = "example.description"}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="actorspawnparameters-members">ActorSpawnParameters members</h2>
+<p>The field path includes <code>ActorSpawnParameters.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;ActorSpawnParameters.ActorClass&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ActorSpawnParameters.ActorClass</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class used by the actor-spawn operation</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>ActorSpawnParameters.bSpawnOnSelf</code></td>
+<td><code>bool</code></td>
+<td>Includes the effect owner as a spawn target</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>ActorSpawnParameters.bSpawnOnOtherPlayers</code></td>
+<td><code>bool</code></td>
+<td>Includes other players as spawn targets</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-creature-fields.html">Native creature-row fields</a></div><div><span>Next</span><a href="native-mutation-fields.html">Native mutation fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-status-effect-fields">Native status-effect fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-displaydata">Example: DisplayData</a></li>
+<li><a href="#example-activationsfxattached">Example: ActivationSFXAttached</a></li>
+<li><a href="#example-activationsfxatlocation">Example: ActivationSFXAtLocation</a></li>
+</ul>
+</li>
+<li><a href="#displaydata-members">DisplayData members</a></li>
+<li><a href="#actorspawnparameters-members">ActorSpawnParameters members</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar events | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details open><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html" aria-current="page">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">World and travel</p><article><h1 id="calendar-events">Calendar events</h1>
+<p>Finished project: <code>ModSource/Tutorials/HarvestFestival</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>This page makes Calendar Events, a mod with an event of its own every year from October 1 to November 30. While it is on, torch flames burn around a flat stone in the field east of the Snackbar, one more tune joins the grassland music and a firework goes off over the player when it starts. On the game's own Halloween half the aphids wear a weevil's colors. The example is <code>ModSource/Tutorials/HarvestFestival</code></p>
+<p>The festival at the stone:</p>
+<p><a class="image-link" href="assets/images/events-festival.jpg" target="_blank" rel="noopener" aria-label="Open Torch flames around a flat stone in the grass"><img alt="Torch flames around a flat stone in the grass" src="assets/images/events-festival.jpg" /></a></p>
+<p>The mod uses only the game's own effects, music and textures, so Unreal Engine is not needed</p>
+<h2 id="1-an-event-of-the-mod">1. An event of the mod</h2>
+<p><code>content/harvest.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">STONE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4109</span><span class="p">}</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;HarvestFestival&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Harvest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+</code></pre></div>
+<ul>
+<li><code>name</code> is the event's name in the mod</li>
+<li><code>from</code> and <code>to</code> are <code>{month, day}</code>, both days included. <code>{12, 20}</code> to <code>{1, 6}</code> goes over the new year</li>
+<li><code>holiday = "Winter"</code> instead of the dates makes an event that is on during one of the game's holidays</li>
+</ul>
+<p>The date is the computer's. The game checks it at each world load and once a minute, so a festival that starts while someone plays begins within a minute</p>
+<h2 id="2-things-during-the-event">2. Things during the event</h2>
+<p><code>event</code> on an entry makes it belong to the event:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="w">    </span><span class="nv">vfx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Effects/Particle/Fire/P_TorchFlameA.P_TorchFlameA&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">STONE</span><span class="p">,</span><span class="w"> </span><span class="nv">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">260</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">},</span><span class="w"> </span><span class="nv">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Harvest&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">music</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Music/s____mus_______0007_Sandbox&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GrasslandsMusic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Harvest&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>While the event is on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="manifest.html#vfx">vfx</a>, <a href="manifest.html#sounds">sounds</a></td>
+<td>The effects and sounds are in the world. They appear when it starts and go when it ends</td>
+</tr>
+<tr>
+<td><a href="manifest.html#music">music</a></td>
+<td>The tracks are among the group's, or a place's music plays. <code>replace</code> does not go with <code>event</code></td>
+</tr>
+<tr>
+<td><a href="manifest.html#ambience">ambience</a></td>
+<td>The sounds have their chance among the area's</td>
+</tr>
+<tr>
+<td><a href="manifest.html#looks">looks</a></td>
+<td>Creatures that appear get the entry's looks. A creature keeps its look until the game removes it, such as when the player goes far away</td>
+</tr>
+</tbody>
+</table>
+<p>The game picks music when it changes, such as when the player comes into an area, so a festival tune may wait for the next change. Effects, sounds and music are covered in <a href="tutorial-vfx.html">Visual effects</a> and <a href="tutorial-sounds.html">Sound and music</a>, looks in <a href="tutorial-looks.html">Creature appearance variants</a></p>
+<p>Ending an event cancels its pending sound repeats and stops sounds from those repeats that are still playing</p>
+<h2 id="3-the-games-holidays">3. The game's holidays</h2>
+<p>The game has holidays of its own: <code>NewYear</code>, <code>Valentines</code>, <code>StPatrick</code>, <code>Easter</code>, <code>Halloween</code> and <code>Winter</code>. It decides them from the date. Their names work as <code>event</code> without being listed in <code>events</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="w">    </span><span class="nv">looks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Halloween&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">variants</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">{},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">{</span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">m_aphid_01</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Albedo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Creatures/Weevil01/Textures/Weevil01_V01_C&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The first variant is the game's own look, so half the aphids that appear on Halloween stay green</p>
+<h2 id="4-from-a-script">4. From a script</h2>
+<p><code>content/scripts/harvest.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">FIREWORK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Effects/Particle/Niagara/Systems/Items/NS_FireworkExplosion.NS_FireworkExplosion&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="py">events</span><span class="p">.</span><span class="nf">on</span><span class="p">(</span><span class="s2">&quot;Harvest&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">            </span><span class="kd">local</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="nf">player</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">api</span><span class="p">.</span><span class="py">vfx</span><span class="p">.</span><span class="nf">play</span><span class="p">(</span><span class="nv">FIREWORK</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">p</span><span class="p">.</span><span class="py">X</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">.</span><span class="py">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">.</span><span class="py">Z</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">600</span><span class="p">})</span></span>
+<span class="code-line"><span class="w">        </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">})</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<ul>
+<li><code>api.events.on(name, {start, stop})</code> calls <code>start</code> when the event begins and <code>stop</code> when it ends. Either handler may be omitted. <code>start</code> is also called when a world loads during the event</li>
+<li><code>api.events.active(name)</code> is <code>true</code> while the event is on</li>
+<li><code>name</code> is an event of the mod or one of the game's holidays</li>
+</ul>
+<h2 id="try-it-on-another-date">Try it on another date</h2>
+<p>The console command <code>cfevent</code> lists the events and whether each is on. It turns one on or off for testing, until the game is closed:</p>
+<ul>
+<li><code>cfevent HarvestFestival.Harvest off</code> turns the festival off, <code>on</code> turns it on</li>
+<li><code>cfevent Halloween on</code> makes the mods' Halloween entries act as if it were Halloween. The game's own Halloween content does not change</li>
+<li><code>cfevent HarvestFestival.Harvest auto</code> follows the date again</li>
+</ul>
+<h2 id="multiplayer">Multiplayer</h2>
+<ul>
+<li>Every player's game checks the date itself and places the effects, sounds and music of the events that are on</li>
+<li>The host picks creature looks and sends them to the other players</li>
+</ul>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Visit the effect stone during October or November. For another date, start the example with <code>cfevent HarvestFestival.Harvest on</code></p>
+<p>Next: <a href="tutorial-notes.html">Notes and audio logs</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#calendar-events">Calendar events</a><ul>
+<li><a href="#1-an-event-of-the-mod">1. An event of the mod</a></li>
+<li><a href="#2-things-during-the-event">2. Things during the event</a></li>
+<li><a href="#3-the-games-holidays">3. The game's holidays</a></li>
+<li><a href="#4-from-a-script">4. From a script</a></li>
+<li><a href="#try-it-on-another-date">Try it on another date</a></li>
+<li><a href="#multiplayer">Multiplayer</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

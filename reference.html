@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html" aria-current="page">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="reference">Reference</h1>
+<p>Pages that describe one part of the framework in full. Use them when you know what you want to do and need the exact names and options</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="authoring.html">Authoring setup</a></td>
+<td>Unreal project of any name, tools, the building class</td>
+</tr>
+<tr>
+<td><a href="create-a-mod.html">Mod folder and mod.json</a></td>
+<td>Folder layout, <code>mod.json</code> fields, settings, assets, packing</td>
+</tr>
+<tr>
+<td><a href="manifest.html">Manifest reference</a></td>
+<td>Items, buildings, patches, player and creature appearances, cosmetics, emotes, sounds, effects and events</td>
+</tr>
+<tr>
+<td><a href="item-fields.html">Item fields</a></td>
+<td>Structs and arrays, enhancement tag changes, repair requirements, inspect actors and helmet overlays</td>
+</tr>
+<tr>
+<td><a href="native-item-fields.html">Native item fields</a></td>
+<td>Every item-row field, with its type and a Lua example</td>
+</tr>
+<tr>
+<td><a href="native-recipe-fields.html">Native recipe fields</a></td>
+<td>Recipe outputs, costs, visibility, stations and modifiers</td>
+</tr>
+<tr>
+<td><a href="native-quest-fields.html">Native quest fields</a></td>
+<td>Quest and objective fields, conditions, counters and conversations</td>
+</tr>
+<tr>
+<td><a href="native-effect-fields.html">Native status-effect fields</a></td>
+<td>Effect types, duration, damage filters, flags, presentation and actors</td>
+</tr>
+<tr>
+<td><a href="native-building-fields.html">Native building fields</a></td>
+<td>Placement, grid variants, coziness, previews and saved pivot updates</td>
+</tr>
+<tr>
+<td><a href="native-creature-fields.html">Native creature-row fields</a></td>
+<td>Names, placement, taming, pets, mounting and summon settings</td>
+</tr>
+<tr>
+<td><a href="native-mutation-fields.html">Native mutation fields</a></td>
+<td>Progression counters, tier conditions, rewards and character filters</td>
+</tr>
+<tr>
+<td><a href="native-values.html">Native values</a></td>
+<td>Structure members, enum choices and value syntax</td>
+</tr>
+<tr>
+<td><a href="models.html">Models</a></td>
+<td>Static and skeletal models, materials, placement, the Item Placement screen</td>
+</tr>
+<tr>
+<td><a href="scripting.html">Scripting</a></td>
+<td>Gameplay APIs, audio, effects, appearance selection, panels, chat, emotes, action wheels and reactions</td>
+</tr>
+<tr>
+<td><a href="game-data.html">Game data</a></td>
+<td>Exporting the game's tables and loot lists</td>
+</tr>
+<tr>
+<td><a href="native-mods.html">Game files, DLL and UE4SS mods</a></td>
+<td>Shipping files outside the framework's data</td>
+</tr>
+<tr>
+<td><a href="converting.html">Converting old mods</a></td>
+<td>Turning pak mods that replace tables into patches</td>
+</tr>
+<tr>
+<td><a href="editor-plugin.html">Editor plugin</a></td>
+<td>Amber Framework menu in Unreal Editor</td>
+</tr>
+<tr>
+<td><a href="multiplayer.html">Multiplayer</a></td>
+<td>Host and guest responsibilities, mod requirements and messages</td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Next</span><a href="how-it-works.html">What Amber Framework does</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#reference">Reference</a></li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

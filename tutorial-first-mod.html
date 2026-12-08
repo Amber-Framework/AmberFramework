@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First mod | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html" aria-current="page">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Getting started</p><article><h1 id="first-mod">First mod</h1>
+<p>Finished project: <code>ModSource/Tutorials/SaberBoost</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>This mod raises the damage of the Crimson Saber combo. It changes three numbers in the game data and nothing else</p>
+<p>You need Grounded 2 Mod Manager with Amber Framework installed (see <a href="players.html">Playing with mods</a>). Unreal Engine is not needed for this tutorial</p>
+<h2 id="1-find-the-names">1. Find the names</h2>
+<p>Every change in a mod names a table, a row and a field. Get them from your own game:</p>
+<ol>
+<li>In the mod manager, turn on <strong>Developer mode</strong> in <strong>Settings</strong> and choose <strong>Export game data</strong> in the <strong>Developer</strong> tab. Choose where to save the export and press <strong>Export</strong>. After about a minute, the folder for your game version opens</li>
+<li>Open <code>index.json</code> and search for "Attacks". The table with player weapon attacks is <code>/Game/Blueprints/Attacks/AllAttacks.AllAttacks</code>, written to <code>tables/AllAttacks.json</code></li>
+<li>Open <code>tables/AllAttacks.json</code> and search for <code>SwordAntRed</code>. The Crimson Saber combo has three rows: <code>SwordAntRed</code>, <code>SwordAntRed2</code> and <code>SwordAntRed3</code></li>
+<li>In each row, the damage is <code>DamageData</code>, a struct. It starts with <code>(Damage=21.000000,...</code>. The field to change is <code>DamageData.Damage</code></li>
+</ol>
+<p>More about the export: <a href="game-data.html">Game data</a>. For models, icons and other assets see <a href="tutorial-game-files.html">Game files</a></p>
+<h2 id="2-create-the-mod-folder">2. Create the mod folder</h2>
+<h3 id="mod-manager">Mod manager</h3>
+<ol>
+<li>In the <strong>Developer</strong> tab, set <strong>Workspace</strong> to the extracted Modder Kit folder that contains <code>Tools</code> and <code>ModSource</code></li>
+<li>Under <strong>New mod</strong>, enter <code>Saber Boost</code> as the name, <code>SaberBoost</code> as the id and your name as the author</li>
+<li>Choose <strong>Change game data</strong> in <strong>Template</strong> and press <strong>Create mod</strong>. The manager opens <code>ModSource/SaberBoost</code></li>
+</ol>
+<h3 id="unreal-editor">Unreal Editor</h3>
+<ol>
+<li>Choose <strong>Amber Framework &gt; New Mod...</strong> in the authoring project</li>
+<li>Enter <code>Saber Boost</code> as the name and <code>SaberBoost</code> as the id. Pick <strong>Change game data</strong> and create the mod</li>
+<li>Open <code>ModSource/SaberBoost</code> with <strong>Amber Framework &gt; Open Mod Folder</strong></li>
+</ol>
+<p>Both forms create <code>mod.json</code> and a <code>content/main.lua</code> with commented patch examples. Replace <code>content/main.lua</code> with the patch in step 3. See <a href="editor-plugin.html">Editor plugin</a></p>
+<h3 id="by-hand">By hand</h3>
+<p>Create <code>ModSource/SaberBoost</code> in your Modder Kit folder and add these files</p>
+<div class="code-block"><div class="code-tools"><span>text</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line">SaberBoost/</span>
+<span class="code-line">  mod.json</span>
+<span class="code-line">  content/main.lua</span>
+</code></pre></div>
+<p>Use this <code>mod.json</code></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SaberBoost&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Saber Boost&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;apiVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;author&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Your name&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Crimson Saber combo damage 21/23/26 -&gt; 32/35/40.&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;categories&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;balance&quot;</span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>All fields are explained in <a href="create-a-mod.html">Mod folder and mod.json</a></p>
+<h2 id="3-write-the-change">3. Write the change</h2>
+<p><code>content/main.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">attacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/AllAttacks.AllAttacks&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SaberBoost&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">attacks</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SwordAntRed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{[</span><span class="s2">&quot;DamageData.Damage&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">attacks</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SwordAntRed2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{[</span><span class="s2">&quot;DamageData.Damage&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">35</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">attacks</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SwordAntRed3&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{[</span><span class="s2">&quot;DamageData.Damage&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<ul>
+<li>Each line names a row and the fields to change in it. Fields you do not name keep their values, and other mods can change them</li>
+<li><code>DamageData.Damage</code> is the <code>Damage</code> field inside <code>DamageData</code>. The square brackets and quotes are needed because of the dot</li>
+<li><code>set</code> replaces the number. <code>multiply = {["DamageData.Damage"] = 1.5}</code> would scale it instead, and <code>row = "SwordAntRed*"</code> would change every row whose name starts with <code>SwordAntRed</code>. See <a href="manifest.html#patches">Manifest reference</a></li>
+</ul>
+<h2 id="4-install">4. Install</h2>
+<p>This mod has no models, so the folder installs as it is: drag the <code>SaberBoost</code> folder onto the mod manager window. To share it, zip the folder. Building a pak and mods with models are on <a href="build.html">Build and install</a></p>
+<p>After installing, the mod appears in the list. If the row shows a warning, read it. <a href="troubleshooting.html">Troubleshooting</a> lists the common ones</p>
+<h2 id="5-inspecting-patch-values">5. Inspecting patch values</h2>
+<ol>
+<li>Press <strong>Play Modded</strong></li>
+<li>In the main menu, the version text ends with "Modded: Amber Framework, ... mods"</li>
+<li>Open the game console with the <code>~</code> key (UE4SS's ConsoleEnablerMod turns it on) and type <code>cfstatus</code>. The answer appears in the UE4SS window and in <code>ue4ss/UE4SS.log</code>: <code>SaberBoost: applied</code> means the patches were written. The UE4SS window shows when <code>GuiConsoleEnabled = 1</code> is set in <code>UE4SS-settings.ini</code></li>
+<li>Run <code>cfinspect /Game/Blueprints/Attacks/AllAttacks.AllAttacks SwordAntRed</code> to see the row's values (<code>DamageData</code> shows <code>Damage=32</code>), or hit a creature with the Crimson Saber</li>
+</ol>
+<h2 id="6-changing-other-game-data">6. Changing other game data</h2>
+<p>The same manifest changes any data of the game. Creature health and loot are part of the example <code>ModSource/GameTweaks</code>. All keys are in the <a href="manifest.html">Manifest reference</a></p>
+<h3 id="creature-health">Creature health</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">creatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Weevil&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">healthMultiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>creature</code> is the row in the creature table. <code>health = 120</code> sets the number instead. See <a href="manifest.html#classes">classes and creatures</a></p>
+<h3 id="chest-sizes">Chest sizes</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StorageBig&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The game's chests have 20 (Storage Basket), 40 (Storage Chest) and 60 (Large Storage Chest) slots. Chests already placed in a world get the new size too. See <a href="manifest.html#storage">storage</a></p>
+<h3 id="production-time">Production time</h3>
+<p>Recipes at stations take game hours. Most recipes use their station's time. A recipe gets its own with <code>bOverridesProductionTime</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CraftingRecipeTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FireBrick&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">bOverridesProductionTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">ProductionTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>Fire Bricks in the Oven now take half a game hour</p>
+<h3 id="loot">Loot</h3>
+<p>Creature drops are not in a data table. Each creature's Blueprint has its own drop list. <strong>Export game data</strong> in the mod manager's Developer tab reads all of them from the game's files and writes <code>loot.json</code> next to the tables:</p>
+<div class="code-block"><div class="code-tools"><span>text</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line">%LOCALAPPDATA%\G2Launcher\GameData\&lt;game version&gt;\loot.json</span>
+</code></pre></div>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;BP_Weevil_C&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;item&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;WeevilNose&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;chance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;multiplier&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;item&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;WeevilMeat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;chance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">}]</span></span>
+</code></pre></div>
+<p>The key is the class name, the list is its drops with the original values. Search the file for the creature, for example <code>Weevil</code> or <code>Ant_</code>. Grass, plants, food and containers with drops are in the same file</p>
+<p>The kit's <code>ModSource/Tutorials/BetterDrops</code> example changes the weevil and ant drops</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BetterDrops&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">loot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Weevil_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeevilNose&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Ant_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AntHead&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">multiply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<ul>
+<li><code>source</code> is the class name. <code>*</code> matches any part, so <code>BP_Ant_*</code> covers every ant class</li>
+<li><code>set</code>, <code>add</code>, <code>subtract</code>, <code>multiply</code> and <code>divide</code> change <code>chance</code> (0 to 1), <code>count</code> or <code>multiplier</code> of that drop</li>
+</ul>
+<p>Other rule types:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Snail_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SnailSlime&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Ladybug_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">drop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SteelGear_Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">}},</span></span>
+</code></pre></div>
+<p>Rules always start from the original list. Two mods that multiply the same chance both apply. When two mods <code>set</code> the same value, the later one in load order wins</p>
+<p>All loot options: <a href="manifest.html#loot">loot</a></p>
+<h2 id="two-mods-on-one-item">Two mods on one item</h2>
+<p>The example mod Game Tweaks changes the Crimson Saber's damage and recipe. Another mod that changes only the recipe and this one, which changes only the damage, both apply, because they change different fields</p>
+<p>If you install Game Tweaks next to this mod, both set <code>DamageData.Damage</code> of the same rows. Values are never added together: the mod later in load order wins, and the log says which one overrides which. A <code>multiply</code> works on the value the mods before it left, so it combines with them, and a later <code>set</code> replaces it</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Equip a Crimson Saber and inspect its damage with <code>cfinspect /Game/Blueprints/Attacks/AllAttacks.AllAttacks SwordAntRed</code>. <code>DamageData.Damage</code> is 32</p>
+<p>Next: <a href="tutorial-game-files.html">Game files</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#first-mod">First mod</a><ul>
+<li><a href="#1-find-the-names">1. Find the names</a></li>
+<li><a href="#2-create-the-mod-folder">2. Create the mod folder</a><ul>
+<li><a href="#mod-manager">Mod manager</a></li>
+<li><a href="#unreal-editor">Unreal Editor</a></li>
+<li><a href="#by-hand">By hand</a></li>
+</ul>
+</li>
+<li><a href="#3-write-the-change">3. Write the change</a></li>
+<li><a href="#4-install">4. Install</a></li>
+<li><a href="#5-inspecting-patch-values">5. Inspecting patch values</a></li>
+<li><a href="#6-changing-other-game-data">6. Changing other game data</a><ul>
+<li><a href="#creature-health">Creature health</a></li>
+<li><a href="#chest-sizes">Chest sizes</a></li>
+<li><a href="#production-time">Production time</a></li>
+<li><a href="#loot">Loot</a></li>
+</ul>
+</li>
+<li><a href="#two-mods-on-one-item">Two mods on one item</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

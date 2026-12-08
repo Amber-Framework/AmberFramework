@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mod folder and mod.json | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html" aria-current="page">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Getting started</p><article><h1 id="mod-folder-and-modjson">Mod folder and mod.json</h1>
+<h2 id="folder-layout">Folder layout</h2>
+<div class="code-block"><div class="code-tools"><span>text</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line">MyMod/</span>
+<span class="code-line">  mod.json               required</span>
+<span class="code-line">  content/main.lua       the manifest: what the mod adds and changes</span>
+<span class="code-line">  content/scripts/*.lua  optional gameplay scripts</span>
+<span class="code-line">  text/&lt;language&gt;.json   optional texts, one file per language</span>
+<span class="code-line">  settings.schema.json   optional settings</span>
+<span class="code-line">  preview.png            optional picture for the mod manager</span>
+<span class="code-line">  icon.png               optional square icon for the mod list</span>
+<span class="code-line">  SourceArt/assets.json  optional source files to cook (models, textures, sounds, Blueprints)</span>
+<span class="code-line">  Cooked/Augusta/...     cooked assets, written by the cook tools</span>
+<span class="code-line">  gamefiles/             optional files placed into the game folder</span>
+<span class="code-line">  ue4ss/                 optional UE4SS mods (Lua or DLL)</span>
+</code></pre></div>
+<p>The <a href="editor-plugin.html">editor plugin</a> creates this layout with <strong>New Mod</strong>. Without Unreal Engine, copy <code>ModSource/Templates/MyMod</code> from the modder kit: it has <code>mod.json</code>, a manifest, a script and a language file, with commented examples. The manifest is described in the <a href="manifest.html">Manifest reference</a>, <code>gamefiles/</code> and <code>ue4ss/</code> in <a href="native-mods.html">Game files, DLL and UE4SS mods</a></p>
+<h2 id="modjson">mod.json</h2>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MyMod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;My Mod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;apiVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;engineVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;UE5_7&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;author&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Me&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Adds a dagger with a fire combo.&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;categories&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;weapons&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;crafting&quot;</span><span class="p">],</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;dagger&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;fire&quot;</span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>folder name</td>
+<td>Starts with a letter and has only letters, digits, <code>_</code> and <code>-</code>, at most 64 characters. Unique among installed mods</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td></td>
+<td>Required. Shown in the mod manager and the Mods screen</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td></td>
+<td>Required. Compared part by part: <code>1.10.0</code> is newer than <code>1.9.2</code></td>
+</tr>
+<tr>
+<td><code>author</code>, <code>description</code></td>
+<td></td>
+<td>Shown in the mod manager and the Mods screen. Keep the description short and factual</td>
+</tr>
+<tr>
+<td><code>nameKey</code>, <code>descriptionKey</code></td>
+<td></td>
+<td>Optional keys in <code>text/&lt;lang&gt;.json</code>. The manager uses the Windows language and the in-game Mods screen uses the game language. Missing translations fall back to English and then to <code>name</code> and <code>description</code></td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td></td>
+<td>One or more of the <a href="#categories">categories</a> below. The mod manager shows them with the mod and filters by them. Another name is the mod's own category: it is shown as written and found under Custom in the filter</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td></td>
+<td>Free words, shown with the mod and found by the mod manager's search</td>
+</tr>
+<tr>
+<td><code>apiVersion</code></td>
+<td>2</td>
+<td>Must be 2</td>
+</tr>
+<tr>
+<td><code>engineVersion</code></td>
+<td><code>UE5_7</code></td>
+<td>Unreal version of the cooked assets. The game runs Unreal Engine 5.7</td>
+</tr>
+<tr>
+<td><code>dependencies</code></td>
+<td></td>
+<td>See below</td>
+</tr>
+<tr>
+<td><code>loadAfter</code></td>
+<td></td>
+<td>Mod ids that should load earlier when installed, without requiring them</td>
+</tr>
+<tr>
+<td><code>preserve</code></td>
+<td><code>false</code></td>
+<td><code>true</code> keeps placed buildings of this mod while it is removed, up to 64 per save (see <a href="play-removing.html">Removing mods</a>)</td>
+</tr>
+<tr>
+<td><code>multiplayer</code></td>
+<td><code>"both"</code></td>
+<td>Who needs the mod in multiplayer: <code>"both"</code> (the host and every player), <code>"client"</code> (only whoever installs it, such as a minimap or a skin) or <code>"host"</code>. Only <code>"both"</code> mods are compared when a player joins. See <a href="multiplayer.html#who-needs-a-mod">Multiplayer</a></td>
+</tr>
+<tr>
+<td><code>gameVersions</code></td>
+<td></td>
+<td>Game versions the mod was made for, <code>*</code> allowed: <code>["0.6.*"]</code>. The version is the one in the game's main menu, such as <code>0.6.0.3</code>. On another game version the mod manager shows a yellow sign on the mod, but it still loads</td>
+</tr>
+<tr>
+<td><code>builtAt</code></td>
+<td></td>
+<td>UTC build timestamp, added automatically by the packer. A package built more than six months ago gets a compatibility caution in the manager. Older packages without this field have no age caution</td>
+</tr>
+<tr>
+<td><code>isLibrary</code></td>
+<td><code>false</code></td>
+<td>Marks a mod other mods build on. The mod manager shows it as a library. Players can turn it off like any mod, and the mods that need it are turned off with it. Only Amber Framework itself is built in and always on</td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td></td>
+<td>Web pages of the mod, see <a href="#links">Links</a></td>
+</tr>
+<tr>
+<td><code>languages</code></td>
+<td></td>
+<td>Languages the mod adds to the game's menu: <code>[{"code": "ruru", "name": "Русский"}]</code>, see <a href="tutorial-translation.html">Game translation</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>preview.png</code> (or <code>.jpg</code>) next to <code>mod.json</code> is the cover in the mod's details, up to 8192 x 8192 pixels. 960 x 540 works well. <code>icon.png</code> (or <code>.jpg</code>) is the small square in the mod list. 256 x 256 works well. Without an icon, the list shows the middle of the cover</p>
+<h3 id="dependencies">Dependencies</h3>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;dependencies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SteelGear&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Steel Gear&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;versionRange&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&gt;=1.0.0 &lt;2.0.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://www.nexusmods.com/grounded2/mods/123&quot;</span><span class="w"> </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GameTweaks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;optional&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">]</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>The other mod's id</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Shown in warnings</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>Download page. Shown in the mod's details when the dependency is missing</td>
+</tr>
+<tr>
+<td><code>minVersion</code></td>
+<td>Lowest accepted version. Also checked for optional dependencies</td>
+</tr>
+<tr>
+<td><code>versionRange</code></td>
+<td>Accepted versions. <code>&gt;=1.0.0 &lt;2.0.0</code> accepts 1.0.0 up to 2.0.0 exclusive. If you also set <code>minVersion</code>, the installed version must satisfy both</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Dependency role. Defaults to <code>required</code></td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>Short explanation shown with the warning or problem</td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td>Legacy flag. <code>true</code> means <code>optional</code> when <code>type</code> is omitted</td>
+</tr>
+</tbody>
+</table>
+<p>Space-separated comparisons must all match. Use <code>||</code> to accept either range, such as <code>&gt;=1.0 &lt;2.0 || &gt;=3.0 &lt;4.0</code>. Use <code>=</code> or a version alone for an exact version. <code>*</code> accepts any version. A prerelease such as <code>2.0.0-rc.1</code> sorts before <code>2.0.0</code></p>
+<p>Amber Framework is not listed: every mod with content for it (<code>content/</code>, <code>dialogs/</code>, <code>text/</code>, <code>variables.json</code>) depends on it, with the version its <code>apiVersion</code> needs</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>The other mod must be installed, enabled and within the version range</td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td>An enabled copy must match its version requirement. The mod can load on its own</td>
+</tr>
+<tr>
+<td><code>recommended</code></td>
+<td>Shows a yellow warning when a compatible copy is missing or off</td>
+</tr>
+<tr>
+<td><code>suggested</code></td>
+<td>Records a related mod for readers of the manifest</td>
+</tr>
+<tr>
+<td><code>incompatible</code></td>
+<td>An enabled copy in the specified range blocks this mod</td>
+</tr>
+<tr>
+<td><code>discouraged</code></td>
+<td>An enabled copy in the specified range shows a yellow warning</td>
+</tr>
+</tbody>
+</table>
+<p>Required and optional dependencies load before their consumers. Use <code>loadAfter</code> to order mods independently of their dependency role. <strong>Play Modded</strong> lists blocking dependency problems and <strong>Play anyway</strong> leaves the affected mods out of the session</p>
+<h3 id="categories">Categories</h3>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Shown as</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weapons</code></td>
+<td>Weapons</td>
+<td>melee and ranged weapons, ammo, attacks</td>
+</tr>
+<tr>
+<td><code>armor</code></td>
+<td>Armor</td>
+<td>armor, helmets, shields, trinkets</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Tools</td>
+<td>tools, gadgets, lights</td>
+</tr>
+<tr>
+<td><code>food</code></td>
+<td>Food</td>
+<td>food, drinks, effects from eating</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>Items and resources</td>
+<td>materials, new items</td>
+</tr>
+<tr>
+<td><code>crafting</code></td>
+<td>Crafting</td>
+<td>recipes, stations, terminal unlocks</td>
+</tr>
+<tr>
+<td><code>buildings</code></td>
+<td>Buildings</td>
+<td>placeable buildings and storage</td>
+</tr>
+<tr>
+<td><code>decor</code></td>
+<td>Decor</td>
+<td>decorations, signs, pictures</td>
+</tr>
+<tr>
+<td><code>creatures</code></td>
+<td>Creatures</td>
+<td>new or changed creatures, spawns</td>
+</tr>
+<tr>
+<td><code>world</code></td>
+<td>World and map</td>
+<td>the map, levels, foliage, placed items</td>
+</tr>
+<tr>
+<td><code>loot</code></td>
+<td>Loot and drops</td>
+<td>drops, containers</td>
+</tr>
+<tr>
+<td><code>quests</code></td>
+<td>Quests and dialogs</td>
+<td>quests, conversations, notes</td>
+</tr>
+<tr>
+<td><code>ui</code></td>
+<td>Interface</td>
+<td>menus, HUD, markers</td>
+</tr>
+<tr>
+<td><code>qol</code></td>
+<td>Quality of life</td>
+<td>convenience</td>
+</tr>
+<tr>
+<td><code>balance</code></td>
+<td>Balance</td>
+<td>difficulty, stats</td>
+</tr>
+<tr>
+<td><code>cosmetic</code></td>
+<td>Cosmetic</td>
+<td>skins, outfits, color themes, models, textures</td>
+</tr>
+<tr>
+<td><code>audio</code></td>
+<td>Audio</td>
+<td>music and sound</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>Translation</td>
+<td>languages and fonts</td>
+</tr>
+<tr>
+<td><code>performance</code></td>
+<td>Performance</td>
+<td>optimization</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>Bug fixes</td>
+<td>fixes of game bugs</td>
+</tr>
+<tr>
+<td><code>library</code></td>
+<td>Library</td>
+<td>other mods build on it</td>
+</tr>
+<tr>
+<td><code>example</code></td>
+<td>Example</td>
+<td>tutorials and samples</td>
+</tr>
+</tbody>
+</table>
+<h2 id="links">Links</h2>
+<p><code>links</code> groups web pages by kind. Each kind holds one or more links:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;links&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;modPage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="s2">&quot;https://www.nexusmods.com/grounded2/mods/123&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Playground&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://example.com/mods/my-mod&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">],</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;https://github.com/me/my-mod&quot;</span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Shown as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modPage</code></td>
+<td>Mod page</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>Author</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Source code</td>
+</tr>
+<tr>
+<td><code>issues</code></td>
+<td>Bug reports</td>
+</tr>
+<tr>
+<td><code>community</code></td>
+<td>Community</td>
+</tr>
+<tr>
+<td><code>support</code></td>
+<td>Support the author</td>
+</tr>
+</tbody>
+</table>
+<p>A link is a URL or <code>{"name": ..., "url": ...}</code>. Without a name the mod manager shows the site: Nexus Mods, GitHub, Discord and so on. Only <code>http</code> and <code>https</code> links are accepted, and other kinds are ignored. In the <a href="editor-plugin.html">editor plugin</a>, <strong>Mod Info</strong> has a field per kind with one link per line, written as <code>https://...</code> or <code>Name https://...</code></p>
+<h2 id="settings">Settings</h2>
+<p><code>settings.schema.json</code> declares options. The mod manager and the <a href="play-in-game.html">Mods screen</a> show them, and the manifest and scripts receive the values</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;settings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;damageMultiplier&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Rifle damage&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;float&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;min&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;max&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;step&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Scales the rifle&#39;s damage.&quot;</span><span class="w"> </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tracers&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tracers&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;bool&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;color&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Color&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;choices&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;blue&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;red&quot;</span><span class="w"> </span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>required</td>
+<td>Name in the <code>settings</code> table</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>key</td>
+<td>Shown next to the control</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td></td>
+<td>Shown when the pointer rests on the setting's name in the mod manager</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td></td>
+<td>Settings with the same group are shown together under its name, in the order of their first setting</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>bool</code></td>
+<td><code>bool</code>, <code>int</code>, <code>float</code>, <code>string</code>, <code>choice</code> or <code>button</code>. A <code>button</code> holds no value and shows only in the game's Mods screen. Pressing it calls <a href="scripting.html"><code>api.onSettings</code></a> with its key</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>per type</td>
+<td><code>false</code>, 0, <code>""</code> or the first choice</td>
+</tr>
+<tr>
+<td><code>min</code>, <code>max</code></td>
+<td>none</td>
+<td>Range of a number</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td></td>
+<td>The slider moves in steps of this size, such as <code>0.25</code> or <code>10</code>. Without it the mod manager's slider moves freely (by 1 for <code>int</code>) and the Mods screen's by 1/20 of the range</td>
+</tr>
+<tr>
+<td><code>choices</code></td>
+<td></td>
+<td>Values of a <code>choice</code></td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td><code>false</code></td>
+<td><code>true</code> when the mod's scripts read the value only when the game starts. A change in the game then waits for a restart</td>
+</tr>
+</tbody>
+</table>
+<p>A change in the game's Mods screen reaches the scripts at once. The framework also builds the manifest again with the new value. If only field values change, as with a damage multiplier, they change in the game at once, with every other mod's changes to the same fields applied again in load order. Anything else the manifest makes (rows, items, recipes known from the start, world entries, loot) is built once per game. Such a change applies after a restart, and closing the Mods screen says which mods wait for one</p>
+<p>Values are stored in the mod folder as <code>settings.json</code>. A value outside the schema can't be saved and stops the game from starting. When a mod updates, values the new schema still accepts are kept. <code>string</code> settings can only be edited in the mod manager</p>
+<p>A manifest that uses settings returns a function. See <a href="manifest.html#shape-of-a-manifest">Manifest reference</a></p>
+<h2 id="assets">Assets</h2>
+<p>Models, textures, icons and sounds are cooked with an Unreal Engine 5.7 project prepared for the game (<a href="authoring.html">Authoring setup</a>). Text needs no Unreal Engine (see <a href="#text">Text</a>)</p>
+<p>Two ways:</p>
+<ol>
+<li>Work in the editor: put assets in <code>/Game/Mods/&lt;id&gt;</code> and use <strong>Cook &amp; Pack</strong> from the <a href="editor-plugin.html">editor plugin</a></li>
+<li>Work from source files: describe them in <code>SourceArt/assets.json</code> and run <code>python Tools/cook_assets.py ModSource/&lt;id&gt;</code>. This imports, cooks and patches them in the background. The editor window stays closed</li>
+</ol>
+<p>Both write <code>Cooked/</code> in the mod folder. Static meshes get the PadSM2 patch automatically</p>
+<h2 id="sourceartassetsjson">SourceArt/assets.json</h2>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;destination&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;staticmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SM_Blade.fbx&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SM_Blade&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nt">&quot;fallbackMaterial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;lodGroup&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SmallProp&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;color&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/T_Blade_C.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_Blade_C&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>destination</code></td>
+<td>Folder under <code>/Game/Mods/</code> the assets go to</td>
+</tr>
+<tr>
+<td><code>assets</code></td>
+<td>List of entries, below</td>
+</tr>
+<tr>
+<td><code>blender</code></td>
+<td>Optional Blender steps before import. Each <code>{"script": "...", "spec": "..."}</code> entry passes the spec path after <code>--</code> and runs from the mod folder. A script path is looked up in the mod folder first, then in the framework folder. Put generated files in the mod's <code>Intermediate</code> folder to leave them out of the package</td>
+</tr>
+<tr>
+<td><code>editor</code></td>
+<td>Optional Python scripts run in the editor without a window after the import: <code>{"script": "...", "spec": "..."}</code>. The script sees <code>MOD_DIR</code>, <code>DESTINATION</code> and <code>SPEC</code>. The map example builds its level this way</td>
+</tr>
+</tbody>
+</table>
+<p>Every entry has <code>type</code>. All but <code>gameMesh</code> have <code>name</code> (the asset or entry name), and all but <code>gameMesh</code>, <code>item</code> and <code>building</code> have <code>folder</code> (inside the destination). <code>source</code> paths are relative to the mod folder, such as <code>SourceArt/T_Blade_C.png</code> or <code>SourceArt/Prepared/SM_Blade.fbx</code>, and the file name must equal <code>name</code>. A mod folder copied or moved elsewhere keeps working</p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>Extra keys</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>staticmesh</code></td>
+<td><code>source</code> (FBX), <code>fallbackMaterial</code> (required), <code>lodGroup</code> (for example <code>SmallProp</code>, builds smaller LODs), <code>collision</code> (<code>auto</code> or <code>none</code>)</td>
+<td>Static mesh</td>
+</tr>
+<tr>
+<td><code>skeletalmesh</code></td>
+<td><code>source</code> (FBX with a skeleton), <code>fallbackMaterial</code> (required), <code>animation</code> (name for the imported animation)</td>
+<td>Skeletal mesh. List <code>&lt;name&gt;_Skeleton</code> as a <code>generated</code> entry</td>
+</tr>
+<tr>
+<td><code>challenge</code></td>
+<td><code>title</code> and one of <code>craft</code>, <code>build</code> or <code>kill</code>. Tutorial: <a href="tutorial-bounty.html">Ranger challenges</a></td>
+<td>Class of a Ranger challenge</td>
+</tr>
+<tr>
+<td><code>texture</code></td>
+<td><code>source</code> (PNG), <code>kind</code>: <code>color</code>, <code>pixel</code> (pixel art with no mips: scale a small image up first, since most game materials blur it otherwise), <code>mask</code> (linear, for roughness and metallic), <code>normal</code> or <code>icon</code></td>
+<td>Texture</td>
+</tr>
+<tr>
+<td><code>sound</code></td>
+<td><code>source</code> (WAV), <code>falloffDistance</code> (default 4000), <code>volume</code> (default 1), <code>loop</code>, <code>flat</code> (heard the same everywhere, for music)</td>
+<td>Sound. List <code>ATT_&lt;name&gt;</code> as a <code>generated</code> entry unless it is <code>flat</code></td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td><code>parent</code> (a game material), <code>textures</code>, <code>vectors</code>, <code>scalars</code></td>
+<td>Material instance with the mod's textures (<a href="models.html#material">Models</a>)</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td><code>name</code>, <code>template</code>, <code>mesh</code> or <code>skeletal</code>, see <a href="models.html#item-entry">Models</a></td>
+<td>The item's own held and world classes and their far-away records. No <code>folder</code></td>
+</tr>
+<tr>
+<td><code>building</code></td>
+<td><code>name</code>, <code>template</code>, <code>mesh</code> or <code>skeletal</code>, see <a href="models.html#building-entry">Models</a></td>
+<td>The building's own class. No <code>folder</code></td>
+</tr>
+<tr>
+<td><code>blueprint</code></td>
+<td><code>parent</code>, for example <code>/Script/Maine.Building</code>, and for a game Blueprint parent also <code>nativeParent</code></td>
+<td>Empty Blueprint class</td>
+</tr>
+<tr>
+<td><code>generated</code></td>
+<td></td>
+<td>An asset another entry creates. It is only checked and packed</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td></td>
+<td>A level you made in the editor or an <code>editor</code> step made. It is cooked and packed</td>
+</tr>
+<tr>
+<td><code>gameMesh</code></td>
+<td><code>path</code> (a game mesh path, outside <code>/Game/Mods</code>), optional <code>kind</code> (<code>static</code> or <code>skeletal</code>), <code>source</code> (FBX) and <code>slots</code> (skeletal material-slot names)</td>
+<td>An editor stand-in at the game's mesh path, excluded from the mod</td>
+</tr>
+<tr>
+<td><code>asset</code></td>
+<td></td>
+<td>An asset you made in the editor in the mod's folder, such as a behavior tree. It is cooked and packed</td>
+</tr>
+<tr>
+<td><code>gameAsset</code></td>
+<td><code>path</code> (a game asset outside <code>/Game/Mods</code>)</td>
+<td>A stand-in at the game's path that the mod's own assets can name, such as a behavior tree's blackboard. A blackboard stand-in has all the game's keys. It is never packed</td>
+</tr>
+<tr>
+<td><code>creature</code>, <code>habitat</code></td>
+<td>see <a href="tutorial-creatures.html">Custom creatures</a></td>
+<td>A creature's own classes, or an encounter level that spawns it</td>
+</tr>
+<tr>
+<td><code>projectile</code></td>
+<td>see <a href="models.html#projectile-entry">Models</a></td>
+<td>A flying arrow or bolt of the mod that gives back the mod's item when it sticks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="blueprint">blueprint</h3>
+<p><code>parent</code> is a class of the game. A C++ class (<code>/Script/Maine.StorageBuilding</code>) works directly. A game Blueprint is given by its class path, together with the C++ class it is built on:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;blueprint&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Blueprints&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BP_TreasureChest&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;parent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/BaseBlueprints/BP_BaseItemStorageBuilding.BP_BaseItemStorageBuilding_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;nativeParent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Script/Maine.StorageBuilding&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>The cook tool then puts an empty stand-in for the game Blueprint into the authoring project at the same path. Only <code>/Game/Mods/</code> is packed, so in the game the class inherits from the real Blueprint, with its components and behavior. Base Blueprints of the game are in <code>/Game/Blueprints/Items/BaseBlueprints/</code>: <code>BP_BaseItemStorageBuilding</code>, <code>BP_BaseCraftingBuilding</code>, <code>BP_BaseItemProcessingBuilding</code>, <code>BP_WidgetBuilding</code></p>
+<h2 id="text">Text</h2>
+<p>Texts are not cooked. Each language has a file <code>text/&lt;language&gt;.json</code> that maps keys to texts, and the manifest uses the keys. The packer builds the game's text tables from the files. See <a href="tutorial-localization.html">Text and translations</a></p>
+<h2 id="packing">Packing</h2>
+<div class="code-block"><div class="code-tools"><span>PowerShell</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="n">python</span> <span class="n">Tools</span><span class="p">/</span><span class="n">pack_mod</span><span class="p">.</span><span class="n">py</span> <span class="n">ModSource</span><span class="p">/</span><span class="n">MyMod</span> <span class="n">-o</span> <span class="n">Build</span><span class="p">/</span><span class="n">Packages</span><span class="p">/</span><span class="n">MyMod</span></span>
+</code></pre></div>
+<p>The result is a folder the mod manager installs: a <code>.pak</code> (plus <code>.ucas</code> and <code>.utoc</code> when the mod has cooked assets), and <code>gamefiles/</code> and <code>ue4ss/</code> if the mod has them. Zip that folder to share the mod. See <a href="publishing.html">Publish a mod</a></p>
+<h2 id="checking-a-mod">Checking a mod</h2>
+<p>The mod manager runs the framework's patch engine over all mods that are on, without starting the game, and marks problems on the mods. In the game, the console commands <code>cfstatus</code> (state of each mod), <code>cfinspect AllItemsTable SpearTier3</code> (fields of a row) and <code>cfwhere</code> (the player's position) help. See <a href="troubleshooting.html">Troubleshooting</a></p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="tutorial-first-mod.html">First mod</a></div><div><span>Next</span><a href="build.html">Build and install</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#mod-folder-and-modjson">Mod folder and mod.json</a><ul>
+<li><a href="#folder-layout">Folder layout</a></li>
+<li><a href="#modjson">mod.json</a><ul>
+<li><a href="#dependencies">Dependencies</a></li>
+<li><a href="#categories">Categories</a></li>
+</ul>
+</li>
+<li><a href="#links">Links</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#assets">Assets</a></li>
+<li><a href="#sourceartassetsjson">SourceArt/assets.json</a><ul>
+<li><a href="#blueprint">blueprint</a></li>
+</ul>
+</li>
+<li><a href="#text">Text</a></li>
+<li><a href="#packing">Packing</a></li>
+<li><a href="#checking-a-mod">Checking a mod</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

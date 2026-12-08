@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting old mods | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html" aria-current="page">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="converting-old-mods">Converting old mods</h1>
+<p>Most existing Grounded 2 mods replace whole data tables. Two such mods that touch the same table cannot be used together, and they break when the game updates the table</p>
+<p>The converter turns the table changes of such a mod into field patches:</p>
+<ol>
+<li>It exports the game data with the old mod mounted</li>
+<li>It compares that export with a normal one</li>
+<li>It writes every changed field as a patch, with the value in Unreal text format</li>
+</ol>
+<div class="code-block"><div class="code-tools"><span>PowerShell</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="n">dotnet</span> <span class="n">Tests</span><span class="p">/</span><span class="n">Launcher</span><span class="p">.</span><span class="n">Core</span><span class="p">.</span><span class="n">Tests</span><span class="p">/</span><span class="n">bin</span><span class="p">/</span><span class="n">Debug</span><span class="p">/</span><span class="n">net10</span><span class="p">.</span><span class="n">0</span><span class="p">/</span><span class="n">Launcher</span><span class="p">.</span><span class="n">Core</span><span class="p">.</span><span class="n">Tests</span><span class="p">.</span><span class="n">dll</span> <span class="p">-</span><span class="n">-convert-legacy</span> <span class="p">&lt;</span><span class="n">game</span> <span class="n">folder</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">old</span> <span class="n">mod</span> <span class="n">folder</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">workspace</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">output</span> <span class="n">folder</span><span class="p">&gt;</span></span>
+</code></pre></div>
+<p>This needs the full framework repository with the test tools built, which the modder kit does not include. The output folder gets <code>mod.json</code>, <code>content/main.lua</code> and <code>CONVERSION.md</code>. The report lists what was not converted:</p>
+<ul>
+<li>New rows. Framework rows get the mod's namespace as a prefix. Rows that other assets look up by their exact name need <code>exactName = true</code> (<a href="manifest.html#common-rules-for-new-rows">Common rules</a>)</li>
+<li>Rows the old mod removed. The framework does not delete game rows</li>
+<li>Tables that only the old mod has. These stay in the mod's pak</li>
+</ul>
+<p>Models, textures and sounds of the old mod are still needed from its pak, without its table files</p>
+<h2 id="from-uassetgui-json-files">From UAssetGUI JSON files</h2>
+<p>When the author has the edited assets as UAssetGUI JSON exports, no old pak is needed and the mod does not have to load in the current game:</p>
+<div class="code-block"><div class="code-tools"><span>PowerShell</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="n">python</span> <span class="n">-I</span> <span class="n">Tools</span><span class="p">/</span><span class="n">convert_table_json</span><span class="p">.</span><span class="n">py</span> <span class="p">&lt;</span><span class="n">folder</span> <span class="n">with</span> <span class="n">JSON</span> <span class="n">files</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">output</span> <span class="n">mod</span> <span class="n">folder</span><span class="p">&gt;</span></span>
+</code></pre></div>
+<p><code>convert_table_json.py</code> compares the files with the <a href="game-data.html">game data export</a> and writes <code>content/&lt;table&gt;.lua</code>. Changed fields become patches and new rows keep their exact names (<code>exactName</code>)</p>
+<p>A renamed copy of a game table (same row type, mostly the same rows) is converted as changes to that game table. <code>CONVERSION.txt</code> names it. Gameplay tags the game does not have are written as they are (see <a href="manifest.html#values">Values</a>)</p>
+<p><code>CONVERSION.txt</code> in the output folder lists what was not converted: tables the game does not have, fields the JSON tool could not read, rows that appear twice with different values, and Blueprint graphs. Those need the author</p>
+<h2 id="blueprint-defaults">Blueprint defaults</h2>
+<p>Use the edited Blueprint's UAssetGUI JSON and a stock export of the same Blueprint from the build the mod edited. With that build installed, the bundled game exporter can make the stock JSON</p>
+<div class="code-block"><div class="code-tools"><span>PowerShell</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="n">python</span> <span class="n">Tools</span><span class="p">/</span><span class="n">game_export</span><span class="p">.</span><span class="n">py</span> <span class="n">json</span> <span class="p">/</span><span class="n">Game</span><span class="p">/</span><span class="n">Path</span><span class="p">/</span><span class="n">BP_Example</span> <span class="n">stock-BP_Example</span><span class="p">.</span><span class="n">json</span></span>
+<span class="code-line"><span class="n">python</span> <span class="n">-I</span> <span class="n">Tools</span><span class="p">/</span><span class="n">convert_class_json</span><span class="p">.</span><span class="n">py</span> <span class="n">edited</span><span class="p">/</span><span class="n">BP_Example</span><span class="p">.</span><span class="n">json</span> <span class="n">MyMod</span> <span class="p">-</span><span class="n">-vanilla</span> <span class="n">stock-BP_Example</span><span class="p">.</span><span class="n">json</span></span>
+</code></pre></div>
+<p>Both inputs can also be folders. The converter writes changed values to <code>content/classes.lua</code> as <a href="manifest.html#classes">class edits</a>. <code>CONVERSION.txt</code> lists fields that need a stock value or a readable export</p>
+<h2 id="after-converting">After converting</h2>
+<p>Converting is done once. The output folder is the new source of the mod: from then on the author edits its <code>content/</code> files and <code>mod.json</code> directly (the JSON tools write only <code>content/*.lua</code>, so add a <code>mod.json</code>) and packs the mod like any other (<a href="tutorial-first-mod.html">First mod</a>). The converter is not needed again</p>
+<p>A game update does not require converting again either. Patches name rows and fields, and the framework applies them to whatever tables the updated game has. A mod needs a change only when:</p>
+<ul>
+<li>a row or field it uses was renamed or removed. <code>cfstatus</code> names it, and the <a href="game-data.html">game data export</a> of the new version shows the new name</li>
+<li>its own models, textures or sounds have to be cooked again because the game moved to a newer Unreal version</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<p>Only tables the game has loaded during the export are compared</p>
+<p>The old mod has to load in the installed game version, because the converter reads its tables from the running game. A mod built for an older version that crashes the current game cannot be converted this way. Ask its author for the edited tables as UAssetGUI JSON exports (<a href="#from-uassetgui-json-files">From UAssetGUI JSON files</a>) or the source project instead</p>
+<p>Class patches change default properties. Rebuild changes to Blueprint graphs as <a href="scripting.html">scripts</a> or in the mod's own Blueprint classes. Use <a href="manifest.html#level">level edits</a> for changes to a map</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-mods.html">Game files, DLL and UE4SS mods</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#converting-old-mods">Converting old mods</a><ul>
+<li><a href="#from-uassetgui-json-files">From UAssetGUI JSON files</a></li>
+<li><a href="#blueprint-defaults">Blueprint defaults</a></li>
+<li><a href="#after-converting">After converting</a></li>
+<li><a href="#limits">Limits</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

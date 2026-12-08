@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Modding | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details open><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html" aria-current="page">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Example projects</p><article><h1 id="advanced-modding">Advanced Modding</h1>
+<p>Start with the <a href="tutorials.html">Mod Examples</a> when the manifest or a framework helper already does the job. Use these guides when you need to write behavior that reacts to events, track progress in a save, add controls to a game screen, or author a Blueprint or rig</p>
+<h2 id="runtime-behavior-and-saved-state">Runtime behavior and saved state</h2>
+<p>Use a <a href="scripting.html">gameplay script</a> when an interaction or game event must run your own logic. Register work that needs the loaded world in <code>api.onWorld</code>. Keep progress such as a quest stage or a counter in <a href="scripting.html#world-variables">World variables</a>. Reload the same world and check that the value comes back and any reward is given only when intended</p>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-building.html">Scripted buildings</a></td>
+<td>A building with its own class, a rigged model, a gameplay script</td>
+<td>Custom skeletal mesh, building class and sounds</td>
+</tr>
+<tr>
+<td><a href="tutorial-lever.html">Creature habitat controls</a></td>
+<td>Creatures that spawn only while a saved variable holds, switched by a building</td>
+<td>Custom building class and habitat level</td>
+</tr>
+<tr>
+<td><a href="tutorial-reactions.html">Character reactions</a></td>
+<td>Native sight reactions on creatures and props, plus conversations at places</td>
+<td>Conversation set and world variable</td>
+</tr>
+<tr>
+<td><a href="tutorial-dialogs.html">Terminal dialogs</a></td>
+<td>Conversations with answers, your own speaker, terminal pictures, questions and calls from Sloane</td>
+<td>Custom dialog and terminal assets</td>
+</tr>
+<tr>
+<td><a href="tutorial-lines.html">Character conversations</a></td>
+<td>Subtitles between characters, played at a place or from a script</td>
+<td>Custom conversation set</td>
+</tr>
+<tr>
+<td><a href="tutorial-quests.html">Quests</a></td>
+<td>Quests in the game's list, objectives with markers, set by dialogs and scripts</td>
+<td>Custom quest and dialog assets</td>
+</tr>
+</tbody>
+</table>
+<h2 id="native-ui">Native UI</h2>
+<p>Use <a href="create-a-mod.html#settings">mod settings</a> for options the player changes in the Mods screen. Use <a href="scripting.html#interactive-panels-and-inventory-buttons">the UI API</a> when the player needs to perform an action from the inventory, a building window, or a wheel. Test opening the UI again and returning to the previous screen after closing it</p>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-window-button.html">Building window buttons</a></td>
+<td>A button in the window of chests and stations, the building's inventory from a script</td>
+<td>Existing building windows</td>
+</tr>
+<tr>
+<td><a href="tutorial-station-window.html">Authored station windows</a></td>
+<td>A building window with an editable layout, native target initialization and Blueprint controls</td>
+<td>Custom Widget Blueprint and building class</td>
+</tr>
+<tr>
+<td><a href="tutorial-panels.html">Inventory panels</a></td>
+<td>Rebindable inventory buttons and interactive panels with native input and closing</td>
+<td>Existing UI widgets</td>
+</tr>
+<tr>
+<td><a href="tutorial-wheel.html">Action wheels</a></td>
+<td>Native wheel pages, localized actions, disabled entries and callbacks</td>
+<td>Custom icon textures</td>
+</tr>
+</tbody>
+</table>
+<h2 id="blueprints-rigging-and-animation">Blueprints, rigging and animation</h2>
+<p>Use the <a href="authoring.html">authoring project</a> when a feature needs a Blueprint class, an animated object, or a model fitted to the game's skeleton. Check the imported rig in the reference pose and in motion, and check that any sockets and components the game uses still line up. For map edits that need new geometry, see <a href="tutorial-level.html#3-new-objects-a-level-of-the-mod">Making a level</a></p>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-player.html">Player mesh replacement</a></td>
+<td>Replace an existing player's body and head meshes with a live appearance setting</td>
+<td>Custom skeletal meshes and textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-animation.html">Animated models</a></td>
+<td>Moving parts and a looping animation, on a decoration or a held item</td>
+<td>Custom skeletal mesh and animation</td>
+</tr>
+<tr>
+<td><a href="tutorial-emotes.html">Emotes</a></td>
+<td>Entries in the native emote wheel, custom animation montages and scripted playback</td>
+<td>Custom animation montage and icons</td>
+</tr>
+<tr>
+<td><a href="tutorial-spawn.html">Scripted object spawning</a></td>
+<td>Placing objects of a class of the mod from a script, fixing them to the player</td>
+<td>Custom umbrella mesh</td>
+</tr>
+<tr>
+<td><a href="tutorial-creatures.html">Custom creatures</a></td>
+<td>A new creature based on a game one, with its own name, health, size, model and habitat</td>
+<td>Custom skeletal mesh and habitat level</td>
+</tr>
+<tr>
+<td><a href="tutorial-mount.html">Custom mounts</a></td>
+<td>A rideable creature with its own rig, saddle, attacks, hatching, evolution and mutations</td>
+<td>Custom skeletal meshes, rider sockets and hatching data</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shared-worlds">Shared worlds</h2>
+<p>Keep changes to the saved world on the host and let each player handle their own display and input. <a href="multiplayer.html">Multiplayer</a> explains which systems run on each side, who installs the mod, and how a mod can send messages between players</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="tutorials.html">Mod Examples</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#advanced-modding">Advanced Modding</a><ul>
+<li><a href="#runtime-behavior-and-saved-state">Runtime behavior and saved state</a></li>
+<li><a href="#native-ui">Native UI</a></li>
+<li><a href="#blueprints-rigging-and-animation">Blueprints, rigging and animation</a></li>
+<li><a href="#shared-worlds">Shared worlds</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

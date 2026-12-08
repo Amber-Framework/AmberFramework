@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creature habitat controls | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details open><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html" aria-current="page">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Creatures and characters</p><article><h1 id="creature-habitat-controls">Creature habitat controls</h1>
+<p>Finished project: <code>ModSource/Tutorials/PestLever</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>This page makes Pest Lever, a mod with aphids in a field and a lever that makes them leave or come back. The lever is the game's own switch with a name of its own, and the world saves its state</p>
+<p>The finished mod is in <code>ModSource/Tutorials/PestLever</code></p>
+<p><a class="image-link" href="assets/images/lever.jpg" target="_blank" rel="noopener" aria-label="Open The lever with the game&#x27;s prompt"><img alt="The lever with the game's prompt" src="assets/images/lever.jpg" /></a></p>
+<p>You need Unreal Engine to build the lever's class and the habitat (<a href="authoring.html">Authoring setup</a>)</p>
+<h2 id="1-the-world-variable">1. The world variable</h2>
+<p><code>variables.json</code> holds the value the habitat depends on:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;pestsOff&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Bool&quot;</span><span class="p">}}</span></span>
+</code></pre></div>
+<h2 id="2-the-habitat">2. The habitat</h2>
+<p><code>when</code> on a <a href="tutorial-creatures.html#4-its-habitat">habitat</a> in <code>SourceArt/assets.json</code> lets it spawn only while the condition holds:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;habitat&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Field&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;creature&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;at&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">-116300</span><span class="p">,</span><span class="w"> </span><span class="mi">101000</span><span class="p">,</span><span class="w"> </span><span class="mi">-4270</span><span class="p">],</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;radius&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">800</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;when&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;variable&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pestsOff&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equals&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>variable</code></td>
+<td>A world variable of this mod</td>
+</tr>
+<tr>
+<td><code>gameVariable</code></td>
+<td>Instead of <code>variable</code>, the ID of a variable of the game, such as <code>19A5A1F2-CF804723-8A262F17-B7BE065E</code>, the game's current day</td>
+</tr>
+<tr>
+<td><code>equals</code>, <code>notEqual</code>, <code>above</code>, <code>below</code>, <code>atLeast</code>, <code>atMost</code></td>
+<td>One comparison with a whole number, <code>true</code> or <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>When the condition stops holding, the creatures leave at once. When it holds again, a full group spawns as soon as a player is near</p>
+<h2 id="3-the-lever">3. The lever</h2>
+<p>The game's Playground has a switch, the building row <code>UGCSwitchButton</code>. It has its own prompt, handle, light and saved state. The game knows its buildings by their class, so the lever gets a class of its own, a child of the switch's, with nothing changed. A building entry without a <code>mesh</code> keeps the template's whole model:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;building&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;UGCSwitchButton&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>The manifest gives it its row, a build menu entry and the habitat's level:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PestLever&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">buildings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;UGCSwitchButton&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lever.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lever.text&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Lever&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BuildingRecipeTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StatueAphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">[</span><span class="s2">&quot;Building&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BuildingsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PestLever_Lever&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">[</span><span class="s2">&quot;Visibility&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Visible&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">[</span><span class="s2">&quot;Requirements&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">ingredients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Sap&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;/Game/Mods/PestLever/Habitats/L_Habitats&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<h2 id="4-the-script">4. The script</h2>
+<p><code>content/scripts/lever.lua</code> sets the variable whenever the switch changes:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onBuilding</span><span class="p">(</span><span class="s2">&quot;PestLever_Lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">lever</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">lever</span><span class="p">.</span><span class="nf">onOpenChanged</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">on</span><span class="p">)</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">variables</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;pestsOff&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">on</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<p><code>onOpenChanged</code> follows the game's own event of switches and doors. Any script, dialog or quest can set the variable too</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Place the lever near its habitat and use it. Its state switches the habitat's creatures on and off</p>
+<p>Next: <a href="tutorial-window-button.html">Building window buttons</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#creature-habitat-controls">Creature habitat controls</a><ul>
+<li><a href="#1-the-world-variable">1. The world variable</a></li>
+<li><a href="#2-the-habitat">2. The habitat</a></li>
+<li><a href="#3-the-lever">3. The lever</a></li>
+<li><a href="#4-the-script">4. The script</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

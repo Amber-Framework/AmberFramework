@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Amber Framework does | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html" aria-current="page">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="what-amber-framework-does">What Amber Framework does</h1>
+<p>Amber Framework is a mod loader and adds no game features by itself. It handles the work every mod would otherwise repeat, so mods are quicker to make, work together and survive game updates</p>
+<h2 id="what-amber-framework-does-for-you">What Amber Framework does for you</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What Amber Framework does</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installing and order</td>
+<td>Installs mods, checks dependencies and versions, keeps the load order, starts the game with the mods that are on and cleans up afterwards</td>
+<td><a href="players.html">Playing with mods</a></td>
+</tr>
+<tr>
+<td>Game data</td>
+<td>Adds rows to the game's tables and changes single fields, copies rows from templates, keeps the combined tables (<code>AllAttacks</code>, <code>Table_AllItems</code>) in step, writes gameplay tags. Two mods can change the same item</td>
+<td><a href="manifest.html">Manifest reference</a></td>
+</tr>
+<tr>
+<td>Text and languages</td>
+<td>Builds the game's text tables from plain language files and registers them. No Unreal Engine needed</td>
+<td><a href="tutorial-localization.html">Text and translations</a></td>
+</tr>
+<tr>
+<td>Your own assets</td>
+<td>Mounts the mod's cooked models, textures, sounds and Blueprints. Cooks them without opening the editor and applies the fixes this game needs (PadSM2, the exact bone pose of game skeletons)</td>
+<td><a href="models.html">Models</a></td>
+</tr>
+<tr>
+<td>Game systems</td>
+<td>Puts new things where the game looks for them: crafting menus, stations, the build menu, the Ranger terminal, chests, sign pictures, creatures, conversations and world variables</td>
+<td><a href="manifest.html">Manifest reference</a></td>
+</tr>
+<tr>
+<td>Saves</td>
+<td>Records the buildings of mods that ask for it in each save and brings them back when a removed mod returns. Places a mod's items once per saved world, with the record in the save</td>
+<td><a href="play-removing.html">Removing mods</a></td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Stores each mod's settings. Live settings reach the mod's scripts right away. The in-game Mods screen is a separate mod, Mods Menu</td>
+<td><a href="create-a-mod.html">Mod folder and mod.json</a></td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>Runs each mod's Lua scripts with the full UE4SS API, plus helpers for buildings, keys, settings, timers, conversations and world variables</td>
+<td><a href="scripting.html">Scripting</a></td>
+</tr>
+<tr>
+<td>Between mods</td>
+<td>If two mods set the same value, the last mod to write that value wins, and the mod manager shows which</td>
+<td><a href="manifest.html#rules-between-mods">Rules between mods</a></td>
+</tr>
+<tr>
+<td>Game updates</td>
+<td>Mods refer to rows and values by name, so most keep working. <code>cfstatus</code> shows which mods wait or failed</td>
+<td><a href="publishing.html">Publish a mod</a></td>
+</tr>
+<tr>
+<td>Finding things</td>
+<td>Exports the game's tables, loot lists and assets. Console commands show positions, nearby objects and the state of every mod</td>
+<td><a href="game-data.html">Game data</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-you-write">What you write</h2>
+<ul>
+<li>The mod's data: new rows, changed fields, recipes, terminal entries, in a Lua manifest</li>
+<li>The mod's text: one language file per language</li>
+<li>The mod's art: models, textures, sounds, made in your own tools and cooked with the pipeline</li>
+<li>The mod's behaviour: Lua scripts, with the whole UE4SS API</li>
+</ul>
+<p>The <a href="index.html#example-mods">example mods</a> show each of these, and the <a href="tutorials.html">tutorials</a> build them step by step</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="reference.html">Reference</a></div><div><span>Next</span><a href="manifest.html">Manifest reference</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#what-amber-framework-does">What Amber Framework does</a><ul>
+<li><a href="#what-amber-framework-does-for-you">What Amber Framework does for you</a></li>
+<li><a href="#what-you-write">What you write</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

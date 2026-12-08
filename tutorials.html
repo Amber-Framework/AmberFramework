@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mod Examples | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details open><summary>Example projects</summary><ul><li><a href="tutorials.html" aria-current="page">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Example projects</p><article><p><a id="tutorials"></a></p>
+<h1 id="mod-examples">Mod Examples</h1>
+<p>Start with <a href="tutorial-first-mod.html">First mod</a> to change an item and check it in game. <a href="tutorial-game-files.html">Game files</a> shows how to find the rows, meshes and textures the examples use</p>
+<p>The <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a> contains the example projects. Each guide points to its source folder or lists the files to use, followed by a build and an in-game check</p>
+<h2 id="items-recipes-and-effects">Items, recipes and effects</h2>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-item.html">Items and recipes</a></td>
+<td>New items from templates, recipes, item names in several languages, a Ranger terminal entry</td>
+<td>Custom icon textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-food.html">Food and drink</a></td>
+<td>Status effects, consumables, drinks and food</td>
+<td>Existing drink model and icon</td>
+</tr>
+<tr>
+<td><a href="tutorial-ammo.html">Bow ammunition</a></td>
+<td>An arrow for every bow, an attack with an effect on hit, a flying arrow of your own</td>
+<td>Custom projectile mesh and icon</td>
+</tr>
+<tr>
+<td><a href="tutorial-trinket.html">Trinkets</a></td>
+<td>An item for the trinket slot with an effect while worn, a trinket icon</td>
+<td>Custom icon texture</td>
+</tr>
+<tr>
+<td><a href="tutorial-consumable.html">Bandages</a></td>
+<td>A consumable that is not food, healing over time, a recipe in the crafting menu</td>
+<td>Custom icon texture</td>
+</tr>
+<tr>
+<td><a href="tutorial-effects.html">Status effects</a></td>
+<td>Own effect rows and icons, effects on a weapon's hits, <code>api.effects</code> in scripts</td>
+<td>Custom status-effect icon</td>
+</tr>
+<tr>
+<td><a href="tutorial-shop.html">Ranger terminal recipes</a></td>
+<td>New terminal entries, adding to another mod's entry, selling buildings</td>
+<td>Existing terminal and item assets</td>
+</tr>
+<tr>
+<td><a href="tutorial-station.html">Station recipes</a></td>
+<td>Recipes at the Oven, Kiln, Jerky Rack and other stations, production time</td>
+<td>Existing station and item assets</td>
+</tr>
+<tr>
+<td><a href="tutorial-own-station.html">Custom crafting stations</a></td>
+<td>A copy of the Oven with its own name and recipes</td>
+<td>Custom building class and icon</td>
+</tr>
+<tr>
+<td><a href="tutorial-enhancement.html">Enhancements</a></td>
+<td>An own choice at the Smithing Station with its own icon, item and damage</td>
+<td>Custom icon texture</td>
+</tr>
+<tr>
+<td><a href="tutorial-mutation.html">Mutations</a></td>
+<td>A mutation on the game's screen with its own icon, tiers counted by a script, and Luck as reward</td>
+<td>Custom icon and world variable</td>
+</tr>
+<tr>
+<td><a href="tutorial-bounty.html">Ranger challenges</a></td>
+<td>Craft, build and kill challenges in the game's list, with a Raw Science reward</td>
+<td>Custom Ranger Challenge classes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="models-and-appearances">Models and appearances</h2>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-model.html">Weapon models</a></td>
+<td>Importing a model, materials, cooking, placing the model in the hand</td>
+<td>Custom weapon mesh, materials and textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-tool.html">Off-hand lights</a></td>
+<td>A lantern on the torch with its own model, burn time and use under water</td>
+<td>Custom lantern mesh and textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-presets.html">Appearance settings</a></td>
+<td>A setting that switches an item's texture or model, several looks in one mod</td>
+<td>Custom canteen textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-replacement.html">Asset replacements</a></td>
+<td>Replacing a shared texture at its original path and changing an item's appearance with <code>skins</code></td>
+<td>Custom canteen texture</td>
+</tr>
+<tr>
+<td><a href="tutorial-decor.html">Decorations</a></td>
+<td>A building that only looks nice, with a model, a glow, a recipe and a terminal entry</td>
+<td>Custom mesh and material</td>
+</tr>
+<tr>
+<td><a href="tutorial-outfit.html">Outfits</a></td>
+<td>A look worn over any armor, chosen in the settings, like the Founders armor skins</td>
+<td>Custom clothing meshes and textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-transmog.html">Cosmetic slots</a></td>
+<td>Independent cosmetic appearances over equipped armor, with a toggle and saved selections</td>
+<td>Existing armor meshes</td>
+</tr>
+<tr>
+<td><a href="tutorial-looks.html">Creature appearance variants</a></td>
+<td>Variants of a creature's textures picked at random, weights, looks bound to an area or a place</td>
+<td>Custom creature textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-color-theme.html">SCA.B color themes</a></td>
+<td>A color theme for the SCA.B interface, picked in the Data menu like the game's</td>
+<td>Custom theme texture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="buildings-and-the-world">Buildings and the world</h2>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-storage.html">Storage chests</a></td>
+<td>A storage building with its own model and size, and the sizes of the game's chests</td>
+<td>Custom chest mesh, building class and icon</td>
+</tr>
+<tr>
+<td><a href="tutorial-chest.html">Chest replacements</a></td>
+<td>A new model, icon, size and sounds for a chest of the game</td>
+<td>Custom chest mesh, icon and sounds</td>
+</tr>
+<tr>
+<td><a href="tutorial-bed.html">Beds</a></td>
+<td>A new bed to build, the same look for a game bed through a setting</td>
+<td>Custom bed mesh, building class and textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-spawns.html">Creature spawn replacements</a></td>
+<td>Change what the game's spawners spawn, keeping kills and respawns</td>
+<td>Existing encounter classes</td>
+</tr>
+<tr>
+<td><a href="tutorial-walls.html">Walls, floors and doors</a></td>
+<td>Pieces on the building grid with their own material in the build menu, a door with its own leaf</td>
+<td>Custom meshes, textures and building classes</td>
+</tr>
+<tr>
+<td><a href="tutorial-signs.html">Sign pictures</a></td>
+<td>Your own pictures in the sign frames' Image Selector</td>
+<td>Custom sign textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-places.html">Map locations</a></td>
+<td>Places a player discovers, with the game's banner, a map icon and a Data menu page</td>
+<td>Custom map image</td>
+</tr>
+<tr>
+<td><a href="tutorial-world.html">World item placement</a></td>
+<td>Place a pickup that is recorded in the save and is not replenished after collection</td>
+<td>Existing item assets from dependency mods</td>
+</tr>
+<tr>
+<td><a href="tutorial-level.html">Map changes</a></td>
+<td>Removing map pieces and foliage, adding a level, moving pickups</td>
+<td>Custom level</td>
+</tr>
+<tr>
+<td><a href="tutorial-teleport.html">Fixed fast-travel stations</a></td>
+<td>A PTS station of the game at a fixed place, its names, repair and travel rules</td>
+<td>Existing PTS station class</td>
+</tr>
+<tr>
+<td><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></td>
+<td>A building that becomes a PTS station, names in build order</td>
+<td>Custom building and station classes</td>
+</tr>
+<tr>
+<td><a href="tutorial-notes.html">Notes and audio logs</a></td>
+<td>A note and a tape to find in the world, kept in the Data menu</td>
+<td>Custom note and audio-log assets</td>
+</tr>
+</tbody>
+</table>
+<h2 id="text-controls-and-ambience">Text, controls and ambience</h2>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>What it shows</th>
+<th>Assets in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tutorial-translation.html">Game translation</a></td>
+<td>The game's own lines in another language, and a new language in the menu</td>
+<td>Text tables generated by the packer</td>
+</tr>
+<tr>
+<td><a href="tutorial-localization.html">Text and translations</a></td>
+<td>Item, effect and building text in the game's 11 languages</td>
+<td>Text tables generated by the packer</td>
+</tr>
+<tr>
+<td><a href="tutorial-key.html">Rebindable controls</a></td>
+<td>A key in the game's Options, a button in the mod's settings</td>
+<td>Existing marker assets</td>
+</tr>
+<tr>
+<td><a href="tutorial-chat.html">Chat messages</a></td>
+<td>Localized author labels and colored messages in the native chat log</td>
+<td>Text tables generated by the packer</td>
+</tr>
+<tr>
+<td><a href="tutorial-markers.html">Trail marker icons</a></td>
+<td>Your own icons and colors for Trail Markers, in the world and on the map</td>
+<td>Custom icon textures</td>
+</tr>
+<tr>
+<td><a href="tutorial-vfx.html">Visual effects</a></td>
+<td>The game's effects and one of your own at a place, from a script, in the player's hand, for every player</td>
+<td>Custom Niagara systems and material</td>
+</tr>
+<tr>
+<td><a href="tutorial-sounds.html">Sound and music</a></td>
+<td>Own sounds at a place, music for a place and in the game's music groups, area sounds, creature sounds, replacing a game sound, sounds from a script</td>
+<td>Custom sound waves</td>
+</tr>
+<tr>
+<td><a href="tutorial-events.html">Calendar events</a></td>
+<td>An event of the mod between two dates, effects, music and looks during it or a game holiday, a script when it starts</td>
+<td>Existing visual effects and sounds</td>
+</tr>
+<tr>
+<td><a href="tutorial-data.html">Data menu</a></td>
+<td>A category in the left list, sections inside categories, a creature card</td>
+<td>Custom Data menu assets</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build-and-share">Build and share</h2>
+<p><a href="authoring.html">Authoring setup</a> gets Unreal ready to import or create models, textures, sounds, animations and Blueprints</p>
+<p><a href="build.html">Build and install</a> covers packing and cooking. Use <a href="publishing.html">Publish a mod</a> to prepare the download and choose a version</p>
+<p>For custom game behavior, native UI, and Blueprint classes, see <a href="advanced.html">Advanced Modding</a></p></article><nav class="neighbors" aria-label="Related pages"><div><span>Next</span><a href="advanced.html">Advanced Modding</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#mod-examples">Mod Examples</a><ul>
+<li><a href="#items-recipes-and-effects">Items, recipes and effects</a></li>
+<li><a href="#models-and-appearances">Models and appearances</a></li>
+<li><a href="#buildings-and-the-world">Buildings and the world</a></li>
+<li><a href="#text-controls-and-ambience">Text, controls and ambience</a></li>
+<li><a href="#build-and-share">Build and share</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

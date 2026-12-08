@@ -1,0 +1,2067 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifest reference | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html" aria-current="page">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="manifest-reference">Manifest reference</h1>
+<p>The manifest is <code>content/main.lua</code>. It describes what a mod adds and changes. A mod may split it over several <code>.lua</code> files in <code>content/</code>. They are merged in file name order. Files in <code>content/scripts/</code> are gameplay scripts (<a href="scripting.html">Scripting</a>)</p>
+<p>Row and field names come from the game. Look them up in the <a href="game-data.html">game data export</a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#shape-of-a-manifest">Shape of a manifest</a></li>
+<li><a href="#emotes">emotes</a></li>
+<li><a href="#assets">assets</a></li>
+<li><a href="#common-rules-for-new-rows">Common rules for new rows</a></li>
+<li><a href="#items">items</a>, <a href="#recipes">recipes</a>, <a href="#buildings">buildings</a>, <a href="#rows">rows</a>, <a href="#imports">imports</a></li>
+<li><a href="#skins">skins</a>, <a href="#outfits">outfits</a>, <a href="#playerlooks">playerLooks</a>, <a href="#cosmetics">cosmetics</a>, <a href="#colorthemes">colorThemes</a>, <a href="#shop">shop</a>, <a href="#buildsections">buildSections</a>, <a href="#craftsections">craftSections</a>, <a href="#enhancements">enhancements</a>, <a href="#mutations">mutations</a>, <a href="#spawns">spawns</a>, <a href="#places">places</a>, <a href="#storage">storage</a>, <a href="#windows">windows</a>, <a href="#signs">signs</a>, <a href="#markers">markers</a>, <a href="#datamenu">dataMenu</a>, <a href="#world">world</a>, <a href="#teleports">teleports</a>, <a href="#level">level</a>, <a href="#foliage">foliage</a>, <a href="#levels">levels</a>, <a href="#classes">classes and creatures</a>, <a href="#quests">quests</a>, <a href="#speakers">speakers</a>, <a href="#vfx">vfx</a>, <a href="#sounds">sounds</a>, <a href="#music">music</a>, <a href="#ambience">ambience</a>, <a href="#replacesounds">replaceSounds</a>, <a href="#looks">looks</a>, <a href="#events">events</a></li>
+<li><a href="#patches">patches</a>, <a href="#order">order</a> and <a href="#values">values</a></li>
+<li><a href="#rules-between-mods">Rules between mods</a></li>
+<li><a href="#loot">loot</a></li>
+<li><a href="#text">Text</a></li>
+<li><a href="#order-of-work-and-errors">Order of work and errors</a></li>
+</ul>
+<h2 id="emotes">emotes</h2>
+<p>Adds entries to the native emote wheel. Each entry has a stable <code>name</code>, an optional native <code>template</code> row (default <code>Wave</code>), <code>displayName</code> text key, <code>animation</code> montage path, <code>icon</code> texture path and <code>looping</code> flag. Relative asset paths resolve under <code>/Game/Mods/&lt;mod id&gt;/</code>. Without an animation override, each character retains its template's animation. New entries receive unique mod tags and are available without modifying unlock save data.</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">emotes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stretch&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wave&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;stretch.name&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">animation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Animations/AM_Stretch&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The animation must be an <code>AnimMontage</code> on the native player skeleton. See <a href="tutorial-emotes.html">Emotes</a> for the full field list, the animation cooking format and the script API.</p>
+<h2 id="shape-of-a-manifest">Shape of a manifest</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">namespace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nv">buildings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nv">imports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">skins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">loot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>the mod id</td>
+<td>Must equal <code>id</code> in <code>mod.json</code></td>
+</tr>
+<tr>
+<td><code>namespace</code></td>
+<td>string</td>
+<td>the mod id</td>
+<td>Prefix of every row the mod creates: <code>&lt;namespace&gt;_&lt;name&gt;</code>. Letters, digits, <code>_</code> and <code>-</code>, starts with a letter, at most 64 characters. All files of a mod must use the same one</td>
+</tr>
+<tr>
+<td><code>exactNames</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td><code>true</code> keeps the names of all new items, buildings, recipes and rows of this file, without the prefix, as <code>exactName</code> does for one row (<a href="#common-rules-for-new-rows">Common rules</a>)</td>
+</tr>
+<tr>
+<td><code>assets</code> to <code>loot</code></td>
+<td>lists</td>
+<td>empty</td>
+<td>The sections below</td>
+</tr>
+</tbody>
+</table>
+<p>Other keys are ignored</p>
+<p>A manifest can also return a function. It is called once at game start with the mod's settings and returns the table:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">settings</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="p">{</span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AllItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpearTier3&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">CritChance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">settings</span><span class="p">.</span><span class="py">critChance</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="mf">0.25</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}}</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<p><code>settings</code> holds the values from <code>settings.json</code> with every default from <code>settings.schema.json</code> filled in (<a href="create-a-mod.html#settings">Mod folder and mod.json</a>). Changing a setting in the game does not run the manifest again. Only scripts and <a href="#skins">skins with a choice</a> follow live changes</p>
+<p>Manifests run in a sandbox. Available: <code>assert</code>, <code>error</code>, <code>ipairs</code>, <code>next</code>, <code>pairs</code>, <code>pcall</code>, <code>xpcall</code>, <code>select</code>, <code>type</code>, <code>tonumber</code>, <code>tostring</code>, <code>rawequal</code>, <code>rawget</code>, <code>rawlen</code>, <code>rawset</code>, <code>setmetatable</code>, <code>getmetatable</code> and the <code>string</code>, <code>table</code>, <code>math</code> and <code>utf8</code> libraries. Not available: <code>print</code>, <code>require</code>, <code>io</code>, <code>os</code>, <code>load</code>, <code>dofile</code>, <code>debug</code>, <code>coroutine</code>. A manifest that runs too long (about 200 million steps) stops with "manifest step limit exceeded"</p>
+<h2 id="assets">assets</h2>
+<p>Assets are loaded before anything else and stay loaded for the session</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Icons/T_Icon.T_Icon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">expectedClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Script/Engine.Texture2D&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Blueprints/BP_Lamp.BP_Lamp_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;class&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">expectedClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Script/Engine.Actor&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>required</td>
+<td>Object path under <code>/Game/</code>: <code>/Game/Folder/Name.Name</code></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>"object"</code></td>
+<td><code>"class"</code> loads a Blueprint class (path ends in <code>_C</code>)</td>
+</tr>
+<tr>
+<td><code>expectedClass</code></td>
+<td>none</td>
+<td>Class path the asset must be. For a class asset, the class it must derive from</td>
+</tr>
+</tbody>
+</table>
+<p>List an asset when a field refers to your texture, sound or class by path. Tables need no entry: a table that a patch, row, import or row reference names by object path loads with the mod</p>
+<p>Errors such as "Asset could not be loaded" or "Asset class mismatch" turn the mod off</p>
+<h2 id="common-rules-for-new-rows">Common rules for new rows</h2>
+<p>Items, recipes, buildings, rows and imports create new rows by copying an existing one</p>
+<ul>
+<li><code>name</code> becomes the row name <code>&lt;namespace&gt;_&lt;name&gt;</code>. Letters, digits, <code>_</code> and <code>-</code>, starts with a letter, at most 64 characters</li>
+<li><code>template</code> is the existing row to copy. It must exist in the target table. While it does not, the mod waits ("not ready"). If it is still missing when a world starts loading, the mod is turned off</li>
+<li><code>template</code> can also be a new row of the same mod in the same section, by its full name (<code>MyMod_Burn</code>). The copy gets that entry's keys and fields, and its own <code>fields</code> on top</li>
+<li><code>fields</code> sets fields of the copy: <code>{FieldName = value}</code>. Nested fields use dots, such as <code>["PlacementData.bPermitForUGC"] = false</code>. A name that stands inside a struct fails with its full path: "property not found, it is PlacementData.UGCSubcategoryTag". Values are described in <a href="#values">Values</a></li>
+<li>A field can name any new row of the mod, also one declared further down or in another file</li>
+<li><code>exactName = true</code> keeps <code>name</code> as it is, without the namespace. It works for <code>rows</code>, <code>items</code>, <code>buildings</code> and <code>recipes</code>. Other keys that name the row, such as <code>crafts</code>, <code>world</code> and <code>storage</code>, use the name as it is. Use it for rows that other assets or old saves know by their exact name, for example when a mod moves from table files to the framework. An item or building with its own model names the same row in its <code>SourceArt/assets.json</code> entry, <code>"row": "OldName"</code> (<a href="models.html#item-entry">Models</a>). <code>exactNames = true</code> at the top of a file does this for every new row of the file, and <code>exactName = false</code> keeps the prefix for one of them. With <code>upsert = true</code> as well, a row of that name that already exists gets the fields set instead of being a collision</li>
+<li><code>table</code> takes the registry name (<code>StatusEffectsTable</code>) or the object path (<code>/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects</code>). Both name the same table</li>
+<li>The same row may not be declared twice in a manifest ("duplicate row declaration"). A row name another mod already uses is a collision and turns the mod off</li>
+<li>A copy made in a composite table, such as <code>AllItemsTable</code>, also goes into the smaller table that holds the template, such as <code>Table_Items_Accessories</code>. Game lists built from the smaller tables, like the Playground catalog, show it too</li>
+</ul>
+<h2 id="items">items</h2>
+<p>New rows in <code>AllItemsTable</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Dagger&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SwordAntRed&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;dagger.name&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;dagger.description&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Tier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">CritChance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="nv">Icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Icons/T_Dagger.T_Dagger&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Dagger&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>template</code>, <code>fields</code></td>
+<td>See <a href="#common-rules-for-new-rows">Common rules</a></td>
+</tr>
+<tr>
+<td><code>displayName</code>, <code>description</code></td>
+<td>Keys of the mod's language files, see <a href="#text">Text</a>. A number uses a text the game already has</td>
+</tr>
+<tr>
+<td><code>ammo</code></td>
+<td>Ammunition of a ranged weapon: <code>{{item = "SplinterShot", attack = {table = attackTable, row = "MyMod_Shot"}}}</code>. <code>item</code> is a full row name</td>
+</tr>
+<tr>
+<td><code>ammoFor</code></td>
+<td>Makes the item ammunition of existing weapons: <code>{like = "Arrow", attack = {table = attackTable, row = "MyMod_Shot"}}</code> adds it to every weapon that takes the game's Arrow, a mod's own bow with Arrow included. <code>weapons = {"Bow"}</code> names weapons by row name instead or as well. The weapon's own ammo stays</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Name of the item's entry in <code>SourceArt/assets.json</code>. The item then uses its own classes, see <a href="models.html">Models</a></td>
+</tr>
+<tr>
+<td><code>inspectModel</code></td>
+<td>Name of an item model entry with <code>inspect</code> enabled, for its separate preview actor (<a href="models.html#inspect-actors">Inspect actors</a>)</td>
+</tr>
+<tr>
+<td><code>helmetOverlay</code></td>
+<td>Texture object path for the native helmet HUD overlay (<a href="item-fields.html#helmet-overlays">Helmet overlays</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><a href="item-fields.html">Item fields</a> covers nested arrays, enhancement tag changes, repairs and preview actors. The <a href="native-item-fields.html">native item-field catalog</a> lists every field with its type and a Lua example</p>
+<h2 id="recipes">recipes</h2>
+<p>New rows in <code>CraftingRecipeTable</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Dagger&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BowWorkbench&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">crafts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Dagger&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ingredients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AcornShell&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">unlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">CategoryTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;(TagName=&quot;Recipe.Crafting.Tools.Ranged&quot;)&#39;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crafts</code></td>
+<td>Short name of an item of this mod. To craft a game item or another mod's item, use <code>result</code></td>
+</tr>
+<tr>
+<td><code>ingredients</code></td>
+<td>List of <code>{item = full row name, count = 1 or more}</code>. Replaces <code>Requirements</code></td>
+</tr>
+<tr>
+<td><code>unlocked</code></td>
+<td><code>true</code>: the recipe is known from the start. Otherwise it has to be unlocked, for example at the Ranger terminal (<a href="tutorial-item.html#5-sell-the-recipe-at-the-ranger-terminal">Items and recipes</a>)</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>Full row name of a game item or another mod's item to craft. Use one of <code>crafts</code> or <code>result</code></td>
+</tr>
+<tr>
+<td><code>station</code></td>
+<td>Where it is crafted: <code>Workbench</code>, <code>Forge</code> (the Oven), <code>Kiln</code>, <code>DryingRack</code>, <code>CookingStation</code>, <code>Mixer</code>, <code>RoastingSpit</code> and others, see <a href="tutorial-station.html#stations">Stations</a>. A full tag (<code>ItemProcessing.Refining</code>) is used as written. The name of a station of this mod (<code>station = true</code> on a building) means that station. Default: the template's station</td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td>Production time in game hours at a station that takes time, such as the Oven or the Jerky Rack</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>How many items one craft makes</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Tab and section of the crafting menu as a tag, for example <code>"Recipe.Crafting.Materials.Refined"</code>: the Resources tab, its Refined section. A mod's own section is made with <a href="#craftsections">craftSections</a></td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>Any other field of the recipe row</td>
+</tr>
+</tbody>
+</table>
+<p>A recipe that copies another recipe of the same mod inherits its output. Setting <code>result</code> on the copy replaces the inherited <code>crafts</code>, and setting <code>crafts</code> replaces the inherited <code>result</code>. Selecting both outputs in one declaration is an error</p>
+<p>The <a href="native-recipe-fields.html">native recipe-field catalog</a> lists every field accepted by <code>fields</code>, including requirements, modifiers and meta-recipe variants</p>
+<h2 id="buildings">buildings</h2>
+<p>New rows in <code>BuildingsTable</code>. The game tells buildings apart by their Blueprint class, so a new building needs its own class (<a href="tutorial-building.html">Scripted buildings</a>)</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">buildings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SlotMachine&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StatueAphid&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;slotMachine.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;slotMachine.description&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SlotMachine&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>A text key comes from the mod's language files. A number is a string of the game's <code>game/buildings</code> table. The building appears in the build menu once a <code>BuildingRecipeTable</code> row points at it (see <a href="#rows">rows</a>)</p>
+<p><code>station = true</code> makes a copy of the Workbench or a production station (the Oven <code>Smelter</code>, the Kiln, the Cookery <code>CookingStation</code> or the Quern) a station of its own. It gets the crafting tag <code>CraftingBuilding.&lt;namespace&gt;.&lt;name&gt;</code> and offers only recipes that name it in their <code>station</code>. The building needs a <code>model</code>. Its name and icon identify the station in recipe hints, and its name heads the window. Production stations also use its <code>description</code> as the line under the name. Tutorial: <a href="tutorial-own-station.html">Custom crafting stations</a></p>
+<h2 id="rows">rows</h2>
+<p>New rows in any table, such as attacks, status effects, building recipes and terminal entries</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BuildingRecipeTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LampGnat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SlotMachine&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BuildingsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_SlotMachine&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Requirements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">ingredients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Clay&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>A <code>GlobalTableData</code> name or a loaded table's object path</td>
+</tr>
+<tr>
+<td><code>template</code>, <code>name</code>, <code>fields</code></td>
+<td>See <a href="#common-rules-for-new-rows">Common rules</a></td>
+</tr>
+</tbody>
+</table>
+<p>Rows are created before items, so items can point at new attacks and effects</p>
+<p>A <code>BuildingRecipeTable</code> row that sets <code>Building</code> leaves the template's group of variants (the game's gnat lamp is the "Gnat" variant of "Lamp"), so the build menu offers no swap to the template. To join a group, set <code>MetaRecipe</code> or one of its fields, as the <a href="tutorial-walls.html">walls tutorial</a> does</p>
+<p>A status effect with its own icon, on a weapon's hits: <a href="tutorial-effects.html">Status effects</a></p>
+<h3 id="proximity-trigger-rows">Proximity-trigger rows</h3>
+<p>A proximity effect uses two tables. The status-effect row sets its radius and points to a row in <code>CDT_ProximityTriggers</code>. That row selects nearby characters and lists the effects they receive</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span></span>
+<span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">proximity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/DataTables/StatusEffects/CDT_ProximityTriggers.CDT_ProximityTriggers&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Slow&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MovementSlowMediumShort&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">DurationType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Infinite&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">proximity</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Nearby&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArmorAntSetTriggeredAttackUp&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">ApplyToCharactersWithAnyOfTheseTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;(GameplayTags=((TagName=&quot;Stats.Creatures&quot;)))&#39;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">DontApplyToCharactersWithAnyOfTheseTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;(GameplayTags=((TagName=&quot;Stats.Creatures.Buggie&quot;)))&#39;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">StatusEffectsToApply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_Slow&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aura&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ProximityTriggerChillReductionSmall&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">ExtraData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">proximity</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_Nearby&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Give <code>MyMod_Aura</code> to its source character through equipment or <a href="tutorial-effects.html#4-from-a-script">a script</a>. <code>Value</code> is the radius in centimeters. <code>ExtraData</code> is one row reference and uses <code>handle</code>. <code>StatusEffectsToApply</code> is an array and uses <code>handles</code>, including when it has one entry</p>
+<p><code>ApplyToCharactersWithAnyOfTheseTags</code> selects the nearby characters. <code>DontApplyToCharactersWithAnyOfTheseTags</code> excludes matching characters. The example slows nearby creatures and excludes buggies</p>
+<p>For a bonus on the source character, set the aura's <code>Type</code> to <code>ProximityTriggerSelf</code>. Its tag filters describe the nearby characters that activate that bonus. The game removes the granted effects when their source is removed or the proximity overlap ends</p>
+<h2 id="imports">imports</h2>
+<p>Copies rows from another table, for example a terminal entry from a different terminal table</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">imports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Releases/Release_0_3_0/Blueprints/DataTables/TechTreeTables/Table_TechTree_PumpkinPatch.Table_TechTree_PumpkinPatch&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/TechTreeTables/Table_TechTree_InitialData.Table_TechTree_InitialData&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SmithingSpicy&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Arsenal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">}}}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Object path of the table to copy from. It is loaded automatically</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td>Target table. Its row type must match the source exactly</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td><code>{row = source row, name = new short name (default: same as row), fields = {...}}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="skins">skins</h2>
+<p>A skin gives an existing item or building the classes of a model, without a new row. The game's item keeps its name, stats and recipe. Only the look changes. The model's entry in <code>SourceArt/assets.json</code> names the game row with <code>row</code> (<a href="models.html#skins">Skins</a>)</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">skins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BedSimple&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">choice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;simpleBed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">models</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Minecraft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SimpleBedLook&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>item</code></td>
+<td>Row in <code>AllItemsTable</code></td>
+</tr>
+<tr>
+<td><code>building</code></td>
+<td>Row in <code>BuildingsTable</code>. Use one of <code>item</code> or <code>building</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Name of the model's entry in <code>SourceArt/assets.json</code></td>
+</tr>
+<tr>
+<td><code>choice</code>, <code>models</code></td>
+<td>A skin that follows a choice setting of the mod: <code>models = {Value = model name}</code>. A value without a model keeps the game's classes. Tutorial: <a href="tutorial-presets.html">Appearance settings</a></td>
+</tr>
+</tbody>
+</table>
+<p>When two mods skin the same row, the last one in load order wins. See <a href="tutorial-bed.html#4-the-look-of-the-simple-bed">Beds</a> for the mesh, material and setting in this example</p>
+<h2 id="outfits">outfits</h2>
+<p>A look the player wears over any armor, in the two slots of the game's own skins. The armor keeps working</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">outfits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Diamond&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">choice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;look&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Diamond&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the outfit, and of its <code>outfit</code> entry in <code>SourceArt/assets.json</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Name of the <code>outfit</code> entry when it differs from <code>name</code></td>
+</tr>
+<tr>
+<td><code>choice</code>, <code>value</code></td>
+<td>It is worn while this setting of the mod has this value. Without them it is always worn</td>
+</tr>
+<tr>
+<td><code>head</code>, <code>body</code></td>
+<td><code>false</code> leaves that part out</td>
+</tr>
+</tbody>
+</table>
+<p>With several outfits, the first one in the last mod of the load order whose setting matches is worn. Tutorial: <a href="tutorial-outfit.html">Outfits</a></p>
+<h2 id="playerlooks">playerLooks</h2>
+<p>Changes the body and/or head mesh of an existing player character. One profile can work on any of the four native characters, with an optional setting to choose the target:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">playerLooks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">character</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Any&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">characterSetting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;character&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_CustomBody&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_CustomHead&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">hideHair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">}},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>character</code></td>
+<td><code>Any</code>, <code>Max</code>, <code>Hoops</code>, <code>Pete</code> or <code>Willow</code>. Any permits the profile on whichever native character a player uses</td>
+</tr>
+<tr>
+<td><code>characterSetting</code></td>
+<td>With <code>character = "Any"</code>, an optional choice setting whose values are Any, Max, Hoops, Pete and Willow. Restricts the profile to the selected character. An unknown value selects no profile</td>
+</tr>
+<tr>
+<td><code>body</code>, <code>head</code></td>
+<td>Separate skeletal meshes. Either can be omitted to keep the original part</td>
+</tr>
+<tr>
+<td><code>hideHair</code></td>
+<td><code>true</code> hides the game's separate hair meshes while the profile is selected</td>
+</tr>
+<tr>
+<td><code>choice</code>, <code>value</code></td>
+<td>Select this profile while the named setting equals this string, boolean or number. Omit both for an always-selected profile</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>Alternative to <code>body</code>/<code>head</code>: one combined mesh with the game's body/head material-slot layout</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>With <code>mesh</code>, the native character whose material masks split body and head. Defaults to a fixed <code>character</code> target and must be explicit with <code>character = "Any"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Paths may be relative to <code>/Game/Mods/&lt;mod id&gt;/</code> or full asset paths. All meshes must use the native player skeleton, <code>/Game/_Augusta/Art/Characters/Player_Male01/SK_Male_Teen_01_Skeleton</code>. A different skeleton is rejected before changing the character. The framework does not retarget rigs at runtime.</p>
+<p>The first matching entry in the last enabled mod wins for the local player's character. A choice with no matching entry restores the original meshes, materials and hair. The selected profile is reapplied when a world loads. First-person arms and equipment keep their own components. Appearance selections are sent through the host to other players.</p>
+<p>Tutorial: <a href="tutorial-player.html">Replace a player character</a>.</p>
+<h2 id="cosmetics">cosmetics</h2>
+<p>A catalog of skeletal appearances selected by a mod's script through <a href="scripting.html#cosmetic-slots">api.cosmetics</a>. The framework creates visual components following the player's animated bones; equipped items and their stats stay in the game's equipment system.</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">cosmetics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Cap&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;head&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Cap&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">hide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;head&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;hair&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Coat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;top&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Coat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">femaleMesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Coat_F&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Sleeves&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="nv">hide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;chest&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;arms&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Unique appearance identifier within the mod</td>
+</tr>
+<tr>
+<td><code>slot</code></td>
+<td>Logical slot identifier shared between mods, such as <code>head</code>, <code>top</code>, <code>bottom</code> or <code>feet</code></td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>Skeletal mesh using compatible player bone names and a matching reference pose</td>
+</tr>
+<tr>
+<td><code>femaleMesh</code></td>
+<td>Optional alternative for female characters; defaults to <code>mesh</code></td>
+</tr>
+<tr>
+<td><code>parts</code></td>
+<td>Alternative to <code>mesh</code>/<code>femaleMesh</code>: one to eight tables with those mesh fields</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td>Native visuals to hide: <code>head</code>, <code>chest</code>, <code>arms</code>, <code>legs</code>, <code>hair</code>, <code>headSkin</code>, <code>bodySkin</code>. Omitted means no native visuals are hidden</td>
+</tr>
+</tbody>
+</table>
+<p>Paths may be relative to <code>/Game/Mods/&lt;mod id&gt;/</code> or full asset paths. The meshes carry their own materials. Slot declarations alone do not force an appearance: the mod chooses one through the API. Selections persist per character and world. The last enabled mod with a selected appearance wins for a shared slot.</p>
+<p>Changing the catalog requires a restart. Selecting an already declared appearance applies live. A toggle, wardrobe interface, station, clothing assets and unlock rules belong in the mod. Example: <a href="tutorial-transmog.html">Transmog</a>.</p>
+<h2 id="colorthemes">colorThemes</h2>
+<p>SCA.B 2K color themes. The player picks a theme in the Data menu under SCA.B 2K, like the themes found in the game</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">colorThemes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Amber&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LCD&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;theme.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;theme.description&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/AmberTheme/Icons/T_AmberThemeIcon.T_AmberThemeIcon&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">screen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/AmberTheme/Materials/MI_AmberThemeScreen.MI_AmberThemeScreen&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">unlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalBG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;6B4416&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;E8A33A&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Augusta_BgBannerDark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;99140B02&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the theme, and of its <code>colorTheme</code> entry in <code>SourceArt/assets.json</code>. Its key item is <code>&lt;namespace&gt;_&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>The game theme it starts from, with its colors and its key item: <code>SubjectV</code>, <code>Aquatic</code>, <code>BURGL</code>, <code>DarkMode</code>, <code>LCD</code>, <code>RetroMaine</code>, <code>ClassicOminent</code>, <code>RangerStation</code>, or a teen's own <code>Max</code>, <code>Hoops</code>, <code>Pete</code> or <code>Willow</code>. Default: <code>LCD</code></td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td>Colors by name, as <code>RRGGBB</code> or <code>AARRGGBB</code> with the alpha first, the way FModel shows them. The others keep the template's</td>
+</tr>
+<tr>
+<td><code>displayName</code>, <code>description</code></td>
+<td>Text keys of the theme in the Data menu</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Its picture in the Data list, a texture</td>
+</tr>
+<tr>
+<td><code>screen</code></td>
+<td>Material of the SCA.B screen in its picture. Default: the template's</td>
+</tr>
+<tr>
+<td><code>unlocked</code></td>
+<td><code>true</code> gives it to every player from the start, like the teens' own themes</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>Other fields of the key item row</td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>unlocked</code>, a script of the mod gives it with <code>api.giveKeyItem("&lt;namespace&gt;_&lt;name&gt;")</code>, see <a href="scripting.html">Scripting</a></p>
+<p>A theme has 112 colors. The game's themes differ in these 30: <code>SCABosAccentOne</code>, <code>SCABOSAccentTwo</code>, <code>SCABOSAccentThree</code>, <code>BottomButton</code>, <code>BottomButtonDisabled</code>, <code>BottomButtonOver</code>, <code>Selecting</code>, <code>Selected</code>, <code>HeaderText</code>, <code>GlobalBG</code>, <code>Augusta_BgBannerDark</code>, <code>Augusta_BgBannerLight</code>, <code>Augusta_BgTram</code>, <code>Augusta_BgBannerEffects</code>, <code>Augusta_BgPopups</code>, <code>Augusta_InventoryGearText</code>, <code>Augusta_InventoryGearOutlineText</code>, <code>Augusta_SCABTabSelected</code>, <code>Augusta_StrokeBanner</code>, <code>Augusta_StatsBarNormal</code>, <code>Augusta_StatsBarHighlight</code>, <code>Augusta_MainSelectorBg</code>, <code>Augusta_MainSelectorGradient</code>, <code>Augusta_MainSelectorBevel</code>, <code>Augusta_MainSelectorBlur</code>, <code>Augusta_TooltipColor</code>, <code>Augusta_TooltipColorDisabled</code>, <code>Augusta_PanelSelectionBg</code>, <code>Augusta_MapColorBg</code> and <code>Augusta_MapColorScanner</code>. All 112 are in <code>GlobalColorList</code> of any theme in <code>/Game/UI/GlobalColor</code>, which FModel opens</p>
+<p>Each theme is a gameplay tag <code>ColorTheme.&lt;namespace&gt;.&lt;name&gt;</code>. The save keeps the chosen theme by its class, and without the mod it loads with the teen's own theme. Tutorial: <a href="tutorial-color-theme.html">SCA.B color themes</a></p>
+<h2 id="shop">shop</h2>
+<p>Entries at the Ranger terminal. A new entry:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">shop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Arsenal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;arsenal.title&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Helmet&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SteelGear_Arsenal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Rifle&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>New entry <code>&lt;namespace&gt;_&lt;name&gt;</code>. Use one of <code>name</code> or <code>entry</code></td>
+</tr>
+<tr>
+<td><code>entry</code></td>
+<td>Full row name of an existing entry to add unlocks to</td>
+</tr>
+<tr>
+<td><code>cost</code></td>
+<td>Price in Raw Science. Required with <code>name</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Key of the mod's language files</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Key of the mod's language files. The text replaces the list of what the entry contains, so leave it out for recipes and buildings</td>
+</tr>
+<tr>
+<td><code>recipes</code>, <code>buildings</code></td>
+<td>Short names of this mod's crafting and building recipes</td>
+</tr>
+<tr>
+<td><code>unlocks</code></td>
+<td>Other rows: <code>{{table = "CraftingRecipeTable", row = "BowWorkbench"}}</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Terminal tab tag. Default: the template's tab</td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td>Object path of the terminal table. Default: <code>Table_TechTree_InitialData</code></td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td><code>{table, row}</code> of the entry to copy. Default: <code>SmithingSpicy</code> from <code>Table_TechTree_PumpkinPatch</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <code>name</code> entry becomes an <a href="#imports">import</a> plus an <code>append</code> patch on <code>UnlockData</code>. An <code>entry</code> becomes only the patch. Tutorial: <a href="tutorial-shop.html">Ranger terminal recipes</a></p>
+<h2 id="spawns">spawns</h2>
+<p>Changes what the game's creature spawners spawn, on the host. <code>creature</code> and <code>replace</code> are rows of <code>Table_CharacterData</code>. A mod's own creature is <code>&lt;namespace&gt;_&lt;name&gt;</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">spawns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">112444</span><span class="p">,</span><span class="w"> </span><span class="mi">121523</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2521</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nv">replace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Weevil&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Weevil&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>creature</code></td>
+<td>Creature row or full class path to match</td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td>Row or full class path of the replacement creature</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Number of creatures per matching entry. Use <code>count = 0</code> to keep the entry and spawn zero creatures. With <code>count</code> alone the class stays the same</td>
+</tr>
+<tr>
+<td><code>remove</code></td>
+<td><code>true</code> takes the entry out of the spawner</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Only an encounter with this actor name</td>
+</tr>
+<tr>
+<td><code>near</code>, <code>radius</code></td>
+<td>Only spawners within <code>radius</code> (default 1000) of <code>{x, y, z}</code>. Leave both <code>name</code> and <code>near</code> blank to match across the map</td>
+</tr>
+</tbody>
+</table>
+<p>On first load, a regular spawner with a single creature type applies the edit to its existing group. Mixed and quest spawners use the edited list when they next spawn. The game's death and respawn rules still apply. See <a href="tutorial-spawns.html">Creature spawn replacements</a></p>
+<h2 id="buildsections">buildSections</h2>
+<p>Sections of the build menu. <code>name</code> follows <code>Recipe.Building.Structure.</code>, so <code>Walls.Brick</code> joins the Walls tab. <code>text</code> is the section's name. A recipe joins a section with its <code>CategoryTag</code>. Tutorial: <a href="tutorial-walls.html">Walls, floors and doors</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">buildSections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Walls.Brick&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;section.walls&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="craftsections">craftSections</h2>
+<p>Sections of the crafting menu's tabs. <code>name</code> follows <code>Recipe.Crafting.</code> and starts with the tab: <code>Consumables</code>, <code>Materials</code> (Resources), <code>Tools</code> (Weapons), <code>Gear</code> (Armor) or <code>OmniTool</code>. <code>text</code> is the section's name. The section comes last in its tab. A recipe joins it with <code>category</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">craftSections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Tools.Firearms&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;section.firearms&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+<span class="code-line"><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BowWorkbench&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">crafts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Recipe.Crafting.Tools.Firearms&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The tabs themselves are fixed in the game's menu, so a mod cannot add a tab. The player's inventory has no categories: it is one list of slots. Example: <code>ModSource/ArsenalWeapons/content/example_rifle.lua</code></p>
+<h2 id="enhancements">enhancements</h2>
+<p>Bonus enhancements of the Smithing Station, chosen after a weapon's three whetstone levels, like Mighty and the elements. Tutorial: <a href="tutorial-enhancement.html">Enhancements</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">enhancements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FrostEdge.Frost&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;frost.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">damage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FreshSlashing&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;FrostEdge_Shard&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;FrostEdge_Shard&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">weapons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;SwordAntRed&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;MantisBlade&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The tag <code>WeaponUpgrade.&lt;name&gt;</code>. Start it with the mod's id</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Its name at the station and on the weapon</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>Full item rows the station asks for: the first for level 4, the second for level 5</td>
+</tr>
+<tr>
+<td><code>weapons</code></td>
+<td>Full item rows that list it at the station</td>
+</tr>
+<tr>
+<td><code>damage</code></td>
+<td>One of the game's damage types by name, such as <code>FreshSlashing</code>, <code>SpicyStabbing</code> or <code>SourGeneral</code>, or a class path. Without it, like Mighty, it names no damage type</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Picture of its choice at the station. Default: Mighty's</td>
+</tr>
+<tr>
+<td><code>slotImage</code></td>
+<td>Picture behind the weapon's slot. Default: Mighty's</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mutations">mutations</h2>
+<p>Mutations on the game's Mutations screen, each with tiers the game unlocks from a counter. Tutorial: <a href="tutorial-mutation.html">Mutations</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">mutations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LuckyStreak&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lucky.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lucky.description&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">tab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Exploration&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;jackpots&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">tiers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">         </span><span class="p">{</span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lucky.tier1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lucky.goal1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;SlotMachine_Luck1&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">         </span><span class="p">{</span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lucky.tier2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;lucky.goal2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;SlotMachine_Luck2&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">     </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The row <code>&lt;mod&gt;_&lt;name&gt;</code> of the game's <code>PerksTable</code></td>
+</tr>
+<tr>
+<td><code>text</code>, <code>description</code></td>
+<td>Its name and description on the screen</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Its picture, a texture of the mod. Default: Royal Termissary's</td>
+</tr>
+<tr>
+<td><code>tab</code></td>
+<td>The group on the screen. <code>Abilities</code> (shown as Combat Abilities), <code>Exploration</code> (default) or <code>Survival</code>: the player turns it on. <code>Combat</code>: passive, it works on the player from its first tier, and not while the player rides a buggy. <code>Ants</code>, <code>Ladybugs</code>, <code>Spiders</code> or <code>ToeBiter</code>: passive, it works on that kind of buggy while the player rides it</td>
+</tr>
+<tr>
+<td><code>counter</code></td>
+<td><code>{variable = name}</code>, a <a href="scripting.html#world-variables">world variable</a> of the mod, or <code>{stat = path}</code>, one of the game's counters such as <code>/Game/Design/Perks/Stats/Discoveries/Stat_Discover_AllPOI.Stat_Discover_AllPOI</code></td>
+</tr>
+<tr>
+<td><code>tiers</code></td>
+<td>Each tier: <code>at</code>, the counter value that unlocks it, higher than the tier before; <code>text</code>, its line in the list; <code>description</code>, the goal shown until it is reached; <code>effects</code>, full rows of <code>Table_StatusEffects</code> it gives</td>
+</tr>
+</tbody>
+</table>
+<p>A mutation that is on gives the effects of its highest tier. A buggy's mutation counts by a world variable of the mod: the game counts its own buggy mutations for each buggy, so the framework raises a mod's from the variable, for every player</p>
+<h2 id="storage">storage</h2>
+<p>Chest sizes. A new chest sets its size on the building:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">buildings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Chest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StorageBig&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">},</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{...}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>A game chest gets a new size through the top-level list:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StorageBig&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>building</code></td>
+<td>Row in <code>BuildingsTable</code> of a chest</td>
+</tr>
+<tr>
+<td><code>slots</code></td>
+<td>Number of slots, 1 to 1000. The game's chests have 20 (Storage Basket), 40 (Storage Chest) and 60 (Large Storage Chest). A chest with more than 6 rows scrolls in its window</td>
+</tr>
+</tbody>
+</table>
+<p>When two mods size the same chest, the later one in load order is used. The size applies to new chests and to chests already built, including chests loaded from a save. If the size goes down again, for example when the mod is removed, a chest keeps the items past the new size in the save, but has more items than slots. Empty the extra slots before lowering a size. A row that also has a <a href="#skins">skin</a> is different: only chests built from then on get the size and chests already built keep theirs. Tutorial: <a href="tutorial-storage.html">Storage chests</a></p>
+<h2 id="windows">windows</h2>
+<p>The look of the game's window of a building: chests, production stations such as the Oven, and crafting stations such as the workbench. The game still runs the window, so slots, buttons and saving work as in the game</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">windows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Chest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;chest.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nv">hide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;HotDepositBox&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>building</code></td>
+<td>A building of the mod by its name, or a row of <code>BuildingsTable</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Key of the mod's text files for the window's header, which follows the game's language</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>Slots per row in a chest window, 1 to 20. The game's chests use 10, and the window keeps its width, so more than 10 runs past its edge</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td>Names of parts of the window to leave out, such as <code>HotDepositBox</code> (Nearby Hot Deposit) or <code>UI_ItemDescriptionBox</code> (the item text under the backpack). The names are those of the window's widgets in the game files</td>
+</tr>
+</tbody>
+</table>
+<p>When two mods give the same window a title or columns, the later one in load order is used. For more, a script gets the window itself, see <a href="scripting.html#buttons-in-building-windows">Buttons in building windows</a> and <code>api.onWindow</code></p>
+<h2 id="signs">signs</h2>
+<p>Pictures for Sign Frames and Picture Frames</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">signs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">picture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Textures/T_Sign_Rifle.T_Sign_Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Icons/T_SignIcon_Rifle.T_SignIcon_Rifle&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>New row <code>&lt;namespace&gt;_&lt;name&gt;</code> in the game's default sign set</td>
+</tr>
+<tr>
+<td><code>picture</code></td>
+<td>Texture on the frame</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>A ready material for the frame instead of <code>picture</code>, for example another game sign</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Texture in the picture list. Default: <code>picture</code>. Required with <code>material</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a <code>picture</code>, the framework makes the frame material in the game from the game's sign material. Tutorial: <a href="tutorial-signs.html">Sign pictures</a></p>
+<h2 id="markers">markers</h2>
+<p>Icons and colors players pick for Trail Markers</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">markers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">icons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Mod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">texture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Icons/T_Marker_Mod.T_Marker_Mod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;marker.mod&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;FFC83D&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>icons[].name</code></td>
+<td>Short name of the icon</td>
+</tr>
+<tr>
+<td><code>icons[].texture</code></td>
+<td>The icon over the world and in the Icon Selector. The marker's color tints it: a white tile with a dark symbol, like the game's icons</td>
+</tr>
+<tr>
+<td><code>icons[].map</code></td>
+<td>Another texture for the map. Default: <code>texture</code></td>
+</tr>
+<tr>
+<td><code>icons[].text</code></td>
+<td>Required. Text key of the icon's name</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td>Colors as hex</td>
+</tr>
+</tbody>
+</table>
+<p>They come after the game's own icons and colors, in load order. A marker keeps its choice by place in the list. Without the mod it shows no icon. Tutorial: <a href="tutorial-markers.html">Trail marker icons</a></p>
+<h2 id="datamenu">dataMenu</h2>
+<p>Categories in the Data menu's left list and sections inside categories</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">dataMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">categories</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ParkArchive&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;archive.title&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/ParkArchive/Icons/T_ArchiveIcon.T_ArchiveIcon&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">sections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ParkArchive.Picnic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;archive.picnic&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stuff.Flyers&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;stuff.flyers&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Letters, digits and <code>_</code>, in parts with dots. A section's name starts with its category, your own or one of the game's: <code>Entities</code>, <code>Ominent</code>, <code>Stranger</code>, <code>Places</code> or <code>Stuff</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Required. Text key of the name in the menu</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>A category's icon, a texture object path. The game tints it, so draw it white. Default: the Stuff icon</td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td><code>untilFound</code>, <code>always</code> or <code>foundOnly</code>. Default: <code>untilFound</code></td>
+</tr>
+</tbody>
+</table>
+<p>An item joins with <code>category</code> and <code>subcategory</code>, see <a href="#items">items</a>. A category of a mod does not count toward the game's final score. If two mods use one name, the later one's text and icon are used, and their items share it</p>
+<p>Each name is a gameplay tag <code>KeyItem.&lt;name&gt;</code>. <code>gameplayTags = {"MyMod.Stunned"}</code> registers other tags. Tags are registered once per game start. Players in one multiplayer session need the same mods. Tutorial: <a href="tutorial-data.html">Data menu</a></p>
+<h2 id="world">world</h2>
+<p>Items, game objects and creatures placed once per saved world</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArsenalWeapons_Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121850</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114600</span><span class="p">,</span><span class="w"> </span><span class="mi">121950</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114980</span><span class="p">,</span><span class="w"> </span><span class="mi">121340</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2630</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>item</code></td>
+<td>Full row name, or the short name of an item of this mod</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>1 to 999 for items, 1 to 20 for creatures. Default 1</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code>. The console command <code>cfwhere</code> prints the player's</td>
+</tr>
+<tr>
+<td><code>actor</code></td>
+<td>Instead of <code>item</code>: a game Blueprint class (<code>/Game/....BP_X_C</code>) placed once, such as a mushroom or a pickup. The game saves it with what happens to it</td>
+</tr>
+<tr>
+<td><code>rotate</code></td>
+<td>With <code>actor</code>: <code>{pitch, yaw, roll}</code></td>
+</tr>
+<tr>
+<td><code>creature</code></td>
+<td>Instead of <code>item</code>: a row of <code>Table_CharacterData</code>, or the short name of a creature of this mod. The game's creature system makes them and saves them, a killed one stays a body</td>
+</tr>
+<tr>
+<td><code>yaw</code></td>
+<td>With <code>creature</code>: the direction they face</td>
+</tr>
+</tbody>
+</table>
+<p>Tutorial: <a href="tutorial-world.html">World item placement</a></p>
+<h2 id="bounties">bounties</h2>
+<p>Challenges of the mod in the game's Ranger Challenges list. Each one is a <code>challenge</code> entry in <code>SourceArt/assets.json</code>, cooked into a class of the mod. Tutorial: <a href="tutorial-bounty.html">Ranger challenges</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">bounties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">challenge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Bows&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">after</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>challenge</code></td>
+<td>Name of its entry in <code>SourceArt/assets.json</code></td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td>Its place in the game's order: how many of the list's challenges come before it. The default is 0</td>
+</tr>
+</tbody>
+</table>
+<p>Creature tags used by the game's challenges: <code>Stats.Creatures.Gnat.Normal</code>, <code>Stats.Creatures.Grub</code>, <code>Stats.Creatures.Aphid.Woolly</code>, <code>Stats.Creatures.Ant.Soldier.Brown</code>, <code>Stats.Creatures.Spider.OrbWeaver</code>, <code>Stats.Creatures.Spider.Tarantula</code>, <code>Stats.Creatures.Spider.DivingBell</code>, <code>Stats.Creatures.StinkBug.Normal</code>, <code>Stats.Creatures.Bombardier.Normal</code>, <code>Stats.Creatures.Bombardier.Rust</code>, <code>Stats.Creatures.Butterfly.Blue</code>, <code>Stats.Creatures.Mantis.Green</code>, <code>Stats.Creatures.Cricket.Normal</code>, <code>Stats.Creatures.Mosquito.Tiger</code>, <code>Stats.Creatures.Cockroach.Queen</code></p>
+<h2 id="teleports">teleports</h2>
+<p>Stations of the game's Pneumatic Transit System (PTS), at a fixed place or on a building the player builds. Each is the game's own outpost station, and the player travels from and to it through the game's travel window, where it is listed after the game's outposts</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">teleports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Field&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;teleport.field.title&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">place</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;teleport.field.place&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114480</span><span class="p">,</span><span class="w"> </span><span class="mi">98330</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4850</span><span class="p">},</span><span class="w"> </span><span class="nv">yaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span><span class="w"> </span><span class="nv">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the station in this mod. Keep it once the mod is out, since the save keeps the repair and the discovery under it</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Key of the mod's text files for the travel list, such as "PTS: Snackbar Field"</td>
+</tr>
+<tr>
+<td><code>place</code></td>
+<td>Key for the station's name on the map and in the "You discovered" banner, such as "Ranger Outpost: Snackbar Field". Default <code>title</code></td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code> of the station's floor. <code>cfwhere</code> prints the player's</td>
+</tr>
+<tr>
+<td><code>yaw</code></td>
+<td>The direction the station faces, in degrees. Default 0</td>
+</tr>
+<tr>
+<td><code>cost</code></td>
+<td>Raw Science to repair it, 0 to 100000. Default 700, as the game's outposts</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td>Where its travel window sends the player. <code>"all"</code> (default) lists every station, <code>"mod"</code> only this mod's stations, a list of names only those stations of this mod</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>A <a href="scripting.html#world-variables">world variable</a> of this mod. While it is 0 the station is no destination and its window lists nothing. A script opens it with <code>api.variables.set</code></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>travel</code> or <code>requires</code>, a window lists only the stations it may send the player to, and the map in it shows only their icons. The host refuses any other travel request, so a player can't get around the rules. A <code>travel</code> rule limits only the station's own window, so the game's outposts still send the player to it</p>
+<p>The station counts as found when the player repairs it or opens its travel window there. A found station has its icon on the map and in the travel window, like the game's outposts. The game keeps the repair and the discovery in the save. The station itself is placed again with each world and is not saved, so removing the mod leaves nothing behind in the world. Tutorial: <a href="tutorial-teleport.html">Fixed fast-travel stations</a></p>
+<h3 id="a-station-on-a-building">A station on a building</h3>
+<p>An entry with <code>building</code> puts a station on each finished building of that row. The player paid for it with the recipe, so it is repaired and found as soon as it is built. Destroying the building removes its station</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">teleports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Station&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Station&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">titles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;station.title.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;station.title.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;station.title.3&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">places</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;station.place.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;station.place.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;station.place.3&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>building</code></td>
+<td>A building of this mod or a <code>BuildingsTable</code> row</td>
+</tr>
+<tr>
+<td><code>titles</code></td>
+<td>Keys for the travel list. The first station built gets the first title, the next one the first title no other station of the entry holds. After the last title, stations share the last one. An entry has up to 32 stations in a world</td>
+</tr>
+<tr>
+<td><code>places</code></td>
+<td>Keys for the map and the "You discovered" banner, one for each title. Default <code>titles</code></td>
+</tr>
+<tr>
+<td><code>travel</code>, <code>requires</code></td>
+<td>As for a station at a fixed place</td>
+</tr>
+</tbody>
+</table>
+<p>The station stands at the building's position and turns with it, and it hides the building's own model. Give the building the base of the game's station, <code>/Game/Art/World/ZN10_Labs/Lab_Props/Teleporter/SM_Teleporter_Base</code>, as its mesh, so the player sees where the station goes while placing it. Tutorial: <a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></p>
+<h2 id="places">places</h2>
+<p>Points of interest on the map, without a station. A player finds one by coming close, with the game's banner and map icon. Tutorial: <a href="tutorial-places.html">Map locations</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">places</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Clearing&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;clearing.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">96000</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4087</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;clearing.text&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">picture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/FieldPlaces/Images/T_Clearing.T_Clearing&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the place in this mod. Keep it once the mod is out, since the save keeps what was found by it</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Key of the mod's text files for its name on the map and in the banner</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code>. <code>cfwhere</code> prints the player's</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>wonder</code> (default), <code>lab</code> or <code>outpost</code>: the icon and the map legend's list. An <code>outpost</code> has no travel</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>How close a player comes to find it, in cm. Default 400</td>
+</tr>
+<tr>
+<td><code>known</code></td>
+<td><code>true</code> finds it when the world loads</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Key of the mod's text files. Adds a page in the Data menu under Sites &amp; Wonders</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>The group of that page, such as <code>Places.Pond</code>. Default <code>Places.Snackbar</code></td>
+</tr>
+<tr>
+<td><code>picture</code></td>
+<td>Texture on that page</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>Instead of <code>description</code>, an item of this mod or an <code>AllItemsTable</code> row the party gets when it finds the place</td>
+</tr>
+</tbody>
+</table>
+<h2 id="level">level</h2>
+<p>Moves, turns or removes objects placed in the game's map, or changes their fields</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpawnedItem&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CanteenCharcoal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">move</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">115162</span><span class="p">,</span><span class="w"> </span><span class="mi">121257</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2690</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpawnedItem&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SlimeMold&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">112936</span><span class="p">,</span><span class="w"> </span><span class="mi">120890</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3853</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class</code></td>
+<td>Class path of a Blueprint, or a native class name such as <code>SpawnedItem</code> (items lying in the world)</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>Only pickups holding this item row</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Only the actor with this name</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>Only actors showing this static mesh, for example <code>SM_Root_Grp_01</code>. Use it with <code>class = "StaticMeshActor"</code> for the rocks, roots and walls of the map</td>
+</tr>
+<tr>
+<td><code>near</code>, <code>radius</code></td>
+<td>Only actors within <code>radius</code> (default 200) of <code>{x, y, z}</code></td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td><code>true</code> selects every actor of the class. One of <code>item</code>, <code>name</code>, <code>mesh</code>, <code>near</code> or <code>all</code> is required</td>
+</tr>
+<tr>
+<td><code>move</code>, <code>rotate</code></td>
+<td>New position <code>{x, y, z}</code>, new rotation <code>{pitch, yaw, roll}</code></td>
+</tr>
+<tr>
+<td><code>remove</code></td>
+<td><code>true</code> hides the actor and turns off its collision</td>
+</tr>
+<tr>
+<td><code>set</code>, <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code></td>
+<td><code>{Field = value}</code> on each selected actor, as in <a href="#classes">classes</a></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>item</code> and <code>move</code>, <code>level</code> hides the loaded pickup and places a copy with the same count at the destination, once per saved world. Use <a href="#itemspawnpoints">itemSpawnPoints</a> for pickups registered by the game's item spawn manager. The console command <code>cfnear 1000</code> lists the pickups within 10 m as ready entries</p>
+<p>The console command <code>cfmap 1000</code> lists the map pieces and foliage within 10 m as ready <code>level</code> and <code>foliage</code> entries</p>
+<p>When two mods edit the same selection, the later one in load order is used. Tutorial: <a href="tutorial-level.html">Map changes</a></p>
+<h2 id="itemspawnpoints">itemSpawnPoints</h2>
+<p>Moves a spawn point registered by the game's item spawn manager. Copy <code>Guid</code> from <code>BP_ItemSpawnManager</code> to <code>ItemSpawnGroups</code> to <code>SpawnPointDatas</code> in a cooked map export</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">itemSpawnPoints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">guid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;31BFC159-4D3DEE4B-1CB826AD-48563E8D&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">move</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">213832</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">21328</span><span class="p">,</span><span class="w"> </span><span class="mf">130.9</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>move</code> is a world position in centimeters. Amber Framework updates the host's spawn point before the save loads and keeps its GUID, rotation and spawn group. The game creates pickups at this position and restores existing pickups at the positions stored in the save. The last mod in load order sets the position when several name the same GUID</p>
+<h2 id="foliage">foliage</h2>
+<p>Removes grass, weeds and other foliage of one mesh around a point. The game draws foliage as many copies of one mesh, so foliage has no actors for <code>level</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">foliage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Weed_Tall_A&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121200</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2840</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Grass_Blade_E&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121200</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2840</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">900</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mesh</code></td>
+<td>Static mesh name of the foliage</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td>Position <code>{x, y, z}</code></td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>1 to 20000. Default 300</td>
+</tr>
+</tbody>
+</table>
+<p>The game's foliage manager removes it as if a player had cut it. Creatures no longer climb it, paths go through, and the world saves it as removed. Turning the mod off does not bring it back in a world that was saved with it. A weed may leave its stump, which is another mesh. In multiplayer the host removes it</p>
+<h2 id="terrain">terrain</h2>
+<p>For an exported landscape, the packer generates this section from <code>terrain/*.terrain.json</code> and the matching R16 files. Each entry pairs a cooked static mesh from the mod with a specific landscape component. The landscape GUID, section coordinates and heightfield GUID identify the original tile and its revision. If two mods replace the same tile, the last one in load order takes precedence. See <a href="tutorial-level.html#using-the-edited-terrain-in-a-mod">Using the edited terrain in a mod</a></p>
+<h2 id="levels">levels</h2>
+<p>Levels of the mod streamed into the world after each world load. See <a href="tutorial-level.html#3-new-objects-a-level-of-the-mod">Map changes</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="s2">&quot;/Game/Mods/SnackbarMap/Maps/L_SnackbarPicnic&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Maps/L_Camp&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">},</span><span class="w"> </span><span class="nv">rotate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code></td>
+<td>The level path. A plain string is the same as <code>{map = "..."}</code></td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Moves the whole level by <code>{x, y, z}</code>. Default <code>{0, 0, 0}</code></td>
+</tr>
+<tr>
+<td><code>rotate</code></td>
+<td>Turns the whole level, <code>{pitch, yaw, roll}</code>. Default <code>{0, 0, 0}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The level is loaded again after each load and is gone with the mod turned off. The host's game loads it before it applies the save, so the game's encounters in it keep their state, as <a href="tutorial-creatures.html#4-its-habitat">habitats</a> do. Plants, mushrooms and pickups go in <a href="#world">world</a> with <code>actor</code>, and the game saves them</p>
+<h2 id="classes">classes</h2>
+<p>Fields of a game class's defaults and of its components, for example the health of a creature</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Creatures/Weevil/Base/BP_Weevil.BP_Weevil_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">multiply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{[</span><span class="s2">&quot;HealthComponent.MaxHealth&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+<span class="code-line"><span class="nv">creatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class</code></td>
+<td>Class path of a game Blueprint</td>
+</tr>
+<tr>
+<td><code>set</code>, <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code></td>
+<td><code>{Property = value}</code>, or a dotted path through components and structs, such as <code>["HealthComponent.MaxHealth"]</code> or <code>["ReplicatedMovement.Location.X"]</code>. Values are numbers. <code>set</code> also takes <code>true</code>/<code>false</code> or <code>{unreal = "..."}</code>. All but <code>set</code> start from the game's value</td>
+</tr>
+<tr>
+<td><code>creature</code></td>
+<td>Row in <code>Table_CharacterData</code>. The framework finds its class</td>
+</tr>
+<tr>
+<td><code>health</code>, <code>healthMultiplier</code></td>
+<td>Short forms for <code>HealthComponent.MaxHealth</code></td>
+</tr>
+<tr>
+<td><code>wanderRange</code>, <code>tetherRange</code>, <code>stationary</code>, <code>behavior</code></td>
+<td>The creature's AI settings, on its AI class and its far record</td>
+</tr>
+<tr>
+<td><code>team</code>, <code>abilities</code>, <code>attacks</code></td>
+<td>A row of <code>Table_Teams</code>, rows of <code>Table_Abilities</code>, rows of <code>CreatureAttacks</code></td>
+</tr>
+<tr>
+<td><code>behaviorTree</code></td>
+<td>The object path of a behavior tree the creature's AI runs instead of its own</td>
+</tr>
+<tr>
+<td><code>sounds</code></td>
+<td><code>{Death = sound, ...}</code>: the creature's sounds by the game's kinds after <code>Audio.Creatures.</code>, such as <code>Idle</code>, <code>Death</code>, <code>HitFlinch</code>, <code>Fidget2.Fidget2Part1</code>. Full tags starting with <code>Audio.</code> are used as written. For all creatures of a game kind, or only a new creature's. See <a href="tutorial-sounds.html#5-creature-sounds">Sound and music</a></td>
+</tr>
+</tbody>
+</table>
+<p>A <code>creatures</code> entry with <code>name</code> and <code>template</code> adds a new creature instead. It gets its own row copied from the template, with <code>displayName</code>, <code>health</code>, the keys above and <code>loot</code>, loot rules on its own class. <code>model</code> names the <code>creature</code> entry of <code>SourceArt/assets.json</code> that makes its class with the model and size, or <code>class</code> names a Blueprint class of the mod. <a href="#world">world</a> places it. See <a href="tutorial-creatures.html">Custom creatures</a></p>
+<p><code>card</code> gives a new creature its creature card, which the player gets by peeping at the creature with the PEEP.R:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template</code></td>
+<td>Required. A creature card row of the game to copy, such as <code>BestiaryAphid</code></td>
+</tr>
+<tr>
+<td><code>bestiary</code></td>
+<td>Required. A row of the game's <code>Table_Bestiary</code> to copy, such as <code>Aphid</code>. Its weak points are kept</td>
+</tr>
+<tr>
+<td><code>displayName</code>, <code>description</code></td>
+<td>The card's name and text. <code>displayName</code> is required</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>The card's icon, a texture object path. Default: the template's</td>
+</tr>
+<tr>
+<td><code>category</code>, <code>subcategory</code></td>
+<td>Where it is listed. Default: <code>Entities</code> and the template's section</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Size of the model on the card. Default: the template's</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>A static mesh to show instead of the creature's model</td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td>With <code>class</code> instead of <code>model</code>: the package of your own <code>StatKillConfig</code> asset. With <code>model</code> the cook makes one, so the card counts this creature's kills only</td>
+</tr>
+<tr>
+<td><code>gold</code></td>
+<td>An optional gold card, <code>{template, icon, chance}</code>. <code>chance</code> is from above 0 to 1. Default: 0.01</td>
+</tr>
+</tbody>
+</table>
+<p>Tutorial: <a href="tutorial-data.html">Data menu</a></p>
+<p>The value applies to the class and to its actors already in the world. A creature keeps a far record of itself, which holds its components' values too; the framework changes the same fields there. When two mods change the same field of a class, the later one in load order is used. Tutorial: <a href="tutorial-creatures.html">Custom creatures</a></p>
+<h2 id="quests">quests</h2>
+<p>Quests in the game's quest list, run by the game on world variables of the mod (<code>variables.json</code>)</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">quests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Radio&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;quest.title&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;quest.description&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;radioQuest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">equals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">objectives</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">         </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;quest.visit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;radioVisited&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">equals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="nv">marker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AmberRadio&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">         </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;quest.parts&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;parts&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">     </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>New row <code>&lt;namespace&gt;_&lt;name&gt;</code> in the game's side quest table</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>description</code></td>
+<td>Text keys</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>Condition on a world variable that starts the quest</td>
+</tr>
+<tr>
+<td><code>objectives</code></td>
+<td>In order. Each starts when the one before is done and is hidden until then. The quest is done with the last. Each has <code>text</code>, and <code>done</code> (a condition) or <code>count</code> (<code>{variable, max}</code>), and an optional <code>marker</code> (actor tag)</td>
+</tr>
+<tr>
+<td><code>sticky</code></td>
+<td><code>false</code>: not pinned to the screen when it starts. Default <code>true</code></td>
+</tr>
+<tr>
+<td><code>reward</code></td>
+<td>Given once when the quest is done: <code>{science = n, items = {{item = row, count = n}}, recipes = {...}}</code>. Raw Science goes to the party, items to each player, <code>recipes</code> are short names of this mod's crafting recipes</td>
+</tr>
+</tbody>
+</table>
+<p>A condition is <code>{variable = name, equals = n}</code>, or <code>notEqual</code>, <code>above</code>, <code>below</code>, <code>atLeast</code>, <code>atMost</code>. Tutorial: <a href="tutorial-quests.html">Quests</a></p>
+<p>For native quest and objective properties beyond the helper, use <a href="native-quest-fields.html">Native quest fields</a>. It includes variable-condition groups, counters, markers and conversations</p>
+<h2 id="speakers">speakers</h2>
+<p>Icons of the mod's speakers in the game's subtitles. A speaker of the mod's dialogs (<code>{"name": "&lt;text key&gt;"}</code>) shows "?!" there without one, like any speaker the game does not know</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">speakers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;radio.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Textures/T_RadioSpeaker&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FFC83D&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The text key the mod's dialogs name the speaker with</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>A texture of the mod (<code>Textures/T_RadioSpeaker</code>) or a full path, also a game icon such as <code>/Game/UI/Images/T_UI_SpeakerIcon_Robots.T_UI_SpeakerIcon_Robots</code></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Optional. <code>RRGGBB</code> or <code>AARRGGBB</code>. It tints the icon's white parts, black stays black. Default: the color the game gives "?!"</td>
+</tr>
+</tbody>
+</table>
+<p>The game's icons are white shapes, mostly 64x64, with black outlines and details on a transparent background. Cook the texture with <code>"kind": "icon"</code> in <code>SourceArt/assets.json</code>. Tutorial: <a href="tutorial-lines.html#5-the-speakers-icon">Character conversations</a></p>
+<h2 id="vfx">vfx</h2>
+<p>Effects placed in the world, in every player's game once the world is loaded. Tutorial: <a href="tutorial-vfx.html">Visual effects</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">vfx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;VFX/NS_Sparkles&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4109</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Releases/Release_0_5_0/Art/Effects/Particles/Niagara/Systems/Items/Arrows/NS_ArrowBubbleTrail.NS_ArrowBubbleTrail&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4079</span><span class="p">},</span><span class="w"> </span><span class="nv">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">BubbleColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FFB000&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Effects/Particle/Fire/P_TorchFlameA.P_TorchFlameA&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4109</span><span class="p">},</span><span class="w"> </span><span class="nv">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">220</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>effect</code></td>
+<td>An effect of the mod (<code>VFX/NS_Sparkles</code>) or a full path of a game effect: a Niagara system (<code>NS_...</code>), an old particle system (<code>P_...</code>) or one of the game's effect assets (<code>DA_VFX_...</code>)</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code>. <code>cfwhere</code> prints the player's, about 90 cm above the ground</td>
+</tr>
+<tr>
+<td><code>rotate</code></td>
+<td><code>{pitch, yaw, roll}</code>. Default <code>{0, 0, 0}</code></td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>A number, or <code>{x, y, z}</code>. Default 1</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td><code>{radius = cm, count = n}</code>: n copies spread evenly around <code>at</code>, each on the first surface below a point 3 m over <code>at</code>. Every player sees them in the same spots</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>User parameters of a Niagara system by name: a number, <code>{x, y, z}</code>, a color <code>"RRGGBB"</code> or <code>"AARRGGBB"</code>, or <code>true</code>/<code>false</code></td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Only while an <a href="#events">event</a> of the mod or a game holiday is on</td>
+</tr>
+</tbody>
+</table>
+<p>An effect stays until the world unloads: a looping one plays all the time, a one-shot plays once when the world loads. A system's user parameters are the names after <code>User.</code> in the asset: <code>User.BubbleColor</code> is set as <code>BubbleColor</code></p>
+<h2 id="sounds">sounds</h2>
+<p>Sounds placed in the world, in every player's game once the world is loaded. Tutorial: <a href="tutorial-sounds.html">Sound and music</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">sounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Audio/SFX_Chimes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4109</span><span class="p">},</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Sfx/Creature/Aphid/sfx_cre_aphid_vo_death&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4109</span><span class="p">},</span><span class="w"> </span><span class="nv">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="nv">every</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sound</code></td>
+<td>A sound of the mod (<code>Audio/SFX_Chimes</code>) or the full path of a game sound</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code></td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>How far it is heard, in cm. Default 2000</td>
+</tr>
+<tr>
+<td><code>volume</code>, <code>pitch</code></td>
+<td>Defaults 1. Volume from 0 to 10, pitch from 0.1 to 4</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td><code>{radius = cm, count = n}</code>: n copies spread around <code>at</code>, each on the ground</td>
+</tr>
+<tr>
+<td><code>every</code></td>
+<td><code>{min, max}</code> seconds: the sound plays again after a random wait between them. Without it a sound plays once, or all the time if it loops</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Only while an <a href="#events">event</a> of the mod or a game holiday is on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="music">music</h2>
+<p>A mod's tracks in one of the game's music groups, or the music of a place of the mod. Tutorial: <a href="tutorial-sounds.html#3-music">Sound and music</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">music</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Audio/MUS_MusicBox&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GrasslandsMusic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">when</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;day&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">sounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Audio/MUS_Night1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Audio/MUS_Night2&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;HedgeMusic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">when</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;night&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">replace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Audio/MUS_MusicBox&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="mi">97450</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4109</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sound</code> or <code>sounds</code></td>
+<td>One sound, or a list of up to 20. Music is cooked <code>flat</code></td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>A row of <code>Table_MusicPlayer</code>, such as <code>GrasslandsMusic</code>. The game picks at random among the group's tracks and the mod's whenever the music changes</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>With <code>group</code>: <code>day</code> (default), <code>night</code> or <code>combat</code></td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td>With <code>group</code>: <code>true</code> makes the mod's tracks the only ones for that time</td>
+</tr>
+<tr>
+<td><code>at</code>, <code>radius</code></td>
+<td>Instead of <code>group</code>, a spherical music area with a radius from 100 to 100000 cm. Entering plays from its tracks at random. Leaving restores the previous music. In overlapping areas, the first active entry in load order plays</td>
+</tr>
+<tr>
+<td><code>fadeIn</code>, <code>fadeOut</code></td>
+<td>Seconds. Default: the group's own, 2 for a place</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Only while an <a href="#events">event</a> of the mod or a game holiday is on. Not with <code>replace</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ambience">ambience</h2>
+<p>A mod's sounds among the short sounds the game plays now and then around the player in an area. Tutorial: <a href="tutorial-sounds.html#4-sounds-of-an-area">Sound and music</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ambience</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">zone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Grasslands&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Audio/SFX_Chirp&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">hours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">},</span><span class="w"> </span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nv">every</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zone</code></td>
+<td>A row of <code>Table_Zone_Audio</code>, such as <code>Grasslands</code></td>
+</tr>
+<tr>
+<td><code>sound</code> or <code>sounds</code></td>
+<td>One sound, or up to 50 picked at random</td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td><code>{from, to}</code>, whole hours from 0 to 24. <code>{22, 4}</code> goes over midnight. Default <code>{0, 24}</code></td>
+</tr>
+<tr>
+<td><code>chance</code></td>
+<td>Above 0 up to 1. Default 0.5</td>
+</tr>
+<tr>
+<td><code>every</code></td>
+<td><code>{min, max}</code> seconds between tries. Default <code>{10, 30}</code></td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>{min, max}</code> cm from the player. Default <code>{100, 4000}</code></td>
+</tr>
+<tr>
+<td><code>holiday</code></td>
+<td><code>NewYear</code>, <code>Valentines</code>, <code>StPatrick</code>, <code>Easter</code>, <code>Halloween</code> or <code>Winter</code>: only during that holiday of the game</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Only while an <a href="#events">event</a> of the mod or a game holiday is on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="replacesounds">replaceSounds</h2>
+<p>A game sound that plays another sound wherever the game uses it. Tutorial: <a href="tutorial-sounds.html#6-replace-a-game-sound">Sound and music</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">replaceSounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Sfx/Creature/Weevil/sfx_cre_weevil_vo_sniff&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Audio/SFX_Chirp&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>sound</code> is the full path of a game Sound Cue, <code>with</code> a sound of the mod or the game. A cue is replaced by one mod only</p>
+<h2 id="looks">looks</h2>
+<p>Looks of creatures, picked by weight when a creature appears, optionally only in an area or a place. Tutorial: <a href="tutorial-looks.html">Creature appearance variants</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">looks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">variants</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">m_aphid_01</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Albedo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Textures/T_Aphid_Pink&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">zone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Snackbar_Area&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">variants</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">m_aphid_01</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Albedo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Textures/T_Aphid_Orange&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>creature</code></td>
+<td>A row of <code>Table_CharacterData</code></td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>1 to 50 looks: <code>{weight, slots}</code>. Without <code>slots</code> the game's own look</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>How often the variant is picked compared to the others, above 0. Default 1</td>
+</tr>
+<tr>
+<td><code>slots</code></td>
+<td><code>{[material slot] = {Parameter = value}}</code>: a texture, a color <code>"RRGGBB"</code> or <code>"AARRGGBB"</code>, a number, or <code>material = path</code> for a whole material</td>
+</tr>
+<tr>
+<td><code>zone</code></td>
+<td>Only in an area, a row of <code>Table_Zones</code></td>
+</tr>
+<tr>
+<td><code>at</code>, <code>radius</code></td>
+<td>Only in a place, <code>radius</code> from 100 to 100000 cm</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Only for creatures that appear while an <a href="#events">event</a> of the mod or a game holiday is on</td>
+</tr>
+</tbody>
+</table>
+<p>A creature in a place takes that entry, else its area's, else the entry without either</p>
+<h2 id="events">events</h2>
+<p>A mod's events, on between two dates every year or during a game holiday. Entries of <code>vfx</code>, <code>sounds</code>, <code>music</code>, <code>ambience</code> and <code>looks</code> with <code>event</code> belong to one. Tutorial: <a href="tutorial-events.html">Calendar events</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Harvest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Frost&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">},</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Spooky&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">holiday</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Halloween&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The event's name in the mod: a letter first, then letters, digits, <code>_</code> or <code>-</code>, up to 64. Not one of the game's holidays</td>
+</tr>
+<tr>
+<td><code>from</code>, <code>to</code></td>
+<td><code>{month, day}</code>, both days included. A range over the new year works</td>
+</tr>
+<tr>
+<td><code>holiday</code></td>
+<td>Instead of the dates: <code>NewYear</code>, <code>Valentines</code>, <code>StPatrick</code>, <code>Easter</code>, <code>Halloween</code> or <code>Winter</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>event</code> takes the name of an event of the mod or of a game holiday. The state follows the computer's date and is checked at each world load and once a minute. The console command <code>cfevent</code> lists the events, <code>cfevent &lt;Mod&gt;.&lt;Event&gt; on</code>, <code>off</code> or <code>auto</code> turns one on, off or back to the date until the game is closed, and the holidays work the same: <code>cfevent Halloween on</code>. Scripts use <a href="scripting.html#api-reference">api.events</a></p>
+<h2 id="patches">patches</h2>
+<p>A patch changes fields of existing rows, from the game or another mod</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AllItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpearTier3&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">RecycleReward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="nv">Tier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/AllAttacks.AllAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SwordAntRed*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">multiply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{[</span><span class="s2">&quot;DamageData.Damage&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CraftingRecipeTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;SpearTier3&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;SwordAntRed&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">CraftedItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>A <code>GlobalTableData</code> name or a table's object path</td>
+</tr>
+<tr>
+<td><code>row</code></td>
+<td>A row name, or a list of them. <code>*</code> matches any part of a name: <code>SwordAntRed*</code> is every row whose name starts with <code>SwordAntRed</code>. Rows of your own mod include the namespace</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code>{Field = value}</code>: replaces the values</td>
+</tr>
+<tr>
+<td><code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code></td>
+<td><code>{Field = number}</code>: changes numbers. Use whole results on integer fields. Dividing by 0 is an error</td>
+</tr>
+<tr>
+<td><code>append</code></td>
+<td><code>{Field = list}</code>: adds <code>{handles = ...}</code> or <code>{unreal = "(...)"}</code> entries to a list</td>
+</tr>
+</tbody>
+</table>
+<p>A field inside a struct is written with dots: <code>["DamageData.Damage"]</code>. Array indices are not supported. Set the whole array instead. One patch can use several of <code>set</code>, <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code> and <code>append</code>. They apply in that order</p>
+<p>A named row that does not exist yet makes the mod wait ("not ready") until it does. A row still missing when a world starts loading turns the mod off. <code>*</code> matches the rows the table has when the mod applies: the game's rows and those of mods before it in load order. A <code>*</code> that matches nothing is an error</p>
+<p>The game reads many tables through composite tables, such as <code>Table_AllItems</code> and <code>AllAttacks</code>, which hold copies of the rows of smaller tables. A change to a smaller table, such as <code>CreatureAttacks</code>, also goes to every composite that includes it. A change to a row of a composite also goes to the smaller table the row comes from</p>
+<h2 id="order">order</h2>
+<p>Some game menus list rows in the order of their table. An <code>order</code> entry moves one row next to another, for rows of the game or of mods</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KeyItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BestiaryAphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BestiaryAntRedWorker&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KeyItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BestiaryWaterBoatman&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BestiaryAphid&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CraftingRecipeTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BandageTier3TangWorkbench&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BandageTier3Workbench&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>A <code>GlobalTableData</code> name or a table's object path</td>
+</tr>
+<tr>
+<td><code>row</code></td>
+<td>The row to move. Rows of your own mod include the namespace</td>
+</tr>
+<tr>
+<td><code>before</code>, <code>after</code></td>
+<td>The row it goes before or after. Use one of them</td>
+</tr>
+</tbody>
+</table>
+<p>Both menus sort by <code>Tier</code> first and use table order only among rows of the same tier:</p>
+<ul>
+<li>The Data menu sorts the creature cards of a section by the card's <code>Tier</code>, lowest first. The sections themselves follow the table order of their first cards: the first entry above puts the Harmless section above Neutral</li>
+<li>The crafting menu sorts the recipes of a section by the <code>Tier</code> of the crafted item, highest first</li>
+</ul>
+<p>For other Data-menu items, if both entries have <code>KeyItemDateYear</code> set, the game compares their <code>KeyItemDateYear</code>, <code>KeyItemDateMonth</code> and <code>KeyItemDateDay</code> before table order. Otherwise it compares tiers</p>
+<p>A row with another tier needs a <code>Tier</code> patch to move further. By default, new rows of mods follow the game's rows of the same tier</p>
+<p>The move also applies to the smaller table the row comes from and to the composites built on it. Entries apply in their order, after the mod's new rows and patches. With several mods, a later mod in load order moves rows after the earlier ones did</p>
+<p>Item-table moves also apply to the Playgrounds item catalog, including items from different source tables. The catalog keeps its category filters and sorts by <code>PlacementData.SubcategoryOrderPriority</code> first, lowest first. Rows with the same priority follow the declared order. Favorites keep the player's own order</p>
+<p>Backpack <strong>Sort</strong> uses the game's equipment-slot and stack groups and preserves slot order between different item rows. For the crafting screen, move the recipe in <code>CraftingRecipeTable</code></p>
+<h2 id="values">Values</h2>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code>, <code>0.25</code>, <code>true</code>, <code>"Name"</code></td>
+<td>Numbers, booleans, names and object paths (<code>"/Game/..."</code>), for soft and direct object fields such as <code>DisplayData.Icon</code></td>
+</tr>
+<tr>
+<td><code>"Infinite"</code></td>
+<td>A choice field (an enum), by the name of its value: <code>DurationType = "Infinite"</code>. A wrong name fails with the list of names the field takes</td>
+</tr>
+<tr>
+<td><code>"Category.ActorPlacement.BuildingGrid.Equippables.Trinkets"</code></td>
+<td>A gameplay tag field, by the tag's name: <code>["PlacementData.UGCSubcategoryTag"] = "..."</code></td>
+</tr>
+<tr>
+<td><code>{unreal = "..."}</code></td>
+<td>Anything else, in Unreal's text format: <code>{unreal = '(TagName="Recipe.Crafting.Tools.Ranged")'}</code>, <code>{unreal = "()"}</code> for an empty list, a class reference</td>
+</tr>
+<tr>
+<td><code>{handle = {table = "AllItemsTable", row = "Twig"}}</code></td>
+<td>A reference to a row</td>
+</tr>
+<tr>
+<td><code>{unreal = '(TagName="My.New.Tag")'}</code></td>
+<td>A gameplay tag the game does not have. It is written as it is: it matches itself and, in a tag list, its parent tags. The game's own tag list does not change</td>
+</tr>
+<tr>
+<td><code>{handles = {{table = ..., row = ...}, ...}}</code></td>
+<td>A list of row references. With <code>template = '(Attacks={handles},...)'</code> the list is placed inside a larger value</td>
+</tr>
+<tr>
+<td><code>{ingredients = {{item = "Twig", count = 4}}}</code></td>
+<td>Recipe requirements</td>
+</tr>
+<tr>
+<td><code>{struct = {Field = value}}</code>, <code>{array = {value, value}}</code></td>
+<td>Nested native structures and arrays (<a href="item-fields.html#structs-and-arrays">Item fields</a>)</td>
+</tr>
+<tr>
+<td><code>{tag = "WeaponUpgrade.MintChop"}</code>, <code>{enum = "Item"}</code></td>
+<td>Gameplay tags and enum values inside a structure</td>
+</tr>
+<tr>
+<td><code>{text = "rush.name"}</code></td>
+<td>A text of the mod's language files, for fields such as <code>DisplayData.Name</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="game-data.html">game data export</a> shows every field in the format <code>{unreal = ...}</code> accepts. A value the game rejects fails before the row changes</p>
+<p>Direct object references must resolve to an asset of the field's required class. A missing or wrong-type asset fails without clearing the previous reference. Use <code>"None"</code> to clear an object or soft reference</p>
+<p>Numeric scalar fields accept the native signed and unsigned integer widths and 32-bit or 64-bit floating-point values. Nested vector and rotation components use ordinary numbers too, such as <code>["PlacementData.PlacementOriginOffset.X"] = 12.25</code>. Values must fit the field's range, and floating-point values must be finite</p>
+<p>Quote a full-width integer when Lua cannot represent it as a signed integer, for example <code>"18446744073709551615"</code> for an unsigned 64-bit field. Use <code>set</code> for these values. Arithmetic outside Lua's exact signed-integer range is rejected instead of wrapping or rounding</p>
+<p>An optional field, which the export shows in double brackets such as <code>((Angle=55.0))</code>, also takes its value in single brackets, <code>(Angle=135.0)</code></p>
+<h2 id="rules-between-mods">Rules between mods</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two mods change different fields of one row</td>
+<td>Both apply</td>
+</tr>
+<tr>
+<td>Two mods <code>set</code> the same field</td>
+<td>The later mod in load order wins</td>
+</tr>
+<tr>
+<td>A mod <code>set</code>s a list other mods <code>append</code>ed to before it</td>
+<td>The <code>set</code> replaces the list</td>
+</tr>
+<tr>
+<td>One mod writes a struct, another a field inside it</td>
+<td>The later mod in load order wins for that part</td>
+</tr>
+<tr>
+<td>Two mods add a row with the same <code>exactName</code></td>
+<td>The later mod sets its fields on the row</td>
+</tr>
+<tr>
+<td>Several mods add, subtract, multiply or divide the same field</td>
+<td>Applied in load order</td>
+</tr>
+<tr>
+<td>Several mods <code>append</code> to the same list</td>
+<td>All entries are added</td>
+</tr>
+</tbody>
+</table>
+<p>No mod is turned off because another one changes the same values: everything else of the earlier mod still applies. The UE4SS log names each case, for example <code>GameTweaks overrides MyMod: allattacks / swordantred / damagedata.damage</code>, and <code>cfstatus</code> lists them. To change which mod wins, change the load order in the mod manager. Applying again after the game reloads a table never multiplies twice</p>
+<h2 id="loot">loot</h2>
+<p>Drops of creatures, grass, containers and food come from a component in each actor's Blueprint. Loot rules change them</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">loot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Weevil_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeevilNose&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Ant_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AntHead&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">multiply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Gnat_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FuzzGnat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Snail_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SnailSlime&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BP_Ladybug_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">drop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Class name of the actor, for example <code>BP_Weevil_C</code>. <code>*</code> matches any part</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>Row name of a drop the class has at this point in load order, including one an earlier mod added</td>
+</tr>
+<tr>
+<td><code>set</code>, <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code></td>
+<td><code>{chance = n}</code>, <code>{count = n}</code> or <code>{multiplier = n}</code> for that drop. <code>chance</code> is from 0 to 1</td>
+</tr>
+<tr>
+<td><code>remove = true</code></td>
+<td>Sets the chance of that drop to 0</td>
+</tr>
+<tr>
+<td><code>drop = {item, count = 1, chance = 1}</code></td>
+<td>Adds a new drop. The rule itself has no <code>item</code> key</td>
+</tr>
+</tbody>
+</table>
+<p>Rules always start from the original drops, so they never stack on repeated application. When two mods set the same drop value, or one removes what another sets, the later one in load order wins. Class names and their drops are in <code>loot.json</code> of the <a href="game-data.html#loot">game data export</a></p>
+<h2 id="text">Text</h2>
+<p>Names, descriptions and other texts come from the mod's language files, <code>text/&lt;language&gt;.json</code>, one key per text. Text fields of the manifest take the key: <code>displayName</code>, <code>description</code>, <code>title</code>. A table field that holds a text takes <code>{text = "key"}</code>. The packer builds the game's text tables from the files and the mod manager registers them. No Unreal Engine is needed. Tutorial: <a href="tutorial-localization.html">Text and translations</a></p>
+<h2 id="order-of-work-and-errors">Order of work and errors</h2>
+<p>The framework applies a mod in this order: assets, imports, buildings, rows, items, recipes, models, patches. Loot rules apply after all mods</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not ready: &lt;table&gt;.&lt;row&gt;</code></td>
+<td>A row or table the mod needs does not exist yet. In the main menu the mod waits, and the mods after it in load order wait too</td>
+</tr>
+<tr>
+<td><code>turned off, &lt;table&gt;.&lt;row&gt; is still missing when the world loads</code></td>
+<td>The row never appeared. Only this mod is off for the session. The mods after it apply</td>
+</tr>
+<tr>
+<td><code>row collision</code></td>
+<td>Two mods with the same namespace add a row of the same name. The mod is turned off</td>
+</tr>
+<tr>
+<td><code>invalid ...</code>, <code>... must be ...</code></td>
+<td>A mistake in the manifest. The mod is turned off</td>
+</tr>
+</tbody>
+</table>
+<p><code>cfstatus</code> in the game console shows the state of each mod. See <a href="troubleshooting.html">Troubleshooting</a></p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="how-it-works.html">What Amber Framework does</a></div><div><span>Next</span><a href="scripting.html">Scripting</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#manifest-reference">Manifest reference</a><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#emotes">emotes</a></li>
+<li><a href="#shape-of-a-manifest">Shape of a manifest</a></li>
+<li><a href="#assets">assets</a></li>
+<li><a href="#common-rules-for-new-rows">Common rules for new rows</a></li>
+<li><a href="#items">items</a></li>
+<li><a href="#recipes">recipes</a></li>
+<li><a href="#buildings">buildings</a></li>
+<li><a href="#rows">rows</a><ul>
+<li><a href="#proximity-trigger-rows">Proximity-trigger rows</a></li>
+</ul>
+</li>
+<li><a href="#imports">imports</a></li>
+<li><a href="#skins">skins</a></li>
+<li><a href="#outfits">outfits</a></li>
+<li><a href="#playerlooks">playerLooks</a></li>
+<li><a href="#cosmetics">cosmetics</a></li>
+<li><a href="#colorthemes">colorThemes</a></li>
+<li><a href="#shop">shop</a></li>
+<li><a href="#spawns">spawns</a></li>
+<li><a href="#buildsections">buildSections</a></li>
+<li><a href="#craftsections">craftSections</a></li>
+<li><a href="#enhancements">enhancements</a></li>
+<li><a href="#mutations">mutations</a></li>
+<li><a href="#storage">storage</a></li>
+<li><a href="#windows">windows</a></li>
+<li><a href="#signs">signs</a></li>
+<li><a href="#markers">markers</a></li>
+<li><a href="#datamenu">dataMenu</a></li>
+<li><a href="#world">world</a></li>
+<li><a href="#bounties">bounties</a></li>
+<li><a href="#teleports">teleports</a><ul>
+<li><a href="#a-station-on-a-building">A station on a building</a></li>
+</ul>
+</li>
+<li><a href="#places">places</a></li>
+<li><a href="#level">level</a></li>
+<li><a href="#itemspawnpoints">itemSpawnPoints</a></li>
+<li><a href="#foliage">foliage</a></li>
+<li><a href="#terrain">terrain</a></li>
+<li><a href="#levels">levels</a></li>
+<li><a href="#classes">classes</a></li>
+<li><a href="#quests">quests</a></li>
+<li><a href="#speakers">speakers</a></li>
+<li><a href="#vfx">vfx</a></li>
+<li><a href="#sounds">sounds</a></li>
+<li><a href="#music">music</a></li>
+<li><a href="#ambience">ambience</a></li>
+<li><a href="#replacesounds">replaceSounds</a></li>
+<li><a href="#looks">looks</a></li>
+<li><a href="#events">events</a></li>
+<li><a href="#patches">patches</a></li>
+<li><a href="#order">order</a></li>
+<li><a href="#values">Values</a></li>
+<li><a href="#rules-between-mods">Rules between mods</a></li>
+<li><a href="#loot">loot</a></li>
+<li><a href="#text">Text</a></li>
+<li><a href="#order-of-work-and-errors">Order of work and errors</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

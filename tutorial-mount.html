@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom mounts | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details open><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html" aria-current="page">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Creatures and characters</p><article><h1 id="custom-mounts">Custom mounts</h1>
+<p>Finished project: <code>ModSource/Tutorials/CustomMount</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>Custom Mount adds a rideable chest with a hinged lid. Incubate a Red Soldier Ant Egg at a Hatchery with two plant fibers, then hatch the chest and equip an Ant Saddle. Its bite and recruitment ability use the game's buggy controls. The Buffin' Barrel evolves it with two acorn shells, raising its health to 400. Riding it unlocks two tiers of Rider Vigor</p>
+<p><a class="image-link" href="assets/images/custom-mount.png" target="_blank" rel="noopener" aria-label="Open The Chest Mount with its saddle and rider"><img alt="The Chest Mount with its saddle and rider" src="assets/images/custom-mount.png" /></a></p>
+<h2 id="1-the-creature-class">1. The creature class</h2>
+<p>The example builds on the Brown Soldier Ant buggy. Its controller supplies riding, movement, equipment and pet storage. The model uses its own skeleton and animation Blueprint, as in <a href="tutorial-creatures.html#own-skeleton-and-animations">Custom creatures</a></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;creature&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Chest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ant_Soldier_Brown_Augusta_Buggy&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Mimic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;animClass&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Animation/ABP_CustomMount.ABP_CustomMount_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;scale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.55</span><span class="p">}</span></span>
+</code></pre></div>
+<p>The matching declaration in <code>content/mount.lua</code> creates its character row:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">creatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Chest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ant_Soldier_Brown_Augusta_Buggy&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Chest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mount.name&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">attacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;CustomMount_Bite&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">abilities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;CustomMount_Snap&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>model</code> names the asset entry above. The generated class is <code>Creatures/BP_CustomMount_Chest</code>, and the character row is <code>CustomMount_Chest</code>. Its native far record keeps the creature when it leaves the loaded area or the world is saved. The <a href="tutorial-creatures.html#1-the-creature">creature fields</a> describe the other declaration keys</p>
+<h2 id="2-the-rider-and-saddle">2. The rider and saddle</h2>
+<p>Open <code>Meshes/SK_Mimic_Skeleton</code> in Unreal's Skeleton Editor. Its <strong>MountSocket</strong> attaches the player actor to <strong>ChestBody</strong>, so it follows the chest's movement. Place that attachment high enough to keep the player's capsule clear of the creature's capsule during loading. The example uses mesh-space Z 250</p>
+<p>The saddle's <strong>Mount_Pelvis</strong> socket positions the visible seated body through the game's mounted control rig. Open the supplied skeleton to adjust the nine rider targets:</p>
+<table>
+<thead>
+<tr>
+<th>Socket</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mount_Pelvis</code></td>
+<td>The seated pelvis</td>
+</tr>
+<tr>
+<td><code>Mount_LeftHand</code>, <code>Mount_RightHand</code></td>
+<td>Hand positions and rotations</td>
+</tr>
+<tr>
+<td><code>Mount_LeftFoot</code>, <code>Mount_RightFoot</code></td>
+<td>Foot positions and rotations</td>
+</tr>
+<tr>
+<td><code>Mount_LeftArmPoleVector</code>, <code>Mount_RightArmPoleVector</code></td>
+<td>Elbow bend directions</td>
+</tr>
+<tr>
+<td><code>Mount_LeftLegPoleVector</code>, <code>Mount_RightLegPoleVector</code></td>
+<td>Knee bend directions</td>
+</tr>
+</tbody>
+</table>
+<p>The saddle mesh shares the creature's skeleton. Weight its vertices to the bone carrying the seat. Both the saddle and its rider targets then follow that bone's animation. Check the knees, ankles and hips while idle, moving and attacking</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_Seat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SK_Seat.fbx&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/CustomMount/Meshes/SK_Mimic_Skeleton.SK_Mimic_Skeleton&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;postProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;outfit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Saddle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;body&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Seat&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>The <code>outfit</code> entry creates an armor actor and its appearance data. Here, <code>body</code> supplies the saddle mesh. <code>postProcess: null</code> keeps the mesh on its creature animation setup. The <a href="models.html#asset-entry-fields">asset fields</a> cover mesh imports and materials</p>
+<p>The creature's additional character tag selects this appearance through the Ant Saddle item's <code>CustomEquippedActors</code> array. The saddle item keeps its normal equipment values. <code>content/scripts/register.lua</code> adds the specific mapping ahead of the game's broader ant mapping and preserves the existing entries</p>
+<h2 id="3-attacks">3. Attacks</h2>
+<p>Open <code>Animation/AM_Bite</code> to edit the bite montage. Its <strong>DefaultSlot</strong> matches the animation Blueprint. <strong>Hit Active</strong> spans the closing motion, and <strong>Hit Frame</strong> marks impact at 0.57 seconds. <code>DA_Bite</code> is an <strong>Attack Anim Effect</strong> whose <strong>Anim</strong> points to that montage</p>
+<p>The example has separate attack rows for its AI and for player control:</p>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CustomMount_Bite</code> in <code>CreatureAttacks</code></td>
+<td>The creature's AI attack</td>
+</tr>
+<tr>
+<td><code>CustomMount_Snap</code> in <code>Table_Abilities</code></td>
+<td>The AI ability selecting that attack</td>
+</tr>
+<tr>
+<td><code>CustomMount_MountedBite</code> in <code>DT_CreatureAttacks_Mounted_FP</code></td>
+<td>The controlled mount's primary attack</td>
+</tr>
+<tr>
+<td><code>CustomMount_Recruit</code> in <code>AllAttacks</code></td>
+<td>The controlled mount's recruitment ability</td>
+</tr>
+</tbody>
+</table>
+<p>The class's <code>DefaultMountedAttackComboData</code> selects the primary attack. <code>MountSpecialAbilityComboData</code> selects the special ability. <code>MountedAnimation</code> supplies the player pose. These are <a href="manifest.html#classes">class overrides</a>, while the attack definitions use <a href="manifest.html#rows">rows</a></p>
+<h2 id="4-the-egg">4. The egg</h2>
+<p>Open <code>Hatching/DA_Hatch</code>, a <strong>Hatching Data Asset</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HatchOptions</code></td>
+<td>One option</td>
+</tr>
+<tr>
+<td><code>FullActor</code></td>
+<td><code>BP_CustomMount_Chest</code></td>
+</tr>
+<tr>
+<td><code>Ratio</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>bHatchTamed</code></td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<p>The ready-to-hatch item copies <code>AntHatch</code> and assigns that asset to <code>HatchData</code>. Its <code>inspectModel</code> uses the chest preview actor. The recipe also copies <code>AntHatch</code>, which places production in the Hatchery:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/CustomMount/&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Egg&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AntHatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mount.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;egg.description&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">inspectModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MountPreview&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">HatchData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">root</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">&quot;Hatching/DA_Hatch.DA_Hatch&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+<span class="code-line"><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Hatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AntHatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">crafts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Egg&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">unlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ingredients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Taming_EggAnt&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FiberRaw&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">}},</span><span class="w"> </span><span class="nv">hours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>crafts</code> names the ready-to-hatch item, <code>unlocked</code> makes the recipe known and <code>hours</code> sets its production time in game hours. The wild egg is held in the main hand when incubation starts. See <a href="manifest.html#recipes">Recipes</a> for the remaining keys</p>
+<p><a class="image-link" href="assets/images/custom-mount-hatchery.png" target="_blank" rel="noopener" aria-label="Open Chest Mount selected in the Hatchery"><img alt="Chest Mount selected in the Hatchery" src="assets/images/custom-mount-hatchery.png" /></a></p>
+<h2 id="5-storage-and-evolution">5. Storage and evolution</h2>
+<p>The Ant Nest stores the mount. The registration script adds its character row to the nest's <code>AllowedSpecies</code> array. The Buffin' Barrel entry in <code>DA_BuggyBuffing.Buggies</code> names two classes: the base chest and <code>BP_CustomMount_Evolved</code>. The second tier references the evolution recipe <code>CustomMount_Evolve</code></p>
+<p>Both classes share <code>CustomMount_Chest</code> as their character row. The evolved class supplies the larger model and 400 wild and tamed health. Its asset declaration keeps that class loaded and registers its far record</p>
+<p>The script registers these entries through <code>api.onContentReady</code>, then updates restored nest instances through <code>api.onWorld</code>. <code>api.onBuilding</code> handles newly placed nests. These callbacks are described in <a href="scripting.html">Scripting</a></p>
+<h2 id="6-riding-progress">6. Riding progress</h2>
+<p><code>variables.json</code> defines the saved world variable <code>rides</code>. The script advances it after a successful mount changes the player's current mount to a Chest Mount. The native mutation entry uses that variable as its counter, with tiers at one and two rides</p>
+<p>The map-load and world-ready callbacks bracket automatic saved mounting. That keeps restoration from adding another ride. Repeating a mount request for the same creature also keeps the counter unchanged</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Hold a Red Soldier Ant Egg and incubate Chest Mount at a Hatchery. Hatch it, equip an Ant Saddle and ride it. Evolve it at a Buffin' Barrel, then save and load the world</p>
+<p>Next: <a href="tutorial-dialogs.html">Terminal dialogs</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#custom-mounts">Custom mounts</a><ul>
+<li><a href="#1-the-creature-class">1. The creature class</a></li>
+<li><a href="#2-the-rider-and-saddle">2. The rider and saddle</a></li>
+<li><a href="#3-attacks">3. Attacks</a></li>
+<li><a href="#4-the-egg">4. The egg</a></li>
+<li><a href="#5-storage-and-evolution">5. Storage and evolution</a></li>
+<li><a href="#6-riding-progress">6. Riding progress</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

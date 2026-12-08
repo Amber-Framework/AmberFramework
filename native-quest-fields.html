@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native quest fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html" aria-current="page">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-quest-fields">Native quest fields</h1>
+<p>Use <code>rows</code> or <code>patches</code> targeting <code>QuestsTable</code> for the native quest fields below. The <a href="manifest.html#quests">quest helper</a> creates variable-driven quests</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;QuestsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Quest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MilkNugsPersonal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">DisplayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.text&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">StartsAsStickied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>This copies the template's objectives and start conditions too. Replace those before using the row as a new quest. <code>Objectives</code> contains native objective entries, including their variable conditions, counters, markers and conversations</p>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DisplayName</code></td>
+<td><code>FLocString</code></td>
+<td>Name shown for the quest or objective</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td><code>FLocString</code></td>
+<td>Quest description</td>
+<td><code>{text = "example.description"}</code></td>
+</tr>
+<tr>
+<td><code>Objectives</code></td>
+<td><code>TArray&lt;FObjectiveData&gt;</code> (<a href="native-values.html#fobjectivedata">members</a>)</td>
+<td>Ordered native quest objectives</td>
+<td><a href="#example-objectives">Example</a></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData</code></td>
+<td><code>FQuestGlobalVariableData</code> (<a href="native-values.html#fquestglobalvariabledata">members</a>)</td>
+<td>Conditions and variable changes for starting and completing</td>
+<td><a href="#example-globalvariabledata">Example</a></td>
+</tr>
+<tr>
+<td><code>QuestStartConversation</code></td>
+<td><code>FQuestConversationData</code> (<a href="native-values.html#fquestconversationdata">members</a>)</td>
+<td>Conversation started with the quest</td>
+<td><a href="#example-queststartconversation">Example</a></td>
+</tr>
+<tr>
+<td><code>QuestStartConversationPriority</code></td>
+<td><code>EConversationPlayPriority</code> (<a href="native-values.html#econversationplaypriority">values</a>)</td>
+<td>Priority of the quest-start conversation</td>
+<td><code>{enum = "High"}</code></td>
+</tr>
+<tr>
+<td><code>QuestStartConversationDelay</code></td>
+<td><code>float</code></td>
+<td>Delay before the quest-start conversation</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>QuestCompleteConversation</code></td>
+<td><code>FQuestConversationData</code> (<a href="native-values.html#fquestconversationdata">members</a>)</td>
+<td>Conversation played when the quest completes</td>
+<td><a href="#example-questcompleteconversation">Example</a></td>
+</tr>
+<tr>
+<td><code>QuestCompleteConversationPriority</code></td>
+<td><code>EConversationPlayPriority</code> (<a href="native-values.html#econversationplaypriority">values</a>)</td>
+<td>Priority of the quest-completion conversation</td>
+<td><code>{enum = "Medium"}</code></td>
+</tr>
+<tr>
+<td><code>QuestCompleteConversationDelay</code></td>
+<td><code>float</code></td>
+<td>Delay before the quest-completion conversation</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>DisabledForPackageFlags</code></td>
+<td><code>uint32</code></td>
+<td>Native package-exclusion bitmask</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>OnlyValidInDevelopmentContent</code></td>
+<td><code>bool</code></td>
+<td>Restricts the quest to development content</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>IsLocalClientQuest</code></td>
+<td><code>bool</code></td>
+<td>Keeps quest state local to the client</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>StartsAsStickied</code></td>
+<td><code>bool</code></td>
+<td>Pins the quest when it starts</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>Tutorial</code></td>
+<td><code>bool</code></td>
+<td>Marks the quest as a tutorial</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>IsCritPathQuest</code></td>
+<td><code>bool</code></td>
+<td>Marks the quest as part of the critical path</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AutoSaveOnComplete</code></td>
+<td><code>bool</code></td>
+<td>Requests an autosave on completion</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>IsCut</code></td>
+<td><code>bool</code></td>
+<td>Marks the quest as cut content</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>NeverHideStickyObjectives</code></td>
+<td><code>bool</code></td>
+<td>Keeps pinned objectives visible</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AutoCompleteIfNoCreatures</code></td>
+<td><code>bool</code></td>
+<td>Allows completion when no required creatures remain</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AutoCompleteIfNoBuildings</code></td>
+<td><code>bool</code></td>
+<td>Allows completion when no required buildings remain</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AutoCompleteIfNoCrafting</code></td>
+<td><code>bool</code></td>
+<td>Allows completion when no required crafting remains</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-objectives"></a></p>
+<h3 id="example-objectives">Example: Objectives</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">Objectives</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">DisplayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.text&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">VerboseName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.text&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">StartsHidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">DisplaysObjectiveMarker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">AutoSaveOnComplete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">CanUncomplete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">RecipeOrItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Standard&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">MouseKeyboardControl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">GamepadControl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">HUDMarkerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">ActorTagOverride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">MarkerType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">ShowDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Zone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">GlobalVariableData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerStartGlobal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerStartGlobalComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerStartGlobalValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerCompleteGlobal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerCompleteGlobalComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerCompleteGlobalValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">OnStartGlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">OnStartGlobalVariableValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">OnCompleteGlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">OnCompleteGlobalVariableValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerStartConditional</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                </span><span class="nv">GlobalVariableConditionals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="nv">ConditionalLogic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;And&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">TriggerCompleteConditional</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                </span><span class="nv">GlobalVariableConditionals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="nv">ConditionalLogic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;And&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">OnStartGlobalVarOperations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                </span><span class="nv">Operations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">OnCompleteGlobalVarOperations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                </span><span class="nv">Operations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">CounterData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">CounterMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">CounterVariableData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">bAutoCompleteOnCounterMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">bShowOnlyInVerbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveStartConversation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">ConversationReference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=00000000000000000000000000000000,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveStartConversationPriority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Medium&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveStartConversationDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveCompleteConversation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">ConversationReference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=00000000000000000000000000000000,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveCompleteConversationPriority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Medium&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ObjectiveCompleteConversationDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">DisabledForPackageFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">AutoCompleteIfNoCreatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">AutoCompleteIfNoBuildings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">AutoCompleteIfNoCrafting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-globalvariabledata"></a></p>
+<h3 id="example-globalvariabledata">Example: GlobalVariableData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">GlobalVariableData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerStartGlobal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerStartGlobalComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerStartGlobalValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerCompleteGlobal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerCompleteGlobalComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerCompleteGlobalValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OnStartGlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OnStartGlobalVariableValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OnCompleteGlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OnCompleteGlobalVariableValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerStartConditional</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">GlobalVariableConditionals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ConditionalLogic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;And&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TriggerCompleteConditional</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">GlobalVariableConditionals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ConditionalLogic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;And&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OnStartGlobalVarOperations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Operations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OnCompleteGlobalVarOperations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Operations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-queststartconversation"></a></p>
+<h3 id="example-queststartconversation">Example: QuestStartConversation</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">QuestStartConversation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ConversationReference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=0A3EAC72CBAE481A941E2B20B300EA8D,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-questcompleteconversation"></a></p>
+<h3 id="example-questcompleteconversation">Example: QuestCompleteConversation</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">QuestCompleteConversation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ConversationReference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=00000000000000000000000000000000,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="globalvariabledata-members">GlobalVariableData members</h2>
+<p>The field path includes <code>GlobalVariableData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerStartGlobal&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalVariableData.TriggerStartGlobal</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>Global variable tested by the single-variable start condition</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerStartGlobalComparisonOperator</code></td>
+<td><code>EComparisonOperator</code> (<a href="native-values.html#ecomparisonoperator">values</a>)</td>
+<td>Comparison used by that start condition</td>
+<td><code>{enum = "Equals"}</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerStartGlobalValue</code></td>
+<td><code>int32</code></td>
+<td>Value compared by that start condition</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerCompleteGlobal</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>Global variable tested by the single-variable completion condition</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerCompleteGlobalComparisonOperator</code></td>
+<td><code>EComparisonOperator</code> (<a href="native-values.html#ecomparisonoperator">values</a>)</td>
+<td>Comparison used by that completion condition</td>
+<td><code>{enum = "Equals"}</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerCompleteGlobalValue</code></td>
+<td><code>int32</code></td>
+<td>Value compared by that completion condition</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.OnStartGlobalVariable</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>Global variable assigned when starting</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.OnStartGlobalVariableValue</code></td>
+<td><code>int32</code></td>
+<td>Value assigned to that start variable</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.OnCompleteGlobalVariable</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>Global variable assigned when completing</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.OnCompleteGlobalVariableValue</code></td>
+<td><code>int32</code></td>
+<td>Value assigned to that completion variable</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerStartConditional</code></td>
+<td><code>FGlobalVariableReferenceConditionalGroup</code> (<a href="native-values.html#fglobalvariablereferenceconditionalgroup">members</a>)</td>
+<td>Group of conditions required to start</td>
+<td><a href="#example-globalvariabledata-triggerstartconditional">Example</a></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerCompleteConditional</code></td>
+<td><code>FGlobalVariableReferenceConditionalGroup</code> (<a href="native-values.html#fglobalvariablereferenceconditionalgroup">members</a>)</td>
+<td>Group of conditions required to complete</td>
+<td><a href="#example-globalvariabledata-triggercompleteconditional">Example</a></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.OnStartGlobalVarOperations</code></td>
+<td><code>FGlobalVariableOperationGroup</code> (<a href="native-values.html#fglobalvariableoperationgroup">members</a>)</td>
+<td>Variable operations run when starting</td>
+<td><a href="#example-globalvariabledata-onstartglobalvaroperations">Example</a></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.OnCompleteGlobalVarOperations</code></td>
+<td><code>FGlobalVariableOperationGroup</code> (<a href="native-values.html#fglobalvariableoperationgroup">members</a>)</td>
+<td>Variable operations run when completing</td>
+<td><a href="#example-globalvariabledata-oncompleteglobalvaroperations">Example</a></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-globalvariabledata-triggerstartconditional"></a></p>
+<h3 id="example-globalvariabledatatriggerstartconditional">Example: GlobalVariableData.TriggerStartConditional</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerStartConditional&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">GlobalVariableConditionals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ConditionalLogic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;And&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-globalvariabledata-triggercompleteconditional"></a></p>
+<h3 id="example-globalvariabledatatriggercompleteconditional">Example: GlobalVariableData.TriggerCompleteConditional</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerCompleteConditional&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">GlobalVariableConditionals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ConditionalLogic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;And&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-globalvariabledata-onstartglobalvaroperations"></a></p>
+<h3 id="example-globalvariabledataonstartglobalvaroperations">Example: GlobalVariableData.OnStartGlobalVarOperations</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.OnStartGlobalVarOperations&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Operations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-globalvariabledata-oncompleteglobalvaroperations"></a></p>
+<h3 id="example-globalvariabledataoncompleteglobalvaroperations">Example: GlobalVariableData.OnCompleteGlobalVarOperations</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.OnCompleteGlobalVarOperations&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Operations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="globalvariabledatatriggerstartconditional-members">GlobalVariableData.TriggerStartConditional members</h2>
+<p>The field path includes <code>GlobalVariableData.TriggerStartConditional.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerStartConditional.GlobalVariableConditionals&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalVariableData.TriggerStartConditional.GlobalVariableConditionals</code></td>
+<td><code>TArray&lt;FGlobalVariableReferenceConditional&gt;</code> (<a href="native-values.html#fglobalvariablereferenceconditional">members</a>)</td>
+<td>Variable comparisons in this condition group</td>
+<td><a href="#example-globalvariabledata-triggerstartconditional-globalvariableconditionals">Example</a></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerStartConditional.ConditionalLogic</code></td>
+<td><code>ELogicalOperator</code> (<a href="native-values.html#elogicaloperator">values</a>)</td>
+<td>Logical operator joining the comparisons</td>
+<td><code>{enum = "Or"}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-globalvariabledata-triggerstartconditional-globalvariableconditionals"></a></p>
+<h3 id="example-globalvariabledatatriggerstartconditionalglobalvariableconditionals">Example: GlobalVariableData.TriggerStartConditional.GlobalVariableConditionals</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerStartConditional.GlobalVariableConditionals&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="globalvariabledatatriggercompleteconditional-members">GlobalVariableData.TriggerCompleteConditional members</h2>
+<p>The field path includes <code>GlobalVariableData.TriggerCompleteConditional.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerCompleteConditional.GlobalVariableConditionals&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalVariableData.TriggerCompleteConditional.GlobalVariableConditionals</code></td>
+<td><code>TArray&lt;FGlobalVariableReferenceConditional&gt;</code> (<a href="native-values.html#fglobalvariablereferenceconditional">members</a>)</td>
+<td>Variable comparisons in this condition group</td>
+<td><a href="#example-globalvariabledata-triggercompleteconditional-globalvariableconditionals">Example</a></td>
+</tr>
+<tr>
+<td><code>GlobalVariableData.TriggerCompleteConditional.ConditionalLogic</code></td>
+<td><code>ELogicalOperator</code> (<a href="native-values.html#elogicaloperator">values</a>)</td>
+<td>Logical operator joining the comparisons</td>
+<td><code>{enum = "Or"}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-globalvariabledata-triggercompleteconditional-globalvariableconditionals"></a></p>
+<h3 id="example-globalvariabledatatriggercompleteconditionalglobalvariableconditionals">Example: GlobalVariableData.TriggerCompleteConditional.GlobalVariableConditionals</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.TriggerCompleteConditional.GlobalVariableConditionals&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">ComparisonOperator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Equals&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="globalvariabledataonstartglobalvaroperations-members">GlobalVariableData.OnStartGlobalVarOperations members</h2>
+<p>The field path includes <code>GlobalVariableData.OnStartGlobalVarOperations.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.OnStartGlobalVarOperations.Operations&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalVariableData.OnStartGlobalVarOperations.Operations</code></td>
+<td><code>TArray&lt;FGlobalVariableOperation&gt;</code> (<a href="native-values.html#fglobalvariableoperation">members</a>)</td>
+<td>Variable operations in execution order</td>
+<td><a href="#example-globalvariabledata-onstartglobalvaroperations-operations">Example</a></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-globalvariabledata-onstartglobalvaroperations-operations"></a></p>
+<h3 id="example-globalvariabledataonstartglobalvaroperationsoperations">Example: GlobalVariableData.OnStartGlobalVarOperations.Operations</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.OnStartGlobalVarOperations.Operations&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="globalvariabledataoncompleteglobalvaroperations-members">GlobalVariableData.OnCompleteGlobalVarOperations members</h2>
+<p>The field path includes <code>GlobalVariableData.OnCompleteGlobalVarOperations.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.OnCompleteGlobalVarOperations.Operations&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalVariableData.OnCompleteGlobalVarOperations.Operations</code></td>
+<td><code>TArray&lt;FGlobalVariableOperation&gt;</code> (<a href="native-values.html#fglobalvariableoperation">members</a>)</td>
+<td>Variable operations in execution order</td>
+<td><a href="#example-globalvariabledata-oncompleteglobalvaroperations-operations">Example</a></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-globalvariabledata-oncompleteglobalvaroperations-operations"></a></p>
+<h3 id="example-globalvariabledataoncompleteglobalvaroperationsoperations">Example: GlobalVariableData.OnCompleteGlobalVarOperations.Operations</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlobalVariableData.OnCompleteGlobalVarOperations.Operations&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Set&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="queststartconversation-members">QuestStartConversation members</h2>
+<p>The field path includes <code>QuestStartConversation.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;QuestStartConversation.ConversationReference&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=0A3EAC72CBAE481A941E2B20B300EA8D,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QuestStartConversation.ConversationReference</code></td>
+<td><code>FConversationReference</code></td>
+<td>Conversation identifier and optional asset reference</td>
+<td><code>{unreal = "(ID=0A3EAC72CBAE481A941E2B20B300EA8D,ConversationAsset=None)"}</code></td>
+</tr>
+<tr>
+<td><code>QuestStartConversation.NodeId</code></td>
+<td><code>int32</code></td>
+<td>Starting node in the conversation</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="questcompleteconversation-members">QuestCompleteConversation members</h2>
+<p>The field path includes <code>QuestCompleteConversation.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;QuestCompleteConversation.ConversationReference&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=00000000000000000000000000000000,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QuestCompleteConversation.ConversationReference</code></td>
+<td><code>FConversationReference</code></td>
+<td>Conversation identifier and optional asset reference</td>
+<td><code>{unreal = "(ID=00000000000000000000000000000000,ConversationAsset=None)"}</code></td>
+</tr>
+<tr>
+<td><code>QuestCompleteConversation.NodeId</code></td>
+<td><code>int32</code></td>
+<td>Starting node in the conversation</td>
+<td><code>3</code></td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-mutation-fields.html">Native mutation fields</a></div><div><span>Next</span><a href="native-values.html">Native values</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-quest-fields">Native quest fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-objectives">Example: Objectives</a></li>
+<li><a href="#example-globalvariabledata">Example: GlobalVariableData</a></li>
+<li><a href="#example-queststartconversation">Example: QuestStartConversation</a></li>
+<li><a href="#example-questcompleteconversation">Example: QuestCompleteConversation</a></li>
+</ul>
+</li>
+<li><a href="#globalvariabledata-members">GlobalVariableData members</a><ul>
+<li><a href="#example-globalvariabledatatriggerstartconditional">Example: GlobalVariableData.TriggerStartConditional</a></li>
+<li><a href="#example-globalvariabledatatriggercompleteconditional">Example: GlobalVariableData.TriggerCompleteConditional</a></li>
+<li><a href="#example-globalvariabledataonstartglobalvaroperations">Example: GlobalVariableData.OnStartGlobalVarOperations</a></li>
+<li><a href="#example-globalvariabledataoncompleteglobalvaroperations">Example: GlobalVariableData.OnCompleteGlobalVarOperations</a></li>
+</ul>
+</li>
+<li><a href="#globalvariabledatatriggerstartconditional-members">GlobalVariableData.TriggerStartConditional members</a><ul>
+<li><a href="#example-globalvariabledatatriggerstartconditionalglobalvariableconditionals">Example: GlobalVariableData.TriggerStartConditional.GlobalVariableConditionals</a></li>
+</ul>
+</li>
+<li><a href="#globalvariabledatatriggercompleteconditional-members">GlobalVariableData.TriggerCompleteConditional members</a><ul>
+<li><a href="#example-globalvariabledatatriggercompleteconditionalglobalvariableconditionals">Example: GlobalVariableData.TriggerCompleteConditional.GlobalVariableConditionals</a></li>
+</ul>
+</li>
+<li><a href="#globalvariabledataonstartglobalvaroperations-members">GlobalVariableData.OnStartGlobalVarOperations members</a><ul>
+<li><a href="#example-globalvariabledataonstartglobalvaroperationsoperations">Example: GlobalVariableData.OnStartGlobalVarOperations.Operations</a></li>
+</ul>
+</li>
+<li><a href="#globalvariabledataoncompleteglobalvaroperations-members">GlobalVariableData.OnCompleteGlobalVarOperations members</a><ul>
+<li><a href="#example-globalvariabledataoncompleteglobalvaroperationsoperations">Example: GlobalVariableData.OnCompleteGlobalVarOperations.Operations</a></li>
+</ul>
+</li>
+<li><a href="#queststartconversation-members">QuestStartConversation members</a></li>
+<li><a href="#questcompleteconversation-members">QuestCompleteConversation members</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mod manager warnings | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html" aria-current="page">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="trouble-launcher.html" aria-current="page">Mod manager warnings</a></li><li><a href="trouble-playing.html">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="mod-manager-warnings">Mod manager warnings</h1>
+<h2 id="two-mods-change-the-same-thing">Two mods change the same thing</h2>
+<p>Both mods stay on and the last mod to write the value wins. The UE4SS log and <code>cfstatus</code> show which mod overrides which. Move a mod in the <strong>Load order</strong> window to change the winner. Authors can use <code>multiply</code> or <code>add</code> to combine changes. See <a href="manifest.html#rules-between-mods">Rules between mods</a></p>
+<h2 id="a-required-mod-is-missing">A required mod is missing</h2>
+<p>Hover over the red icon to read the requirements. Install or enable the required mods. If a version differs, the message shows the requirement and the installed version. A download link may be in the mod's details</p>
+<p><a class="image-link" href="assets/images/launcher-missing-dependency.png" target="_blank" rel="noopener" aria-label="Open Garden Chest requires Storage Library, shown in the red icon&#x27;s tooltip"><img alt="Garden Chest requires Storage Library, shown in the red icon's tooltip" src="assets/images/launcher-missing-dependency.png" /></a></p>
+<h2 id="a-compatibility-caution">A compatibility caution</h2>
+<p>A yellow icon can show a different supported game version, a build date over six months old, or both. Each message starts on a separate line in the tooltip. This is a caution, and the mod can still be enabled</p>
+<p><a class="image-link" href="assets/images/launcher-compatibility-cautions.png" target="_blank" rel="noopener" aria-label="Open Game-version and age cautions in one tooltip"><img alt="Game-version and age cautions in one tooltip" src="assets/images/launcher-compatibility-cautions.png" /></a></p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="troubleshooting.html">Troubleshooting</a></div><div><span>Next</span><a href="trouble-playing.html">Playing</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#mod-manager-warnings">Mod manager warnings</a><ul>
+<li><a href="#two-mods-change-the-same-thing">Two mods change the same thing</a></li>
+<li><a href="#a-required-mod-is-missing">A required mod is missing</a></li>
+<li><a href="#a-compatibility-caution">A compatibility caution</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

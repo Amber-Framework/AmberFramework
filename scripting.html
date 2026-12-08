@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripting | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html" aria-current="page">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="scripting">Scripting</h1>
+<p>Files in <code>content/scripts/*.lua</code> are the mod's code. They load in file name order when the game starts and have the whole <a href="https://docs.ue4ss.com/lua-api.html">UE4SS Lua API</a>: finding objects, calling game functions, hooks, key binds. Each one returns a function that receives the <code>api</code> table with Amber's helpers and the mod's settings:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">,</span><span class="w"> </span><span class="nv">settings</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">&quot;loaded&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<p>The function runs once, early, before the world exists. Register callbacks there (<code>onBuilding</code>, <code>onKey</code>, <code>onSettings</code>, <code>after</code>) and touch the world only inside them. All callbacks run on the game thread</p>
+<p><code>settings</code> is the mod's settings table. Its values change when the player edits them in the <a href="play-in-game.html">Mods screen</a></p>
+<p>Tutorial: <a href="tutorial-building.html">Scripted buildings</a>. Full example: <code>ModSource/SlotMachine/content/scripts/slot_machine.lua</code></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#api-reference">api reference</a></li>
+<li><a href="#buildings">Buildings</a></li>
+<li><a href="#creatures">Creatures</a></li>
+<li><a href="#text-on-a-model">Text on a model</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#windows">Windows</a></li>
+<li><a href="#interactive-panels-and-inventory-buttons">Interactive panels and inventory buttons</a></li>
+<li><a href="#chat-messages">Chat messages</a></li>
+<li><a href="#emotes">Emotes</a></li>
+<li><a href="#character-reactions">Character reactions</a></li>
+<li><a href="#action-wheels">Action wheels</a></li>
+<li><a href="#world-variables">World variables</a></li>
+<li><a href="#trust-and-errors">Trust and errors</a></li>
+</ul>
+<h2 id="api-reference">api reference</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api.log(text)</code></td>
+<td></td>
+<td>Writes <code>[CF] &lt;mod&gt;: text</code> to the UE4SS log</td>
+</tr>
+<tr>
+<td><code>api.onBuilding(row, fn)</code></td>
+<td></td>
+<td>Calls <code>fn(building)</code> for every building of that row, see <a href="#buildings">Buildings</a></td>
+</tr>
+<tr>
+<td><code>api.onCreature(row, fn)</code></td>
+<td></td>
+<td>Calls <code>fn(creature)</code> for every creature of that row near the players, see <a href="#creatures">Creatures</a></td>
+</tr>
+<tr>
+<td><code>api.onKey(name, fn)</code></td>
+<td></td>
+<td>Calls <code>fn()</code> when the key is pressed, see <a href="#keys">Keys</a></td>
+</tr>
+<tr>
+<td><code>api.onContentReady(fn)</code></td>
+<td></td>
+<td>Calls <code>fn()</code> after this mod's table declarations and asset preloading succeed, and again if that content is rebuilt. Register native data here, then use <code>onWorld</code> for restored actors</td>
+</tr>
+<tr>
+<td><code>api.onWorld(fn)</code></td>
+<td></td>
+<td>Calls <code>fn()</code> once each time a world is loaded</td>
+</tr>
+<tr>
+<td><code>api.loadClass(path[, keep])</code></td>
+<td>class or <code>nil</code></td>
+<td>Loads a Blueprint class such as <code>/Game/UI/Buttons/UI_IconSelectorButton.UI_IconSelectorButton_C</code> and returns the class the game keeps using. Load a class this way before <code>RegisterHook</code> on its functions. The engine can unload a class nobody uses and load it again later, which drops hooks on the old one, so check <code>class:GetAddress()</code> and hook again when it changes. <code>keep = true</code> holds the class for the whole session, for a class whose defaults the mod changes</td>
+</tr>
+<tr>
+<td><code>api.text(key, args)</code></td>
+<td>string</td>
+<td>The mod's text for a key of its <a href="tutorial-localization.html">language files</a>, in the player's language. <code>{name}</code> in the text is replaced by <code>args.name</code></td>
+</tr>
+<tr>
+<td><code>api.onLanguage(fn)</code></td>
+<td></td>
+<td>Calls <code>fn()</code> when the player switches the game's language</td>
+</tr>
+<tr>
+<td><code>api.onSettings(fn)</code></td>
+<td></td>
+<td>Calls <code>fn(key, value)</code> when the player changes a setting in the game or presses a <code>button</code> setting</td>
+</tr>
+<tr>
+<td><code>api.after(ms, fn)</code></td>
+<td></td>
+<td>Calls <code>fn()</code> once after <code>ms</code> milliseconds. Cannot be cancelled</td>
+</tr>
+<tr>
+<td><code>api.random(n)</code></td>
+<td>1 to n</td>
+<td>Whole random number</td>
+</tr>
+<tr>
+<td><code>api.player()</code></td>
+<td><code>{X, Y, Z}</code></td>
+<td>Player position in cm</td>
+</tr>
+<tr>
+<td><code>api.playSound(path, volume, pitch)</code></td>
+<td></td>
+<td>Plays a sound asset of a mod or the game for this player, at the same volume wherever they stand. <code>volume</code> and <code>pitch</code> default to 1. Example: <a href="tutorial-chest.html">Chest replacements</a></td>
+</tr>
+<tr>
+<td><code>api.playSoundAt(path, at, volume, pitch)</code></td>
+<td></td>
+<td>Plays a sound asset at <code>at = {X, Y, Z}</code>, fading with distance as far as the asset's <code>falloffDistance</code>. Example: <code>ModSource/SlotMachine/content/scripts/slot_machine.lua</code></td>
+</tr>
+<tr>
+<td><code>api.view()</code></td>
+<td><code>{origin, forward}</code></td>
+<td>Camera position and direction</td>
+</tr>
+<tr>
+<td><code>api.vfx.play(effect, at, {rotate, scale, everyone})</code></td>
+<td>handle</td>
+<td>Plays an effect at <code>at = {x, y, z}</code> in this player's game: a Niagara system, an old particle system or a game effect asset of the mod (<code>VFX/NS_Sparkles</code>) or the game (full path). With <code>everyone = true</code> on the host it plays in every player's game. Tutorial: <a href="tutorial-vfx.html">Visual effects</a></td>
+</tr>
+<tr>
+<td><code>api.vfx.attach(effect, target, {socket, at, rotate, scale})</code></td>
+<td>handle</td>
+<td>An effect that moves with <code>target</code>: <code>nil</code> for this player, a creature, a building or an actor. <code>socket</code> is a bone or socket of its mesh, such as the player's <code>r_hand_JNT</code>. <code>at</code> and <code>rotate</code> are relative to it</td>
+</tr>
+<tr>
+<td><code>api.sound.play(sound, at, {volume, pitch, distance, everyone})</code></td>
+<td>handle</td>
+<td>Plays a sound of the mod (<code>Audio/SFX_Chirp</code>) or the game at <code>at = {x, y, z}</code>, heard as far as <code>distance</code> cm, or flat for this player without <code>at</code>. With <code>everyone = true</code> on the host it plays in every player's game. Tutorial: <a href="tutorial-sounds.html">Sound and music</a></td>
+</tr>
+<tr>
+<td><code>api.sound.attach(sound, target, {socket, volume, pitch, distance})</code></td>
+<td>handle</td>
+<td>A sound that moves with <code>target</code>: <code>nil</code> for this player, a creature, a building or an actor, at a <code>socket</code> of its mesh</td>
+</tr>
+<tr>
+<td><code>api.music.play(sound, {fadeIn, fadeOut, everyone})</code></td>
+<td></td>
+<td>Plays a sound as this player's music instead of the area's</td>
+</tr>
+<tr>
+<td><code>api.music.stop({everyone})</code></td>
+<td></td>
+<td>Brings the area's music back</td>
+</tr>
+<tr>
+<td><code>api.events.active(name)</code></td>
+<td>boolean</td>
+<td>Whether an event of the mod or a game holiday such as <code>Halloween</code> is on. Tutorial: <a href="tutorial-events.html">Calendar events</a></td>
+</tr>
+<tr>
+<td><code>api.events.on(name, {start, stop})</code></td>
+<td></td>
+<td>Calls <code>start()</code> when the event begins, also when a world loads during it, and <code>stop()</code> when it ends</td>
+</tr>
+<tr>
+<td><code>api.facing(normal, up)</code></td>
+<td><code>{Pitch, Yaw, Roll}</code></td>
+<td>Rotation whose forward is <code>normal</code>, for labels lying on a surface. <code>up</code> defaults to <code>{X = 0, Y = 0, Z = 1}</code></td>
+</tr>
+<tr>
+<td><code>api.science.get()</code></td>
+<td>number</td>
+<td>Raw Science of the party</td>
+</tr>
+<tr>
+<td><code>api.science.add(n)</code></td>
+<td><code>true</code></td>
+<td>Adds Raw Science</td>
+</tr>
+<tr>
+<td><code>api.science.remove(n)</code></td>
+<td>boolean</td>
+<td>Removes it. Returns <code>false</code> and changes nothing if the party has less</td>
+</tr>
+<tr>
+<td><code>api.giveKeyItem(row)</code></td>
+<td></td>
+<td>Gives a note or audio log to the party. Tutorial: <a href="tutorial-notes.html">Notes and audio logs</a></td>
+</tr>
+<tr>
+<td><code>api.drop(item, count, at, velocity)</code></td>
+<td><code>true</code></td>
+<td>Spawns <code>count</code> (1 to 999) of an item row at <code>at = {X, Y, Z}</code>. With <code>velocity = {X, Y, Z}</code> in cm/s the items are thrown</td>
+</tr>
+<tr>
+<td><code>api.spawn(class, at, rotate)</code></td>
+<td>actor</td>
+<td>Places an actor of a Blueprint class of a mod or the game at <code>at = {X, Y, Z}</code>, turned by <code>rotate = {Pitch, Yaw, Roll}</code>. It exists in this player's game only and is gone after a reload unless the game saves its class. Tutorial: <a href="tutorial-spawn.html">Scripted object spawning</a></td>
+</tr>
+<tr>
+<td><code>api.attach(actor, parent, {at, rotate, scale, socket})</code></td>
+<td>boolean</td>
+<td>Fixes an actor to <code>parent</code> (an actor or a creature, <code>nil</code> for this player) so it moves with it. <code>at</code> and <code>rotate</code> are relative to the parent, <code>socket</code> is a socket of the parent's mesh</td>
+</tr>
+<tr>
+<td><code>api.destroy(actor)</code></td>
+<td></td>
+<td>Removes an actor from the world</td>
+</tr>
+<tr>
+<td><code>api.aimedBone(building, names, reach, tolerance)</code></td>
+<td>name or <code>nil</code></td>
+<td>The bone from <code>names</code> closest to where the player looks, within <code>reach</code> cm and <code>tolerance</code> cm of the view line</td>
+</tr>
+<tr>
+<td><code>api.tag(actor, name)</code></td>
+<td><code>true</code></td>
+<td>Adds an actor tag, such as the one a <a href="tutorial-quests.html#4-the-marker">quest</a> marker points at</td>
+</tr>
+<tr>
+<td><code>api.marker(at, {icon, color})</code></td>
+<td>handle with <code>remove()</code></td>
+<td>A marker at <code>at = {x, y, z}</code> over the world and on the map, with a Trail Marker's icon and color. <code>icon</code> is a name from the mod's <a href="manifest.html#markers">markers</a> or a game icon number. <code>color</code> is a hex from the mod's colors or a game color number. Place it again in <code>api.onWorld</code>: it lasts until the world is left</td>
+</tr>
+<tr>
+<td><code>api.places.discover(name)</code></td>
+<td>boolean</td>
+<td>Finds a <a href="tutorial-places.html">place</a> of this mod, on the host. <code>false</code> if it was found already</td>
+</tr>
+<tr>
+<td><code>api.places.found(name)</code></td>
+<td>boolean</td>
+<td>Whether the party found it. Needs the world</td>
+</tr>
+<tr>
+<td><code>api.places.onFound(name, fn)</code></td>
+<td></td>
+<td>Calls <code>fn()</code> on the host when the party finds it</td>
+</tr>
+<tr>
+<td><code>api.dialog(spec)</code></td>
+<td></td>
+<td>The game's confirmation window, see <a href="#windows">Windows</a></td>
+</tr>
+<tr>
+<td><code>api.windowButton(spec)</code></td>
+<td></td>
+<td>A button in the bottom bar of a chest, station or workbench window, see <a href="#buttons-in-building-windows">Buttons in building windows</a></td>
+</tr>
+<tr>
+<td><code>api.onWindow(spec)</code></td>
+<td></td>
+<td>The look of a building's window and a function when it opens, see <a href="#buttons-in-building-windows">Buttons in building windows</a></td>
+</tr>
+<tr>
+<td><code>api.itemRow(item)</code></td>
+<td>row name</td>
+<td>The <code>AllItemsTable</code> row of an item object, such as an entry of an inventory's <code>GetItems()</code></td>
+</tr>
+<tr>
+<td><code>api.mods()</code></td>
+<td>list</td>
+<td>The mods of this session: id, name, version, author, description, settings</td>
+</tr>
+<tr>
+<td><code>api.modManager()</code></td>
+<td>object or <code>nil</code></td>
+<td>The mods of this session and their settings, which the Mods Menu mod changes. <code>nil</code> when the mod manager gave no mod list</td>
+</tr>
+<tr>
+<td><code>api.placement()</code></td>
+<td>object or <code>nil</code></td>
+<td>The held item placement tool for authors, when Developer mode is on in the mod manager</td>
+</tr>
+<tr>
+<td><code>api.authoring.outputDirectory</code></td>
+<td>string</td>
+<td>Folder for files exported by authoring tools. Check <code>api.authoring</code> before accessing it. It is available in Developer mode</td>
+</tr>
+<tr>
+<td><code>api.net</code></td>
+<td></td>
+<td>Messages between players, see <a href="multiplayer.html#messages-between-players">Multiplayer</a></td>
+</tr>
+<tr>
+<td><code>api.conversation</code></td>
+<td></td>
+<td>Dialogs of the mod: talking terminals, subtitles, trigger boxes and calls from Sloane, see <a href="tutorial-dialogs.html#3-start-it-from-a-script">Terminal dialogs</a> and <a href="tutorial-lines.html">Character conversations</a></td>
+</tr>
+<tr>
+<td><code>api.variables</code></td>
+<td></td>
+<td>Values the game saves with the world, see <a href="#world-variables">World variables</a></td>
+</tr>
+<tr>
+<td><code>api.effects</code></td>
+<td></td>
+<td>Gives, takes and counts status effects and runs a function when the game adds or removes one, see <a href="tutorial-effects.html#4-from-a-script">Status effects</a></td>
+</tr>
+</tbody>
+</table>
+<p>A sound's handle has <code>stop(fade)</code>, which can fade it out over seconds, <code>active()</code> and <code>volume(v)</code>. An effect's handle has <code>stop()</code>, which ends it after its last particles, <code>active()</code>, and <code>set(name, value)</code> for a user parameter of a Niagara system, with the values of the manifest's <a href="manifest.html#vfx">vfx</a> <code>parameters</code></p>
+<p><code>player</code>, <code>view</code>, <code>science</code> and <code>drop</code> need the world. Calling them in the main menu fails. In multiplayer, call <code>science</code> and <code>drop</code> on the host. Everything else the game offers is reached with UE4SS directly. <code>ModSource/AmberModMenu</code> builds its whole screen that way</p>
+<h2 id="buildings">Buildings</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onBuilding</span><span class="p">(</span><span class="s2">&quot;MyMod_SlotMachine&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">building</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">building</span><span class="p">.</span><span class="nf">turn</span><span class="p">(</span><span class="s2">&quot;b_lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">building</span><span class="p">.</span><span class="nf">shift</span><span class="p">(</span><span class="s2">&quot;b_button_plus&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;y&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
+</code></pre></div>
+<p><code>onBuilding</code> takes the full row name with the mod prefix. It runs once for every building of that row that appears, including ones loaded from a save. It only runs for buildings whose row has a <a href="models.html">model</a></p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>building.valid()</code></td>
+<td><code>false</code> once the building is gone</td>
+</tr>
+<tr>
+<td><code>building.key()</code></td>
+<td>Unique id of this building for the session</td>
+</tr>
+<tr>
+<td><code>building.location()</code></td>
+<td>Building position <code>{X, Y, Z}</code></td>
+</tr>
+<tr>
+<td><code>building.bone(name)</code></td>
+<td>World position of a bone</td>
+</tr>
+<tr>
+<td><code>building.boneAxes(name)</code></td>
+<td>World directions of the bone's axes <code>{x, y, z}</code></td>
+</tr>
+<tr>
+<td><code>building.turn(name, axis, degrees)</code></td>
+<td>Rotates a bone from its rest pose. <code>"x"</code> rolls, <code>"y"</code> pitches, <code>"z"</code> yaws. Absolute, not added</td>
+</tr>
+<tr>
+<td><code>building.shift(name, axis, cm)</code></td>
+<td>Moves a bone from its rest position along its own axis. Absolute</td>
+</tr>
+<tr>
+<td><code>building.part(name, mesh, {offset, rotation})</code></td>
+<td>One more static mesh on the building, by its object path. Calling it again with the same name moves it</td>
+</tr>
+<tr>
+<td><code>building.label(name, text, options)</code></td>
+<td>Text on the model, see below</td>
+</tr>
+<tr>
+<td><code>building.isOpen()</code></td>
+<td>Whether a building with the game's open and close part is open: a door open, a switch on</td>
+</tr>
+<tr>
+<td><code>building.onOpenChanged(fn)</code></td>
+<td>Calls <code>fn(open, player)</code> each time it opens or closes, from the game's own event</td>
+</tr>
+<tr>
+<td><code>building.tag(name)</code></td>
+<td>Adds an actor tag to the building, for a <a href="tutorial-quests.html#4-the-marker">quest</a> marker</td>
+</tr>
+<tr>
+<td><code>building.actor</code></td>
+<td>The building's actor, for the game's own functions on it</td>
+</tr>
+</tbody>
+</table>
+<p><code>turn</code> and <code>shift</code> need the model to have <code>"poseable": true</code> in <code>SourceArt/assets.json</code></p>
+<h3 id="buildings-a-player-uses">Buildings a player uses</h3>
+<p>A building with a model of the mod has no use of its own. <code>api.usable</code> gives it the game's prompt, the way the game's own buildings show "Activate" or "Open":</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">bell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="nf">usable</span><span class="p">(</span><span class="s2">&quot;MyMod_Bell&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bell.ring&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;hand&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">building</span><span class="p">,</span><span class="w"> </span><span class="nv">player</span><span class="p">)</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="nf">playSoundAt</span><span class="p">(</span><span class="s2">&quot;/Game/Mods/MyMod/Sounds/Bell.Bell&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">building</span><span class="p">.</span><span class="nf">location</span><span class="p">())</span><span class="w"> </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">})</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>The prompt: plain text, or <code>{text = key}</code> from the mod's text files, which follows the player's language</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>hand</code> (default), <code>talk</code>, <code>repair</code> or <code>dot</code>: the game's icon by the cursor</td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td><code>fn(building, player)</code>, called on the host when a player presses the use key on a finished building of the row</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td>Optional <code>{text, use}</code>: a second prompt for the use key held, the way a chest shows "Hot Deposit". Its <code>use</code> is called like the first one</td>
+</tr>
+</tbody>
+</table>
+<p>The returned handle changes the prompts: <code>bell.setText({text = "bell.rung"})</code>, and <code>setHoldText</code> for the held one. The other keys on a building prompt belong to the game: F moves it, X recycles it. Example: <code>ModSource/SlotMachine/content/scripts/slot_machine.lua</code> spins with E and changes the bet with E held. A building of a game class that has a use of its own, such as a switch, keeps the game's: see <a href="tutorial-lever.html">Creature habitat controls</a></p>
+<h2 id="creatures">Creatures</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onCreature</span><span class="p">(</span><span class="s2">&quot;GiantAphid_Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">creature</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">creature</span><span class="p">.</span><span class="nf">onDamaged</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">amount</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="nf">drop</span><span class="p">(</span><span class="s2">&quot;Honeydew&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">creature</span><span class="p">.</span><span class="nf">location</span><span class="p">())</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
+</code></pre></div>
+<p><code>onCreature</code> takes a row of <code>Table_CharacterData</code>, a game creature such as <code>Ant_Soldier_Black</code> or a mod's own with its prefix. Far from the players a creature is only a record, and the game makes the full creature when a player comes near. The function runs each time that happens, and once for every living creature already near when a world loads</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>creature.valid()</code></td>
+<td><code>false</code> once the full creature is gone, dead or far again</td>
+</tr>
+<tr>
+<td><code>creature.key()</code></td>
+<td>Unique id of this full creature for the session</td>
+</tr>
+<tr>
+<td><code>creature.row()</code></td>
+<td>Its row in <code>Table_CharacterData</code></td>
+</tr>
+<tr>
+<td><code>creature.location()</code></td>
+<td>Position <code>{X, Y, Z}</code></td>
+</tr>
+<tr>
+<td><code>creature.health()</code></td>
+<td>Current and maximum health, two numbers</td>
+</tr>
+<tr>
+<td><code>creature.dead()</code></td>
+<td><code>true</code> once it died</td>
+</tr>
+<tr>
+<td><code>creature.behavior()</code></td>
+<td>What its AI does now, for example <code>"Wander"</code>, <code>"Flee"</code>, <code>"Combat"</code> or <code>"Idle"</code></td>
+</tr>
+<tr>
+<td><code>creature.moveTo(at, radius)</code></td>
+<td>Its AI walks to <code>at = {X, Y, Z}</code> and stops within <code>radius</code> cm, 50 by default. Returns <code>false</code> when no path leads there. The behavior tree gives it the next goal afterwards</td>
+</tr>
+<tr>
+<td><code>creature.kill()</code></td>
+<td>Kills it, as if its health ran out</td>
+</tr>
+<tr>
+<td><code>creature.onDamaged(fn)</code></td>
+<td>Calls <code>fn(amount)</code> each time it takes damage</td>
+</tr>
+<tr>
+<td><code>creature.onDeath(fn)</code></td>
+<td>Calls <code>fn()</code> when it dies</td>
+</tr>
+<tr>
+<td><code>creature.actor()</code></td>
+<td>The creature's actor, for the UE4SS API</td>
+</tr>
+</tbody>
+</table>
+<p>A creature's AI runs on the host, so in multiplayer <code>onDamaged</code> and <code>moveTo</code> work in the host's scripts. Behavior settings and own behavior trees are in <a href="tutorial-creatures.html#5-behavior-and-loot">Custom creatures</a></p>
+<h2 id="text-on-a-model">Text on a model</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">building</span><span class="p">.</span><span class="nf">label</span><span class="p">(</span><span class="s2">&quot;screen&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;BET 10&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">bone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;b_body&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="nv">Yaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="nv">Roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">180</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.85</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;title&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">})</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bone</code></td>
+<td>required</td>
+<td>Bone the text follows</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>{0, 0, 0}</code></td>
+<td>Position in the bone's space, in model units</td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td><code>{0, 0, 0}</code></td>
+<td>Angle in the bone's space, in degrees</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>12</td>
+<td>Height of one line in world units</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>white</td>
+<td><code>{r, g, b}</code> or <code>{r, g, b, a}</code>, 0 to 1</td>
+</tr>
+<tr>
+<td><code>font</code></td>
+<td><code>"title"</code></td>
+<td><code>"title"</code> (headings such as item names), <code>"body"</code> (descriptions) or a loaded font asset path</td>
+</tr>
+</tbody>
+</table>
+<p>Calling <code>label</code> again with the same name changes the text</p>
+<p>The text can be a key of the mod's language files instead, with values for its <code>{name}</code> parts. Such a label is drawn again in the new language when the player switches it:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">building</span><span class="p">.</span><span class="nf">label</span><span class="p">(</span><span class="s2">&quot;screen&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;slot.bet&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">bet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">}},</span><span class="w"> </span><span class="p">{</span><span class="nv">bone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;b_body&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">})</span></span>
+</code></pre></div>
+<p>With <code>"slot.bet": "BET {bet}"</code> in <code>text/enus.json</code> and <code>"EINSATZ {bet}"</code> in <code>text/dede.json</code>, the screen shows BET 10 or EINSATZ 10</p>
+<p>Placed in the world instead of on a bone:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">building</span><span class="p">.</span><span class="nf">label</span><span class="p">(</span><span class="s2">&quot;sign&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;TEXT&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">position</span><span class="p">,</span><span class="w"> </span><span class="nv">rotation</span><span class="p">,</span><span class="w"> </span><span class="nv">size</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;body&quot;</span><span class="p">})</span></span>
+</code></pre></div>
+<h2 id="keys">Keys</h2>
+<p><code>api.onAction</code> adds a key the player can bind in the game's Options, under Keyboard. Tutorial: <a href="tutorial-key.html">Rebindable controls</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">onAction</span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Mark&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;action.mark&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;K&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">onPress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="kr">end</span><span class="p">}</span></span>
+</code></pre></div>
+<p><code>api.onKey</code> listens to one fixed key, which the player cannot change:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onKey</span><span class="p">(</span><span class="s2">&quot;E&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">bone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="nf">aimedBone</span><span class="p">(</span><span class="nv">building</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;b_lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;b_button_plus&quot;</span><span class="p">},</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">bone</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;b_lever&quot;</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="kr">end</span></span>
+<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
+</code></pre></div>
+<p>Key names are UE4SS names: <code>A</code> to <code>Z</code>, <code>ZERO</code> to <code>NINE</code> (not <code>"1"</code>), <code>F1</code> to <code>F24</code>, <code>SPACE</code>, <code>RETURN</code>, <code>ESCAPE</code>, <code>TAB</code>, <code>LEFT_ARROW</code>, <code>UP_ARROW</code>, <code>RIGHT_ARROW</code>, <code>DOWN_ARROW</code>, <code>LEFT_MOUSE_BUTTON</code>, <code>RIGHT_MOUSE_BUTTON</code>, <code>MIDDLE_MOUSE_BUTTON</code> and others. Modifier keys cannot be combined. A key fires in menus too, so check what the player is looking at first</p>
+<h2 id="windows">Windows</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">dialog</span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SLOT MACHINE&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Long text scrolls.&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">accept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Play&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">cancel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Back&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">onAccept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">onCancel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The game's own confirmation window with your title, text and button labels. Without <code>cancel</code> it has one button. <code>title</code> and <code>body</code> are required. Each of them can also be a key, <code>{text = "key", args = {...}}</code></p>
+<h3 id="buttons-in-building-windows">Buttons in building windows</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">windowButton</span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Storage&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;StorageBig&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;button.store&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">onPress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">building</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">building</span><span class="p">.</span><span class="py">actor</span><span class="p">:</span><span class="nf">GetComponentByClass</span><span class="p">(</span><span class="nf">StaticFindObject</span><span class="p">(</span><span class="s2">&quot;/Script/Maine.InventoryComponent&quot;</span><span class="p">))</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nv">building</span><span class="p">.</span><span class="py">row</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">&quot; holds &quot;</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">storage</span><span class="p">:</span><span class="nf">GetTotalItemCount</span><span class="p">()</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">&quot; items&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The button is the game's own bottom-bar button, placed before <strong>Close</strong> in the window of the buildings you name: chests, production stations such as the Oven, and crafting stations such as the workbench. <code>building</code> is a <code>BuildingsTable</code> row, a list of rows or <code>"*"</code> for every building. Rows of mods take the mod prefix, as <code>BaseBuildings_Chest</code>. <code>label</code> is text or a key. <code>key</code> is an Unreal key name such as <code>"G"</code> or <code>"F5"</code>: the button shows it, the key presses it while the window is open, and <strong>Options</strong> lists it under the UI controls, where the player can bind another key. The game keeps that key in its own settings by the label's text key, so keep the key of a released button's label. Choose a key the window does not use already. <code>onPress</code> gets the building, as in <a href="#buildings">Buildings</a>, with <code>building.row</code> set. Tutorial: <a href="tutorial-window-button.html">Building window buttons</a></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">onWindow</span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyMod_Chest&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;chest.name&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">onOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">window</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">window</span><span class="p">.</span><span class="nf">hide</span><span class="p">(</span><span class="s2">&quot;HotDepositBox&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">window</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span><span class="s2">&quot;UI_ItemDescriptionBox&quot;</span><span class="p">):</span><span class="nf">SetRenderOpacity</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>onWindow</code> takes the same keys as a manifest's <a href="manifest.html#windows">windows</a> entry, with <code>title</code> as text or a key. <code>onOpen</code> runs after the game has initialized the window and assigned its building. <code>onClose</code> runs when it closes and gets the building. <code>window.widget</code> is the window, <code>window.find(name)</code> one of its widgets, <code>window.hide(name)</code> leaves one out, <code>window.title(text)</code> sets the header and <code>window.building</code> is the building. These callbacks also support <a href="tutorial-station-window.html">authored station windows</a> based on <code>InteractionWidget</code></p>
+<h2 id="interactive-panels-and-inventory-buttons">Interactive panels and inventory buttons</h2>
+<p><code>api.ui.inventoryButton{id, label, key, gamepad, onPress}</code> adds a button to the inventory footer. <code>key</code> and <code>gamepad</code> are optional Unreal key names. The button id is stable within its mod; translated labels use <code>{text = "key"}</code>. Shortcuts work only on the inventory page and are registered in the game's rebindable controls list.</p>
+<p><code>api.ui.open{id, title, controls, onClose}</code> opens a panel on the native window stack. Control types are <code>text</code>, <code>button</code>, <code>toggle</code>, <code>choice</code> and <code>slider</code>. Controls have unique ids within their panel. The returned handle offers <code>get(id)</code>, <code>set(id, value)</code>, <code>close()</code> and <code>isOpen()</code>. Callbacks are isolated per mod, and closing or world travel disposes live references. See <a href="tutorial-panels.html">Inventory panels</a> for the full format and example.</p>
+<h2 id="chat-messages">Chat messages</h2>
+<p><code>api.chat.post(message, {author = "Guide", color = "64DCFF"})</code> posts to the local player's native chat log. Message and author can be plain strings or localized text keys. Author defaults to the mod id; an empty author omits the prefix. Colors accept <code>RRGGBB</code> or <code>AARRGGBB</code>. Returns <code>false</code> without an available player HUD. See <a href="tutorial-chat.html">Chat messages</a> for the example and complete behavior.</p>
+<h2 id="action-wheels">Action wheels</h2>
+<p><code>api.ui.wheel{id, title, items, onSelect, onClose}</code> opens a native wheel for arbitrary mod actions. Items have stable ids, localized labels, optional descriptions/icons and an enabled flag. Eight entries fit each page. The returned handle supports <code>close()</code>, <code>isOpen()</code> and <code>setEnabled(id, boolean)</code>. Returns <code>nil</code> without a local player pawn. See <a href="tutorial-wheel.html">Action wheels</a> for the complete format and example.</p>
+<h2 id="emotes">Emotes</h2>
+<p><code>api.emotes.list()</code> returns this mod's declared emote names. <code>api.emotes.play(name)</code> submits one through the native player function; it returns <code>false</code> without a local pawn and rejects unknown names. Declare entries in the manifest's <a href="manifest.html#emotes">emotes</a> section. See <a href="tutorial-emotes.html">Emotes</a> for native wheel integration and custom animation authoring.</p>
+<h2 id="character-reactions">Character reactions</h2>
+<p><code>api.conversation.react(name, actor, options)</code> registers a native sight reaction using a mod conversation. It accepts optional range, angle, percentage chance, combat/wave permissions and a world-variable condition. Its handle supports <code>remove()</code> and <code>isActive()</code>. Existing components are restored on removal; added components are disposed with the actor. See <a href="tutorial-reactions.html">Character reactions</a>.</p>
+<h2 id="actor-conversations">Actor conversations</h2>
+<p><code>api.conversation.attach(name, actor)</code> assigns a mod's dialogue to a lab speaker or an actor with a native <code>ConversationComponent</code>. The actor's interaction plays it. The returned handle has <code>isActive()</code> and <code>remove()</code>. Removal restores the previous dialogue and start node</p>
+<p><code>api.conversation.start(name, actor, player)</code> plays a mod dialogue as subtitles from a script. Omit <code>player</code> to use the local pawn. If the actor is omitted, the player supplies the world context. See <a href="tutorial-dialogs.html#8-use-an-actors-interaction">Dialogs</a></p>
+<h2 id="cosmetic-slots">Cosmetic slots</h2>
+<p>Declare available looks in the manifest's <a href="manifest.html#cosmetics">cosmetics</a> catalog, then select them from a script:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">cosmetics</span><span class="p">.</span><span class="nf">select</span><span class="p">(</span><span class="s2">&quot;head&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Cap&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">cosmetics</span><span class="p">.</span><span class="nf">select</span><span class="p">(</span><span class="s2">&quot;feet&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Boots&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">cosmetics</span><span class="p">.</span><span class="nf">select</span><span class="p">(</span><span class="s2">&quot;head&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span><span class="w"> </span><span class="c1">-- clear this mod&#39;s head selection</span></span>
+<span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">cosmetics</span><span class="p">.</span><span class="nf">selected</span><span class="p">(</span><span class="s2">&quot;feet&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">cosmetics</span><span class="p">.</span><span class="nf">list</span><span class="p">(</span><span class="s2">&quot;feet&quot;</span><span class="p">)</span></span>
+</code></pre></div>
+<ul>
+<li><code>select(slot, name)</code> selects a declared appearance for the local player's character. <code>nil</code> clears this mod's selection in that slot. Returns <code>false</code> outside an active world. Invalid names or mismatched slots raise an error during play.</li>
+<li><code>selected(slot)</code> returns this mod's selected appearance name, or <code>nil</code>.</li>
+<li><code>list(slot)</code> returns this mod's declared names for a slot, sorted alphabetically.</li>
+</ul>
+<p>Selections are stored per character in the world's save. Guests request changes from the host, which validates the catalog entry and derives character identity from the sending controller. Joining players receive the current selections. Cosmetic components follow the player animation and are hidden from the local first-person view.</p>
+<p>The API changes visuals. It does not create or equip inventory items, grant armor bonuses, or define how a player acquires a look. A mod can call it from settings, a building button, a conversation or another gameplay event. See <a href="tutorial-transmog.html">Cosmetic slots</a>.</p>
+<h2 id="world-variables">World variables</h2>
+<p>A mod can keep its own values in the player's world, for example whether a lever was pulled. The game saves them with the world, like its own quest state. Declare them in <code>variables.json</code> in the mod folder:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;leverPulled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;visits&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;stage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Uint8&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>A value is the default (<code>true</code>/<code>false</code> or a whole number), or <code>{"default": ..., "type": ...}</code> with one of the game's types: <code>Bool</code>, <code>Uint8</code>, <code>Uint16</code>, <code>Uint32</code>, <code>GameState</code>. Without a type a variable is <code>Uint32</code>, also for <code>true</code> and <code>false</code>. <code>python Tools/cook_assets.py ModSource/&lt;id&gt;</code> builds them with the mod's other assets, so Unreal Engine is needed (<a href="authoring.html">Authoring setup</a>)</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api.variables.get(name)</code></td>
+<td>number</td>
+<td>The value in this world. <code>true</code> and <code>false</code> read as 1 and 0</td>
+</tr>
+<tr>
+<td><code>api.variables.set(name, value)</code></td>
+<td></td>
+<td>Sets <code>true</code>, <code>false</code> or a whole number from 0 to 2147483647</td>
+</tr>
+<tr>
+<td><code>api.variables.id(name)</code></td>
+<td>GUID</td>
+<td>The variable's id, for the game's own functions that take one</td>
+</tr>
+</tbody>
+</table>
+<p>In multiplayer the host's world is the one that is saved, so <code>set</code> on a player's game is sent to the host</p>
+<h2 id="trust-and-errors">Trust and errors</h2>
+<p>Scripts are code with the same access as any UE4SS mod</p>
+<ul>
+<li>An error while a script loads is logged as <code>&lt;mod&gt;: script failed: &lt;error&gt;</code>. The mod's data still applies and other mods are not affected</li>
+<li>An error inside a callback is logged as <code>&lt;mod&gt;: building handler failed</code> (or key, timer, settings, dialog, window button) and the callback keeps working for the next event</li>
+</ul></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="manifest.html">Manifest reference</a></div><div><span>Next</span><a href="multiplayer.html">Multiplayer</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#scripting">Scripting</a><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#api-reference">api reference</a></li>
+<li><a href="#buildings">Buildings</a><ul>
+<li><a href="#buildings-a-player-uses">Buildings a player uses</a></li>
+</ul>
+</li>
+<li><a href="#creatures">Creatures</a></li>
+<li><a href="#text-on-a-model">Text on a model</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#windows">Windows</a><ul>
+<li><a href="#buttons-in-building-windows">Buttons in building windows</a></li>
+</ul>
+</li>
+<li><a href="#interactive-panels-and-inventory-buttons">Interactive panels and inventory buttons</a></li>
+<li><a href="#chat-messages">Chat messages</a></li>
+<li><a href="#action-wheels">Action wheels</a></li>
+<li><a href="#emotes">Emotes</a></li>
+<li><a href="#character-reactions">Character reactions</a></li>
+<li><a href="#actor-conversations">Actor conversations</a></li>
+<li><a href="#cosmetic-slots">Cosmetic slots</a></li>
+<li><a href="#world-variables">World variables</a></li>
+<li><a href="#trust-and-errors">Trust and errors</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

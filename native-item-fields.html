@@ -1,0 +1,2195 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native item fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html" aria-current="page">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-item-fields">Native item fields</h1>
+<p>Use these assignments in an <code>items</code> entry's <code>fields</code>, in <code>rows.fields</code>, or in <code>patches.set</code> targeting <code>AllItemsTable</code>. The <a href="item-fields.html">item-field guide</a> explains repairs, enhancement migration, inspect actors and helmet overlays</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Tier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">[</span><span class="s2">&quot;InspectData.ModelScale&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Comment</code></td>
+<td><code>FString</code></td>
+<td>Editor note stored with the item row</td>
+<td><code>"Example row"</code></td>
+</tr>
+<tr>
+<td><code>LocalizedDisplayName</code></td>
+<td><code>FLocString</code></td>
+<td>Name shown for one item</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>LocalizedWildcardDisplayName</code></td>
+<td><code>FLocString</code></td>
+<td>Alternative name used by wildcard text</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>SearchableKeywords</code></td>
+<td><code>TArray&lt;FLocString&gt;</code></td>
+<td>Additional localized search terms</td>
+<td><code>{array = {{text = "example.text"}}}</code></td>
+</tr>
+<tr>
+<td><code>LocalizedDescription</code></td>
+<td><code>FLocString</code></td>
+<td>Description shown in item details</td>
+<td><code>{text = "example.description"}</code></td>
+</tr>
+<tr>
+<td><code>Icon</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>Inventory and crafting icon, as a texture or UI material</td>
+<td><code>"/Game/_Dev/UI/HUD/ICO_Omni_Axe.ICO_Omni_Axe"</code></td>
+</tr>
+<tr>
+<td><code>ModIcon</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>Additional icon used to identify the modded item</td>
+<td><code>"/Game/UI/Images/System/T_UI_AmmoIcon.T_UI_AmmoIcon"</code></td>
+</tr>
+<tr>
+<td><code>ItemType</code></td>
+<td><code>EItemType</code> (<a href="native-values.html#eitemtype">values</a>)</td>
+<td>Native item classification</td>
+<td><code>{enum = "General"}</code></td>
+</tr>
+<tr>
+<td><code>bNewGamePlus</code></td>
+<td><code>bool</code></td>
+<td>Marks the item as New Game Plus content</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>bCanBeAddedToInventory</code></td>
+<td><code>bool</code></td>
+<td>Allows the item to enter an inventory</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>DuplicateBaseCost</code></td>
+<td><code>int32</code></td>
+<td>Base science cost for duplication</td>
+<td><code>50</code></td>
+</tr>
+<tr>
+<td><code>RecycleReward</code></td>
+<td><code>int32</code></td>
+<td>Science returned when recycling the item</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>RarityTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Rarity classification tag</td>
+<td><code>{tag = "Resource.Rare"}</code></td>
+</tr>
+<tr>
+<td><code>StackSizeTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Tag selecting the native stack-size rules</td>
+<td><code>{tag = "StackSize.Food"}</code></td>
+</tr>
+<tr>
+<td><code>KeyItemCategory</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Data-menu category for a key item</td>
+<td><code>{tag = "KeyItem.UGC"}</code></td>
+</tr>
+<tr>
+<td><code>KeyItemSubCategory</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Section within that key-item category</td>
+<td><code>{tag = "KeyItem.UGC.Keys"}</code></td>
+</tr>
+<tr>
+<td><code>BestiaryData</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Creature-data row associated with a creature card</td>
+<td><code>{handle = {table = "/Game/Blueprints/DataTables/Table_Bestiary.Table_Bestiary", row = "Bee"}}</code></td>
+</tr>
+<tr>
+<td><code>OnKeyItemPickupVariable</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>Global variable changed when the key item is collected</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>OnKeyItemPickupVariableValue</code></td>
+<td><code>int32</code></td>
+<td>Value assigned to that pickup variable</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>OnKeyItemTurnedInVariable</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>Global variable changed when the key item is turned in</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>OnKeyItemTurnedInVariableValue</code></td>
+<td><code>int32</code></td>
+<td>Value assigned to that turn-in variable</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>KeyItemDateDay</code></td>
+<td><code>uint8</code></td>
+<td>Day used for dated Data-menu entries</td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>KeyItemDateMonth</code></td>
+<td><code>uint8</code></td>
+<td>Month used for dated Data-menu entries</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>KeyItemDateYear</code></td>
+<td><code>uint8</code></td>
+<td>Year used for dated Data-menu entries</td>
+<td><code>92</code></td>
+</tr>
+<tr>
+<td><code>UnlockRecipes</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Recipes unlocked by acquiring this item</td>
+<td><a href="#example-unlockrecipes">Example</a></td>
+</tr>
+<tr>
+<td><code>ResearchUnlockRecipes</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Recipe references for the item's research unlock path</td>
+<td><code>{array = {{unreal = "()"}}}</code></td>
+</tr>
+<tr>
+<td><code>NewResearchUnlockRecipes</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Recipe references for new research unlocks</td>
+<td><a href="#example-newresearchunlockrecipes">Example</a></td>
+</tr>
+<tr>
+<td><code>TechTreeUnlocks</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Entries unlocked in the native tech tree</td>
+<td><a href="#example-techtreeunlocks">Example</a></td>
+</tr>
+<tr>
+<td><code>WorldActor</code></td>
+<td><code>TSoftClassPtr&lt;ASpawnedItem&gt;</code></td>
+<td>Actor class used for the dropped item</td>
+<td><code>"/Game/Blueprints/Items/World/BP_World_Web.BP_World_Web_C"</code></td>
+</tr>
+<tr>
+<td><code>DynamicMesh</code></td>
+<td><code>TSoftObjectPtr&lt;UStaticMesh&gt;</code></td>
+<td>Static mesh selected by dynamic item visuals</td>
+<td><code>"/Game/Art/Items/Weapons/Arrow01/SM_Arrow01.SM_Arrow01"</code></td>
+</tr>
+<tr>
+<td><code>DynamicMaterials</code></td>
+<td><code>TArray&lt;TSoftObjectPtr&lt;UMaterialInterface&gt;&gt;</code></td>
+<td>Materials applied to that dynamic mesh, in slot order</td>
+<td><code>{array = {"/Game/Art/Items/Weapons/Arrow01/Textures/V01/MI_Arrow01_V01_Equip.MI_Arrow01_V01_Equip"}}</code></td>
+</tr>
+<tr>
+<td><code>Tier</code></td>
+<td><code>int32</code></td>
+<td>Item tier used by the game's stats and menus</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>bWorldMarker</code></td>
+<td><code>bool</code></td>
+<td>Enables a world marker for the item</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bCanEnhance</code></td>
+<td><code>bool</code></td>
+<td>Allows enhancements on the item</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ValidEnhancementTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Enhancement tags accepted by the item</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"WeaponUpgrade.Default\")))"}</code></td>
+</tr>
+<tr>
+<td><code>EnhancementTagUpdates</code></td>
+<td><code>TArray&lt;FGameplayTagChange&gt;</code> (<a href="native-values.html#fgameplaytagchange">members</a>)</td>
+<td>From/To mappings for saved enhancement tags</td>
+<td><a href="#example-enhancementtagupdates">Example</a></td>
+</tr>
+<tr>
+<td><code>bCanUpgradeTier</code></td>
+<td><code>bool</code></td>
+<td>Allows the item's tier-upgrade path</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>TierUpgradeTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Tag selecting the tier-upgrade path</td>
+<td><code>{tag = "TierUpgrade.Armor.Mage"}</code></td>
+</tr>
+<tr>
+<td><code>bHotDroppable</code></td>
+<td><code>bool</code></td>
+<td>Allows the hot-drop action for this item</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bTrashable</code></td>
+<td><code>bool</code></td>
+<td>Allows the item to be trashed</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bIsFlammable</code></td>
+<td><code>bool</code></td>
+<td>Marks the item as flammable</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bWasCut</code></td>
+<td><code>bool</code></td>
+<td>Marks the item as cut content</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>bDecomposeOnLoad</code></td>
+<td><code>bool</code></td>
+<td>Native load-time decomposition flag</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlayerEquippedActor</code></td>
+<td><code>TSoftClassPtr&lt;ASpawnedItem&gt;</code></td>
+<td>Actor class used while the item is equipped</td>
+<td><code>"/Game/Blueprints/Items/FoodProps/BP_FoodProp_Mint.BP_FoodProp_Mint_C"</code></td>
+</tr>
+<tr>
+<td><code>PlayerEquippedActorPropReplacement</code></td>
+<td><code>TMap&lt;TSoftClassPtr&lt;ASpawnedItem&gt;, TSoftClassPtr&lt;AActor&gt;&gt;</code></td>
+<td>Prop-class replacements for particular equipped item classes</td>
+<td><a href="#example-playerequippedactorpropreplacement">Example</a></td>
+</tr>
+<tr>
+<td><code>CustomEquippedActors</code></td>
+<td><code>TArray&lt;FEquippedActorOption&gt;</code> (<a href="native-values.html#fequippedactoroption">members</a>)</td>
+<td>Equipped actor variants selected by character or creature tags</td>
+<td><a href="#example-customequippedactors">Example</a></td>
+</tr>
+<tr>
+<td><code>ArmorAttachData</code></td>
+<td><code>FArmorAttachData</code></td>
+<td>Armor actor and socket for the normal view</td>
+<td><a href="#example-armorattachdata">Example</a></td>
+</tr>
+<tr>
+<td><code>FirstPersonArmorAttachData</code></td>
+<td><code>FArmorAttachData</code></td>
+<td>Armor actor and socket for first-person view</td>
+<td><a href="#example-firstpersonarmorattachdata">Example</a></td>
+</tr>
+<tr>
+<td><code>EquippableData</code></td>
+<td><code>FEquippableData</code></td>
+<td>Durability, armor, equip effects and repair requirements</td>
+<td><a href="#example-equippabledata">Example</a></td>
+</tr>
+<tr>
+<td><code>Slot</code></td>
+<td><code>EEquipmentSlot</code> (<a href="native-values.html#eequipmentslot">values</a>)</td>
+<td>Native equipment slot occupied by the item</td>
+<td><code>{enum = "Head"}</code></td>
+</tr>
+<tr>
+<td><code>TwoHanded</code></td>
+<td><code>bool</code></td>
+<td>Reserves both hands when equipped</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bCanUnequipWhileAttacking</code></td>
+<td><code>bool</code></td>
+<td>Allows unequipping during an attack</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bCanEquipUnderwater</code></td>
+<td><code>bool</code></td>
+<td>Allows equipping the item underwater</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>Stance</code></td>
+<td><code>int32</code></td>
+<td>Native stance value used while equipped</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>OverrideEquipSocket</code></td>
+<td><code>ESocketName</code> (<a href="native-values.html#esocketname">values</a>)</td>
+<td>Socket override for the equipped actor</td>
+<td><code>{enum = "LeftHand"}</code></td>
+</tr>
+<tr>
+<td><code>InputMappingContext</code></td>
+<td><code>UInputMappingContext*</code></td>
+<td>Enhanced Input mapping context used by the item</td>
+<td><code>"/Game/_Augusta/Inputs/InputMappingContexts/IMC_Throwables.IMC_Throwables"</code></td>
+</tr>
+<tr>
+<td><code>MarkerType</code></td>
+<td><code>EHUDMarkerType</code> (<a href="native-values.html#ehudmarkertype">values</a>)</td>
+<td>Kind of HUD marker used for the item</td>
+<td><code>{enum = "TechChip"}</code></td>
+</tr>
+<tr>
+<td><code>MarkerVariation</code></td>
+<td><code>int32</code></td>
+<td>Variation within that marker type</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>ItemSlotTintTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Tag selecting an item-slot tint</td>
+<td><code>{tag = "None"}</code></td>
+</tr>
+<tr>
+<td><code>bNeverAddToDiscoveredResources</code></td>
+<td><code>bool</code></td>
+<td>Suppresses discovery as a resource</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bIsLightSource</code></td>
+<td><code>bool</code></td>
+<td>Marks the equipped item as a light source</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bHasHigherPriorityOverOmniToolable</code></td>
+<td><code>bool</code></td>
+<td>Gives the item priority in Omni-Tool interaction selection</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>CritChance</code></td>
+<td><code>float</code></td>
+<td>Critical-hit chance supplied by the item</td>
+<td><code>0.02</code></td>
+</tr>
+<tr>
+<td><code>bCanBlock</code></td>
+<td><code>bool</code></td>
+<td>Allows blocking with the item</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bCanBlockWhileHauling</code></td>
+<td><code>bool</code></td>
+<td>Allows blocking while hauling</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bCannotBlockWhileAttacking</code></td>
+<td><code>bool</code></td>
+<td>Prevents blocking during an attack</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bRequireChargingToAimDownSight</code></td>
+<td><code>bool</code></td>
+<td>Requires charging before aiming down sights</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>BlockDamageMultiplier</code></td>
+<td><code>float</code></td>
+<td>Incoming damage multiplier while blocking</td>
+<td><code>0.3</code></td>
+</tr>
+<tr>
+<td><code>BlockStaminaCost</code></td>
+<td><code>float</code></td>
+<td>Stamina cost of blocking</td>
+<td><code>30.0</code></td>
+</tr>
+<tr>
+<td><code>BlockStaminaRegenMultiplier</code></td>
+<td><code>float</code></td>
+<td>Stamina-regeneration multiplier while blocking</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>BlockAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td>Character animation used for blocking</td>
+<td><a href="#example-blockanim">Example</a></td>
+</tr>
+<tr>
+<td><code>BlockItemAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td>Animation used by the equipped item while blocking</td>
+<td><code>"/Game/Art/Items/Weapons/Bow02/Animation/AM_Bow_Block.AM_Bow_Block"</code></td>
+</tr>
+<tr>
+<td><code>BlockedEffectAnim</code></td>
+<td><code>UBaseAnimEffect*</code></td>
+<td>Animation-effect object run for a blocked hit</td>
+<td><code>"/Game/Blueprints/Player/Anim_Player_Blocked.Anim_Player_Blocked"</code></td>
+</tr>
+<tr>
+<td><code>BlockSound</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td>Sound used for an ordinary block</td>
+<td><code>"/Game/Audio/Sfx/Item/Weapon/Bow/sfx_wpn_block_bow_Cue.sfx_wpn_block_bow_Cue"</code></td>
+</tr>
+<tr>
+<td><code>PerfectBlockSound</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td>Sound override for a perfect block</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>AttackComboData</code></td>
+<td><code>FAttackComboData</code></td>
+<td>Primary attack sequence</td>
+<td><code>{struct = {Attacks = {array = {{unreal = "()"}}}, bLoop = true, ScalingType = {tag = "None"}}}</code></td>
+</tr>
+<tr>
+<td><code>AlternateAttackComboData</code></td>
+<td><code>FAttackComboData</code></td>
+<td>Alternate attack sequence</td>
+<td><a href="#example-alternateattackcombodata">Example</a></td>
+</tr>
+<tr>
+<td><code>SwimmingAttackComboData</code></td>
+<td><code>FAttackComboData</code></td>
+<td>Attack sequence used while swimming</td>
+<td><a href="#example-swimmingattackcombodata">Example</a></td>
+</tr>
+<tr>
+<td><code>AmmoAttackReference</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Attack row used by ammunition</td>
+<td><code>{handle = {table = "/Game/Blueprints/Items/Table_AllItems.Table_AllItems", row = "Bow"}}</code></td>
+</tr>
+<tr>
+<td><code>AmmoAttackData</code></td>
+<td><code>TArray&lt;FAttackAmmoData&gt;</code> (<a href="native-values.html#fattackammodata">members</a>)</td>
+<td>Ammunition item and attack-row pairs</td>
+<td><a href="#example-ammoattackdata">Example</a></td>
+</tr>
+<tr>
+<td><code>ShowItemStatsInUI</code></td>
+<td><code>bool</code></td>
+<td>Displays item stats in native item details</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AmmoUseStyle</code></td>
+<td><code>uint8</code></td>
+<td>Native numeric ammunition-use mode</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>BuoyancyForceMultiplier</code></td>
+<td><code>float</code></td>
+<td>Buoyancy-force multiplier for the item</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>ConsumableData</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Consumable-effect rows applied when using the item</td>
+<td><a href="#example-consumabledata">Example</a></td>
+</tr>
+<tr>
+<td><code>ConsumeChatterType</code></td>
+<td><code>EChatterConsumableType</code> (<a href="native-values.html#echatterconsumabletype">values</a>)</td>
+<td>Native category of consumption chatter</td>
+<td><code>{enum = "Candy"}</code></td>
+</tr>
+<tr>
+<td><code>ConsumeChatterEvent</code></td>
+<td><code>FChatterEventReference</code></td>
+<td>Specific chatter event for consuming this item</td>
+<td><code>{unreal = "(ID=1A3D12B592244CFAB653429FBEE57A09)"}</code></td>
+</tr>
+<tr>
+<td><code>ConsumeAudio</code></td>
+<td><code>TSoftObjectPtr&lt;USoundCue&gt;</code></td>
+<td>Sound played when the item is consumed</td>
+<td><code>"/Game/Audio/Sfx/Character/Player/Foley/Drink/S_UI_Drink_Cue.S_UI_Drink_Cue"</code></td>
+</tr>
+<tr>
+<td><code>ConsumeAnimType</code></td>
+<td><code>EInteractAnimType</code> (<a href="native-values.html#einteractanimtype">values</a>)</td>
+<td>Interaction animation used while consuming</td>
+<td><code>{enum = "Eat"}</code></td>
+</tr>
+<tr>
+<td><code>bHasConsumableCooldown</code></td>
+<td><code>bool</code></td>
+<td>Uses the native consumable cooldown</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bShouldBeConsumedByRiderWhenMounted</code></td>
+<td><code>bool</code></td>
+<td>Sends consumption to the rider while mounted</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bBurgleQuestCanAnalyze</code></td>
+<td><code>bool</code></td>
+<td>Allows Ranger challenges to request analysis of the item</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>BurgleQuestAnalyzeRewardLevel</code></td>
+<td><code>int32</code></td>
+<td>Reward level for those analysis challenges</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>OverrideTemplateConsumeAction</code></td>
+<td><code>UGoapActionConsumeItem*</code></td>
+<td>Object override for the native consume action</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>HaulingData</code></td>
+<td><code>FHaulingData</code></td>
+<td>Hauling capacity, socket and effects</td>
+<td><a href="#example-haulingdata">Example</a></td>
+</tr>
+<tr>
+<td><code>ProcessingOptions</code></td>
+<td><code>TArray&lt;FItemProcessingStateChange&gt;</code> (<a href="native-values.html#fitemprocessingstatechange">members</a>)</td>
+<td>Processing type and resulting item pairs</td>
+<td><a href="#example-processingoptions">Example</a></td>
+</tr>
+<tr>
+<td><code>ProcessingActorOverride</code></td>
+<td><code>TSoftClassPtr&lt;ASpawnedItem&gt;</code></td>
+<td>Actor class used for processing visuals</td>
+<td><code>"/Game/Blueprints/Items/World/Food/BP_Cooking_Raw_Aphid_Meat.BP_Cooking_Raw_Aphid_Meat_C"</code></td>
+</tr>
+<tr>
+<td><code>HatchTime</code></td>
+<td><code>float</code></td>
+<td>Time value used by native hatching logic</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>bRequiresManualHatch</code></td>
+<td><code>bool</code></td>
+<td>Requires the manual hatch interaction</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>HatchData</code></td>
+<td><code>TSoftObjectPtr&lt;UHatchingDataAsset&gt;</code></td>
+<td>Hatching definition data asset</td>
+<td><code>"/Game/Blueprints/Items/Hatching/AntBuggyEggHatchData.AntBuggyEggHatchData"</code></td>
+</tr>
+<tr>
+<td><code>GardenModifierType</code></td>
+<td><code>EGardenModifierType</code> (<a href="native-values.html#egardenmodifiertype">values</a>)</td>
+<td>Native garden modifier supplied by the item</td>
+<td><code>{enum = "Duration"}</code></td>
+</tr>
+<tr>
+<td><code>GardenModifierValue</code></td>
+<td><code>float</code></td>
+<td>Value of that garden modifier</td>
+<td><code>0.1</code></td>
+</tr>
+<tr>
+<td><code>SpoilData</code></td>
+<td><code>FSpoilData</code></td>
+<td>Spoilage state, result, sound and timing</td>
+<td><a href="#example-spoildata">Example</a></td>
+</tr>
+<tr>
+<td><code>ThrowData</code></td>
+<td><code>FThrowData</code></td>
+<td>Throwing behavior and impact settings</td>
+<td><a href="#example-throwdata">Example</a></td>
+</tr>
+<tr>
+<td><code>PowerData</code></td>
+<td><code>FItemPowerData</code></td>
+<td>Power use, charges and conversion rules</td>
+<td><a href="#example-powerdata">Example</a></td>
+</tr>
+<tr>
+<td><code>InspectData</code></td>
+<td><code>FInspectData</code></td>
+<td>Model, material and conversation settings for item inspection</td>
+<td><a href="#example-inspectdata">Example</a></td>
+</tr>
+<tr>
+<td><code>GlidingData</code></td>
+<td><code>FGlidingData</code></td>
+<td>Glider movement and stamina settings</td>
+<td><a href="#example-glidingdata">Example</a></td>
+</tr>
+<tr>
+<td><code>PlacementData</code></td>
+<td><code>FPlacementData</code></td>
+<td>Playgrounds availability, category and placement settings</td>
+<td><a href="#example-placementdata">Example</a></td>
+</tr>
+<tr>
+<td><code>SensingData</code></td>
+<td><code>FSensingData</code></td>
+<td>Periodic sensing sound-event settings</td>
+<td><a href="#example-sensingdata">Example</a></td>
+</tr>
+<tr>
+<td><code>StorageData</code></td>
+<td><code>FStorageData</code></td>
+<td>Visual override used when stored</td>
+<td><a href="#example-storagedata">Example</a></td>
+</tr>
+<tr>
+<td><code>bCanZipUp</code></td>
+<td><code>bool</code></td>
+<td>Enables upward zipline travel with the ascender item</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ResourceCategory</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Resource-category tags used by native systems</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Resource.Natural\")))"}</code></td>
+</tr>
+<tr>
+<td><code>Tags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Other gameplay tags carried by the item</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Faction.Moth\")))"}</code></td>
+</tr>
+<tr>
+<td><code>TelemetryTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Native telemetry classification tag</td>
+<td><code>{tag = "None"}</code></td>
+</tr>
+<tr>
+<td><code>WaveSpawnWeight</code></td>
+<td><code>int32</code></td>
+<td>Weight used when selecting items for wave spawning</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>PickupAudio</code></td>
+<td><code>TSoftObjectPtr&lt;USoundCue&gt;</code></td>
+<td>Sound used when picking up the item</td>
+<td><code>"/Game/Audio/Sfx/Item/Quest/Key/S_UI_Loot_Cue.S_UI_Loot_Cue"</code></td>
+</tr>
+<tr>
+<td><code>AudioData</code></td>
+<td><code>TSoftObjectPtr&lt;UCharacterAudioData&gt;</code></td>
+<td>Character-audio data override</td>
+<td><code>"/Game/Audio/_Settings/DataAssets/Armor/da_armor_ant.da_armor_ant"</code></td>
+</tr>
+<tr>
+<td><code>InteractAnimType</code></td>
+<td><code>EInteractAnimType</code> (<a href="native-values.html#einteractanimtype">values</a>)</td>
+<td>Animation type used for item interactions</td>
+<td><code>{enum = "Pickup"}</code></td>
+</tr>
+<tr>
+<td><code>bDropsOnDeath</code></td>
+<td><code>bool</code></td>
+<td>Allows the item to drop on death</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-unlockrecipes"></a></p>
+<h3 id="example-unlockrecipes">Example: UnlockRecipes</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">UnlockRecipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_BuildingRecipes.Table_BuildingRecipes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StatueKoi&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-newresearchunlockrecipes"></a></p>
+<h3 id="example-newresearchunlockrecipes">Example: NewResearchUnlockRecipes</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">NewResearchUnlockRecipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_BuildingRecipes.Table_BuildingRecipes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;TrapEMP&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-techtreeunlocks"></a></p>
+<h3 id="example-techtreeunlocks">Example: TechTreeUnlocks</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">TechTreeUnlocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_TechTrees.Table_TechTrees&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PondTechTree&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-enhancementtagupdates"></a></p>
+<h3 id="example-enhancementtagupdates">Example: EnhancementTagUpdates</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">EnhancementTagUpdates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.Default&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.Special&quot;</span><span class="p">}}}}},</span></span>
+</code></pre></div>
+<p><a id="example-playerequippedactorpropreplacement"></a></p>
+<h3 id="example-playerequippedactorpropreplacement">Example: PlayerEquippedActorPropReplacement</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PlayerEquippedActorPropReplacement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;((</span><span class="se">\&quot;</span><span class="s2">/Game/Blueprints/Items/Equippable/BP_Equippable_Canteen.BP_Equippable_Canteen_C</span><span class="se">\&quot;</span><span class="s2">,</span><span class="se">\&quot;</span><span class="s2">/Game/Blueprints/Items/Props/BP_Prop_Canteen.BP_Prop_Canteen_C</span><span class="se">\&quot;</span><span class="s2">))&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-customequippedactors"></a></p>
+<h3 id="example-customequippedactors">Example: CustomEquippedActors</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">CustomEquippedActors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">CharacterType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stats.Creatures.Spider.Broodmother&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">EquippedActor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Releases/Release_0_3_0/Blueprints/Items/Equippable/Pet/BP_Equippable_Broodmother_Equipment_Saddle.BP_Equippable_Broodmother_Equipment_Saddle_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-armorattachdata"></a></p>
+<h3 id="example-armorattachdata">Example: ArmorAttachData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ArmorAttachData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ArmorAttachActor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Head_FireFly_Lantern/BP_Head_FireFly_Lantern_Light.BP_Head_FireFly_Lantern_Light_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ArmorAttachSocket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Head_Socket&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-firstpersonarmorattachdata"></a></p>
+<h3 id="example-firstpersonarmorattachdata">Example: FirstPersonArmorAttachData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">FirstPersonArmorAttachData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ArmorAttachActor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Head_FireFly_Lantern/BP_Head_FireFly_Lantern_Light_1P.BP_Head_FireFly_Lantern_Light_1P_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ArmorAttachSocket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Camera_Socket&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-equippabledata"></a></p>
+<h3 id="example-equippabledata">Example: EquippableData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">EquippableData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">EquipAudio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Sfx/Item/_Shared/Equip/Equip_Foley_Axe_Cue.Equip_Foley_Axe_Cue&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">EquipAnim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Durability</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">FlatDamageReduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">PercentageDamageReduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">StatusEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">HiddenStatusEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RepairRecipe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Sap&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">ItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">bShowCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">HairType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RandomEffectType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DisablesThirdPersonShadowCastingInFirstPerson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MorphTargetData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">MorphTargetName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BackPack_Adjustment&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}}}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-blockanim"></a></p>
+<h3 id="example-blockanim">Example: BlockAnim</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">BlockAnim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Player_Male01/Animation/Combat/AM_Player_Character_Block_1H.AM_Player_Character_Block_1H&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<p><a id="example-alternateattackcombodata"></a></p>
+<h3 id="example-alternateattackcombodata">Example: AlternateAttackComboData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">AlternateAttackComboData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Attacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/ItemAttacks.ItemAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AxeAlt&quot;</span><span class="p">}}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ScalingType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-swimmingattackcombodata"></a></p>
+<h3 id="example-swimmingattackcombodata">Example: SwimmingAttackComboData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">SwimmingAttackComboData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Attacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/AllAttacks.AllAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ShovelSwimming&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bLoop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ScalingType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-ammoattackdata"></a></p>
+<h3 id="example-ammoattackdata">Example: AmmoAttackData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">AmmoAttackData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">AmmoItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArrowUnderwater&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Attack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Releases/Release_0_5_0/Blueprints/Attacks/ItemAttacks_Summer.ItemAttacks_Summer&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;HarpoonArrowUnderwater&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-consumabledata"></a></p>
+<h3 id="example-consumabledata">Example: ConsumableData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ConsumableData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_Consumables.Table_Consumables&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FoodTiny&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-haulingdata"></a></p>
+<h3 id="example-haulingdata">Example: HaulingData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">HaulingData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">HaulingSocket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Log&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MaxHaulCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">StackHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bRequiresFullHaulingCapacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverrideHaulingIcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">StartHaulingStatusEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">StopHaulingStatusEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DangerThresholdTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(GameplayTags=())&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-processingoptions"></a></p>
+<h3 id="example-processingoptions">Example: ProcessingOptions</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ProcessingOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ProcessingType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ItemProcessing.Drying&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ResultItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Fabric&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ResultItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-spoildata"></a></p>
+<h3 id="example-spoildata">Example: SpoilData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">SpoilData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SpoilState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SpoiledResultItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SpoilSFX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bOverrideGlobalSpoilingTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SpoilingTimeInHoursOverride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">36.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bOnlySpoilWhenPlayerOwned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-throwdata"></a></p>
+<h3 id="example-throwdata">Example: ThrowData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ThrowData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bCanThrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bCanThrowUnderWater</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AimAdditionalPitchAngle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bAddThrowerVelocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bRotateToVelocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">BaseRotationAngle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SpawnOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">25.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">GravityCounteractMultiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bDestroyOnAttack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bDestroyOnDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ThrowAttackType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Impact&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ThrowSpeedMultiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ThrowSpeedMultiplierInWater</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AttackDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverrideImpactAttack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ImpactType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ThrowAnim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-powerdata"></a></p>
+<h3 id="example-powerdata">Example: PowerData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PowerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">UsesPower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AlwaysOn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bConsumesPowerDuringRest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bCanBeUsedInWater</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">UsesPowerType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">PowerConversions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Power.Liquid.Water.Dirty&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Power.Liquid.Water.Clean&quot;</span><span class="p">}}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ProvidesPower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TotalPowerTimeInHours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TotalCharges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ChargingAnimType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-inspectdata"></a></p>
+<h3 id="example-inspectdata">Example: InspectData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">InspectData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">InspectModelOverrideSoft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">InspectStaticMeshOverrideSoft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">InspectSkeletalMeshOverrideSoft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">InspectModel2DTextureOverrideSoft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">InspectMaterialsOverride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;/Game/Art/Items/Weapons/Torch01/MI_Torch_Sap.MI_Torch_Sap&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ModelScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Conversation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(ID=00000000000000000000000000000000,ConversationAsset=None)&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ConversationStartNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bUseConversationAsInspectDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">InspectKeyItemOnPickup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bAllowYRotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bShowSkyLight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-glidingdata"></a></p>
+<h3 id="example-glidingdata">Example: GlidingData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">GlidingData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">StaminaDrainPerSecond</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ForwardAcceleration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">500.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MaxForwardVelocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">800.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DescendSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">150.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DescendDrag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">LiftAcceleration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bUseWhileSwimming</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-placementdata"></a></p>
+<h3 id="example-placementdata">Example: PlacementData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PlacementData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bHasUGCInteractions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MonthToUnlockForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">UGCSubcategoryTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SubcategoryOrderPriority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bRequiresFoundersPackForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorFlipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorWall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorCeiling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorWallVisualRotator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Yaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bUseAlternateSlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AlternateSlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Cell&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">EmbedMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPlaceAtPlayerRotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitExtraRotationAxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitRescaling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bNoYaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RandomRotateIncrement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RotationOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">BuoyantPlacement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TerrainConform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MatchTerrain&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MaxSlope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">360.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverridePlacementDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">PlacementOriginOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AttachedPlacementOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bDoOverrideAllowedWallNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverrideAllowedWallNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(LowerBound=(Type=Open,Value=0.0),UpperBound=(Type=Open,Value=0.0))&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DefaultScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SubsequentBuilding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-sensingdata"></a></p>
+<h3 id="example-sensingdata">Example: SensingData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">SensingData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">SoundEventPeriod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nv">PeriodicSoundEventIntensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">PeriodicSoundEventRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+</code></pre></div>
+<p><a id="example-storagedata"></a></p>
+<h3 id="example-storagedata">Example: StorageData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">StorageData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">MeshToDisplayWhenStored</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/World/ZN01_Grass/Weeds/SM_Weed_Log_B.SM_Weed_Log_B&quot;</span><span class="p">}},</span></span>
+</code></pre></div>
+<h2 id="armorattachdata-members">ArmorAttachData members</h2>
+<p>The field path includes <code>ArmorAttachData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;ArmorAttachData.ArmorAttachActor&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Head_FireFly_Lantern/BP_Head_FireFly_Lantern_Light.BP_Head_FireFly_Lantern_Light_C&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ArmorAttachData.ArmorAttachActor</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class attached for the armor visual</td>
+<td><a href="#example-armorattachdata-armorattachactor">Example</a></td>
+</tr>
+<tr>
+<td><code>ArmorAttachData.ArmorAttachSocket</code></td>
+<td><code>FName</code></td>
+<td>Socket receiving that armor actor</td>
+<td><code>"Head_Socket"</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-armorattachdata-armorattachactor"></a></p>
+<h3 id="example-armorattachdataarmorattachactor">Example: ArmorAttachData.ArmorAttachActor</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;ArmorAttachData.ArmorAttachActor&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Head_FireFly_Lantern/BP_Head_FireFly_Lantern_Light.BP_Head_FireFly_Lantern_Light_C&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<h2 id="firstpersonarmorattachdata-members">FirstPersonArmorAttachData members</h2>
+<p>The field path includes <code>FirstPersonArmorAttachData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;FirstPersonArmorAttachData.ArmorAttachActor&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Head_FireFly_Lantern/BP_Head_FireFly_Lantern_Light_1P.BP_Head_FireFly_Lantern_Light_1P_C&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FirstPersonArmorAttachData.ArmorAttachActor</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class attached for the armor visual</td>
+<td><a href="#example-firstpersonarmorattachdata-armorattachactor">Example</a></td>
+</tr>
+<tr>
+<td><code>FirstPersonArmorAttachData.ArmorAttachSocket</code></td>
+<td><code>FName</code></td>
+<td>Socket receiving that armor actor</td>
+<td><code>"Camera_Socket"</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-firstpersonarmorattachdata-armorattachactor"></a></p>
+<h3 id="example-firstpersonarmorattachdataarmorattachactor">Example: FirstPersonArmorAttachData.ArmorAttachActor</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;FirstPersonArmorAttachData.ArmorAttachActor&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Clothing/Head_FireFly_Lantern/BP_Head_FireFly_Lantern_Light_1P.BP_Head_FireFly_Lantern_Light_1P_C&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<h2 id="equippabledata-members">EquippableData members</h2>
+<p>The field path includes <code>EquippableData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;EquippableData.EquipAudio&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Audio/Sfx/Item/_Shared/Equip/Equip_Foley_Bow_Cue.Equip_Foley_Bow_Cue&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EquippableData.EquipAudio</code></td>
+<td><code>TSoftObjectPtr&lt;USoundCue&gt;</code></td>
+<td>Sound played when equipped</td>
+<td><code>"/Game/Audio/Sfx/Item/_Shared/Equip/Equip_Foley_Bow_Cue.Equip_Foley_Bow_Cue"</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.EquipAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td>Character animation used when equipped</td>
+<td><a href="#example-equippabledata-equipanim">Example</a></td>
+</tr>
+<tr>
+<td><code>EquippableData.Durability</code></td>
+<td><code>float</code></td>
+<td>Maximum item durability</td>
+<td><code>60.0</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.FlatDamageReduction</code></td>
+<td><code>float</code></td>
+<td>Flat armor damage reduction</td>
+<td><code>3.0</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.PercentageDamageReduction</code></td>
+<td><code>float</code></td>
+<td>Proportional armor damage reduction</td>
+<td><code>0.5</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.StatusEffects</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Visible status effects supplied while equipped</td>
+<td><a href="#example-equippabledata-statuseffects">Example</a></td>
+</tr>
+<tr>
+<td><code>EquippableData.HiddenStatusEffects</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Equipped status effects omitted from normal effect details</td>
+<td><a href="#example-equippabledata-hiddenstatuseffects">Example</a></td>
+</tr>
+<tr>
+<td><code>EquippableData.RepairRecipe</code></td>
+<td><code>TArray&lt;FRecipeRequirements&gt;</code> (<a href="native-values.html#freciperequirements">members</a>)</td>
+<td>Requirements consumed by repair</td>
+<td><a href="#example-equippabledata-repairrecipe">Example</a></td>
+</tr>
+<tr>
+<td><code>EquippableData.HairType</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Hair-variation tag selected by this equipment</td>
+<td><code>{tag = "Apperance.Hair.Bee"}</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.RandomEffectType</code></td>
+<td><code>ERandomEffectType</code> (<a href="native-values.html#erandomeffecttype">values</a>)</td>
+<td>Native random-effect selection mode</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.DisablesThirdPersonShadowCastingInFirstPerson</code></td>
+<td><code>bool</code></td>
+<td>Suppresses the third-person shadow in first-person view</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>EquippableData.MorphTargetData</code></td>
+<td><code>TArray&lt;FMorphTargetDatum&gt;</code> (<a href="native-values.html#fmorphtargetdatum">members</a>)</td>
+<td>Morph-target names and weights applied by the equipment</td>
+<td><code>{array = {{struct = {MorphTargetName = "BackPack_Adjustment", Value = -0.5}}}}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-equippabledata-equipanim"></a></p>
+<h3 id="example-equippabledataequipanim">Example: EquippableData.EquipAnim</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;EquippableData.EquipAnim&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Player_Male01/Animation/Idles/AM_Player_Character_Equip_1H.AM_Player_Character_Equip_1H&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<p><a id="example-equippabledata-statuseffects"></a></p>
+<h3 id="example-equippabledatastatuseffects">Example: EquippableData.StatusEffects</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;EquippableData.StatusEffects&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/_Dev/DataTables/DT_StatusEffects.DT_StatusEffects&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PetMountable&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-equippabledata-hiddenstatuseffects"></a></p>
+<h3 id="example-equippabledatahiddenstatuseffects">Example: EquippableData.HiddenStatusEffects</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;EquippableData.HiddenStatusEffects&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BeeBowStun&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-equippabledata-repairrecipe"></a></p>
+<h3 id="example-equippabledatarepairrecipe">Example: EquippableData.RepairRecipe</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;EquippableData.RepairRecipe&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Twig&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">ItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">bShowCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="attackcombodata-members">AttackComboData members</h2>
+<p>The field path includes <code>AttackComboData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;AttackComboData.Attacks&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/ItemAttacks.ItemAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Canteen&quot;</span><span class="p">}}}},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AttackComboData.Attacks</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Attack rows in sequence order</td>
+<td><code>{array = {{handle = {table = "/Game/Blueprints/Attacks/ItemAttacks.ItemAttacks", row = "Canteen"}}}}</code></td>
+</tr>
+<tr>
+<td><code>AttackComboData.bLoop</code></td>
+<td><code>bool</code></td>
+<td>Loops the attack sequence</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AttackComboData.ScalingType</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Attack-scaling tag</td>
+<td><code>{tag = "Combo.Standard"}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="alternateattackcombodata-members">AlternateAttackComboData members</h2>
+<p>The field path includes <code>AlternateAttackComboData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;AlternateAttackComboData.Attacks&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/ItemAttacks.ItemAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AxeAlt&quot;</span><span class="p">}}}},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AlternateAttackComboData.Attacks</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Attack rows in sequence order</td>
+<td><code>{array = {{handle = {table = "/Game/Blueprints/Attacks/ItemAttacks.ItemAttacks", row = "AxeAlt"}}}}</code></td>
+</tr>
+<tr>
+<td><code>AlternateAttackComboData.bLoop</code></td>
+<td><code>bool</code></td>
+<td>Loops the attack sequence</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>AlternateAttackComboData.ScalingType</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Attack-scaling tag</td>
+<td><code>{tag = "None"}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="swimmingattackcombodata-members">SwimmingAttackComboData members</h2>
+<p>The field path includes <code>SwimmingAttackComboData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;SwimmingAttackComboData.Attacks&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/AllAttacks.AllAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ShovelSwimming&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SwimmingAttackComboData.Attacks</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Attack rows in sequence order</td>
+<td><a href="#example-swimmingattackcombodata-attacks">Example</a></td>
+</tr>
+<tr>
+<td><code>SwimmingAttackComboData.bLoop</code></td>
+<td><code>bool</code></td>
+<td>Loops the attack sequence</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>SwimmingAttackComboData.ScalingType</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Attack-scaling tag</td>
+<td><code>{tag = "None"}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-swimmingattackcombodata-attacks"></a></p>
+<h3 id="example-swimmingattackcombodataattacks">Example: SwimmingAttackComboData.Attacks</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;SwimmingAttackComboData.Attacks&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/AllAttacks.AllAttacks&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ShovelSwimming&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="haulingdata-members">HaulingData members</h2>
+<p>The field path includes <code>HaulingData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;HaulingData.HaulingSocket&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Log&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HaulingData.HaulingSocket</code></td>
+<td><code>ESocketName</code> (<a href="native-values.html#esocketname">values</a>)</td>
+<td>Socket used by hauled items</td>
+<td><code>{enum = "Log"}</code></td>
+</tr>
+<tr>
+<td><code>HaulingData.MaxHaulCount</code></td>
+<td><code>int32</code></td>
+<td>Maximum number of hauled items</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>HaulingData.StackHeight</code></td>
+<td><code>float</code></td>
+<td>Spacing between stacked hauled items</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>HaulingData.bRequiresFullHaulingCapacity</code></td>
+<td><code>bool</code></td>
+<td>Requires the full hauling capacity</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>HaulingData.OverrideHaulingIcon</code></td>
+<td><code>TSoftObjectPtr&lt;UTexture&gt;</code></td>
+<td>Icon override while hauling</td>
+<td><code>"/Game/_Augusta/UI/Images/T_UI_HUD_Egg_Buggy_Hatch.T_UI_HUD_Egg_Buggy_Hatch"</code></td>
+</tr>
+<tr>
+<td><code>HaulingData.StartHaulingStatusEffects</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Effects applied when hauling starts</td>
+<td><a href="#example-haulingdata-starthaulingstatuseffects">Example</a></td>
+</tr>
+<tr>
+<td><code>HaulingData.StopHaulingStatusEffects</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Effects applied when hauling stops</td>
+<td><a href="#example-haulingdata-stophaulingstatuseffects">Example</a></td>
+</tr>
+<tr>
+<td><code>HaulingData.DangerThresholdTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Threshold tags used by hauling danger logic</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Stats.Creatures.Ladybug.Normal\")))"}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-haulingdata-starthaulingstatuseffects"></a></p>
+<h3 id="example-haulingdatastarthaulingstatuseffects">Example: HaulingData.StartHaulingStatusEffects</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;HaulingData.StartHaulingStatusEffects&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/_Dev/DataTables/DT_StatusEffects.DT_StatusEffects&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;InfiniteProximityPotatoEggHaulingPerceptionRangeMultiplier&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-haulingdata-stophaulingstatuseffects"></a></p>
+<h3 id="example-haulingdatastophaulingstatuseffects">Example: HaulingData.StopHaulingStatusEffects</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;HaulingData.StopHaulingStatusEffects&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/_Dev/DataTables/DT_StatusEffects.DT_StatusEffects&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;InfiniteProximityPotatoEggHaulingPerceptionRangeMultiplier&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="spoildata-members">SpoilData members</h2>
+<p>The field path includes <code>SpoilData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;SpoilData.SpoilState&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Unspoiled&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpoilData.SpoilState</code></td>
+<td><code>ESpoilState</code> (<a href="native-values.html#espoilstate">values</a>)</td>
+<td>Native spoilage state</td>
+<td><code>{enum = "Unspoiled"}</code></td>
+</tr>
+<tr>
+<td><code>SpoilData.SpoiledResultItem</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Item produced by spoilage</td>
+<td><code>{handle = {table = "/Game/Blueprints/Items/Table_AllItems.Table_AllItems", row = "FoodRotten"}}</code></td>
+</tr>
+<tr>
+<td><code>SpoilData.SpoilSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundCue&gt;</code></td>
+<td>Sound played when the item spoils</td>
+<td><code>"/Game/Audio/Sfx/Item/Haulable/Eggs_Decay/Obj_Eggs_Decay_Rotten.Obj_Eggs_Decay_Rotten"</code></td>
+</tr>
+<tr>
+<td><code>SpoilData.bOverrideGlobalSpoilingTime</code></td>
+<td><code>bool</code></td>
+<td>Uses the item's own spoilage duration</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>SpoilData.SpoilingTimeInHoursOverride</code></td>
+<td><code>float</code></td>
+<td>Override spoilage duration in game hours</td>
+<td><code>36.0</code></td>
+</tr>
+<tr>
+<td><code>SpoilData.bOnlySpoilWhenPlayerOwned</code></td>
+<td><code>bool</code></td>
+<td>Runs spoilage only for player-owned items</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="throwdata-members">ThrowData members</h2>
+<p>The field path includes <code>ThrowData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;ThrowData.bCanThrow&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ThrowData.bCanThrow</code></td>
+<td><code>bool</code></td>
+<td>Allows the item to be thrown</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.bCanThrowUnderWater</code></td>
+<td><code>bool</code></td>
+<td>Allows throwing underwater</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.AimAdditionalPitchAngle</code></td>
+<td><code>float</code></td>
+<td>Additional vertical aiming angle</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.bAddThrowerVelocity</code></td>
+<td><code>bool</code></td>
+<td>Adds the thrower's velocity to the throw</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.bRotateToVelocity</code></td>
+<td><code>bool</code></td>
+<td>Aligns the thrown item with its velocity</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.BaseRotationAngle</code></td>
+<td><code>float</code></td>
+<td>Initial rotation angle for throwing</td>
+<td><code>90.0</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.SpawnOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset from the thrower's spawn position</td>
+<td><code>{struct = {X = -5.0, Y = 0.0, Z = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.GravityCounteractMultiplier</code></td>
+<td><code>float</code></td>
+<td>Gravity compensation for the thrown item</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.bDestroyOnAttack</code></td>
+<td><code>bool</code></td>
+<td>Destroys the thrown item on its attack</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.bDestroyOnDelay</code></td>
+<td><code>bool</code></td>
+<td>Uses delayed destruction after throwing</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.ThrowAttackType</code></td>
+<td><code>EThrowAttackType</code> (<a href="native-values.html#ethrowattacktype">values</a>)</td>
+<td>Native thrown-attack mode</td>
+<td><code>{enum = "Time"}</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.ThrowSpeedMultiplier</code></td>
+<td><code>float</code></td>
+<td>Throw-speed multiplier</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.ThrowSpeedMultiplierInWater</code></td>
+<td><code>float</code></td>
+<td>Throw-speed multiplier underwater</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.AttackDelay</code></td>
+<td><code>float</code></td>
+<td>Delay before the thrown attack becomes active</td>
+<td><code>3.0</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.OverrideImpactAttack</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Attack row overriding the item's impact attack</td>
+<td><code>{handle = {table = "/Game/Blueprints/Attacks/ItemAttacks.ItemAttacks", row = "Bomb"}}</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.ImpactType</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Impact classification tag</td>
+<td><code>{tag = "ThrowImpact"}</code></td>
+</tr>
+<tr>
+<td><code>ThrowData.ThrowAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td>Animation montage used for the throw</td>
+<td><a href="#example-throwdata-throwanim">Example</a></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-throwdata-throwanim"></a></p>
+<h3 id="example-throwdatathrowanim">Example: ThrowData.ThrowAnim</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;ThrowData.ThrowAnim&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Characters/Player_Male01/Animation/Combat/AM_Player_Character_Throw_1H.AM_Player_Character_Throw_1H&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<h2 id="powerdata-members">PowerData members</h2>
+<p>The field path includes <code>PowerData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;PowerData.UsesPower&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PowerData.UsesPower</code></td>
+<td><code>bool</code></td>
+<td>Enables power consumption</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PowerData.AlwaysOn</code></td>
+<td><code>bool</code></td>
+<td>Keeps the powered item on</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PowerData.bConsumesPowerDuringRest</code></td>
+<td><code>bool</code></td>
+<td>Continues consuming power during rest</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PowerData.bCanBeUsedInWater</code></td>
+<td><code>bool</code></td>
+<td>Allows the powered item to work in water</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PowerData.UsesPowerType</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Power-type tag consumed by the item</td>
+<td><code>{tag = "Power.Liquid"}</code></td>
+</tr>
+<tr>
+<td><code>PowerData.PowerConversions</code></td>
+<td><code>TArray&lt;FItemPowerConversion&gt;</code> (<a href="native-values.html#fitempowerconversion">members</a>)</td>
+<td>Input/output power-tag conversions</td>
+<td><a href="#example-powerdata-powerconversions">Example</a></td>
+</tr>
+<tr>
+<td><code>PowerData.ProvidesPower</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Power-type tag supplied by the item</td>
+<td><code>{tag = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PowerData.TotalPowerTimeInHours</code></td>
+<td><code>float</code></td>
+<td>Power duration in game hours</td>
+<td><code>8.0</code></td>
+</tr>
+<tr>
+<td><code>PowerData.TotalCharges</code></td>
+<td><code>float</code></td>
+<td>Charge capacity</td>
+<td><code>2.0</code></td>
+</tr>
+<tr>
+<td><code>PowerData.ChargingAnimType</code></td>
+<td><code>EInteractAnimType</code> (<a href="native-values.html#einteractanimtype">values</a>)</td>
+<td>Animation type used while charging</td>
+<td><code>{enum = "Scoop"}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-powerdata-powerconversions"></a></p>
+<h3 id="example-powerdatapowerconversions">Example: PowerData.PowerConversions</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;PowerData.PowerConversions&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Power.Liquid.Water.Dirty&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Power.Liquid.Water.Clean&quot;</span><span class="p">}}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="inspectdata-members">InspectData members</h2>
+<p>The field path includes <code>InspectData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;InspectData.InspectModelOverrideSoft&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Creatures/Grub01/Mesh/BP_Grub_Bestiary.BP_Grub_Bestiary_C&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InspectData.InspectModelOverrideSoft</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class used for the inspect model</td>
+<td><code>"/Game/Art/Creatures/Grub01/Mesh/BP_Grub_Bestiary.BP_Grub_Bestiary_C"</code></td>
+</tr>
+<tr>
+<td><code>InspectData.InspectStaticMeshOverrideSoft</code></td>
+<td><code>TSoftObjectPtr&lt;UStaticMesh&gt;</code></td>
+<td>Static mesh used for the inspect model</td>
+<td><code>"/Game/Art/Creatures/Mite01/SM_Mite01.SM_Mite01"</code></td>
+</tr>
+<tr>
+<td><code>InspectData.InspectSkeletalMeshOverrideSoft</code></td>
+<td><code>TSoftObjectPtr&lt;USkeletalMesh&gt;</code></td>
+<td>Skeletal mesh used for the inspect model</td>
+<td><code>"/Game/_Augusta/Art/Items/Equipable/SCAB2000/SK_SCAB2000_Max_01.SK_SCAB2000_Max_01"</code></td>
+</tr>
+<tr>
+<td><code>InspectData.InspectModel2DTextureOverrideSoft</code></td>
+<td><code>TSoftObjectPtr&lt;UTexture&gt;</code></td>
+<td>Texture used for a 2D inspect preview</td>
+<td><code>"/Game/Art/World/Misc/POI_LocationImages/POI_MIXR.POI_MIXR"</code></td>
+</tr>
+<tr>
+<td><code>InspectData.InspectMaterialsOverride</code></td>
+<td><code>TArray&lt;TSoftObjectPtr&lt;UMaterialInterface&gt;&gt;</code></td>
+<td>Inspect-model materials in slot order</td>
+<td><code>{array = {"/Game/Art/Items/Food/Spicy_Candy_Chunk/MI_Spicy_Candy_Chunk.MI_Spicy_Candy_Chunk"}}</code></td>
+</tr>
+<tr>
+<td><code>InspectData.ModelScale</code></td>
+<td><code>float</code></td>
+<td>Camera framing for the inspect preview</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>InspectData.Conversation</code></td>
+<td><code>FConversationReference</code></td>
+<td>Conversation reference used during inspection</td>
+<td><code>{unreal = "(ID=95E3A72D620E4CE896B013B0FB2A8065,ConversationAsset=None)"}</code></td>
+</tr>
+<tr>
+<td><code>InspectData.ConversationStartNode</code></td>
+<td><code>int32</code></td>
+<td>Starting node in that inspect conversation</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>InspectData.bUseConversationAsInspectDescription</code></td>
+<td><code>bool</code></td>
+<td>Uses conversation text as the inspect description</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>InspectData.InspectKeyItemOnPickup</code></td>
+<td><code>bool</code></td>
+<td>Opens inspection when this key item is picked up</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>InspectData.bAllowYRotation</code></td>
+<td><code>bool</code></td>
+<td>Allows the inspect model to rotate around Y</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>InspectData.bShowSkyLight</code></td>
+<td><code>bool</code></td>
+<td>Enables the inspect skylight</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="glidingdata-members">GlidingData members</h2>
+<p>The field path includes <code>GlidingData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GlidingData.Style&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FallingSlowly&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlidingData.Style</code></td>
+<td><code>EGlidingStyle</code> (<a href="native-values.html#eglidingstyle">values</a>)</td>
+<td>Native gliding style</td>
+<td><code>{enum = "FallingSlowly"}</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.StaminaDrainPerSecond</code></td>
+<td><code>float</code></td>
+<td>Stamina consumed per second of gliding</td>
+<td><code>1.5</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.ForwardAcceleration</code></td>
+<td><code>float</code></td>
+<td>Forward acceleration while gliding</td>
+<td><code>500.0</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.MaxForwardVelocity</code></td>
+<td><code>float</code></td>
+<td>Maximum forward gliding speed</td>
+<td><code>800.0</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.DescendSpeed</code></td>
+<td><code>float</code></td>
+<td>Downward gliding speed</td>
+<td><code>150.0</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.DescendDrag</code></td>
+<td><code>float</code></td>
+<td>Drag applied while descending</td>
+<td><code>0.8</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.LiftAcceleration</code></td>
+<td><code>float</code></td>
+<td>Upward acceleration while gliding</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>GlidingData.bUseWhileSwimming</code></td>
+<td><code>bool</code></td>
+<td>Allows use while swimming</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="placementdata-members">PlacementData members</h2>
+<p>The field path includes <code>PlacementData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;PlacementData.bPermitForUGC&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PlacementData.bPermitForUGC</code></td>
+<td><code>bool</code></td>
+<td>Makes the item available to Playgrounds placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bHasUGCInteractions</code></td>
+<td><code>bool</code></td>
+<td>Marks the placed actor as having Playgrounds interactions</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.MonthToUnlockForUGC</code></td>
+<td><code>EPlacementDataMonthUnlock</code> (<a href="native-values.html#eplacementdatamonthunlock">values</a>)</td>
+<td>Native month-based Playgrounds unlock setting</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.UGCSubcategoryTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Category tag used by the Playgrounds catalog</td>
+<td><code>{tag = "Category.ActorPlacement.BuildingGrid.Equippables.Head"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SubcategoryOrderPriority</code></td>
+<td><code>int32</code></td>
+<td>Catalog priority within that category, lowest first</td>
+<td><code>2147483647</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bRequiresFoundersPackForUGC</code></td>
+<td><code>bool</code></td>
+<td>Requires the Founders Pack for Playgrounds availability</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.Actor</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class used for ordinary placement</td>
+<td><code>"/Game/Blueprints/Items/World/BP_World_Web.BP_World_Web_C"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorFlipped</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the flipped placement variant</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorWall</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the wall placement variant</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorCeiling</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the ceiling placement variant</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorWallVisualRotator</code></td>
+<td><code>FRotator</code></td>
+<td>Visual rotation of the wall placement variant</td>
+<td><code>{struct = {Pitch = 0.0, Yaw = 0.0, Roll = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SlotType</code></td>
+<td><code>EBuildingSlotType</code> (<a href="native-values.html#ebuildingslottype">values</a>)</td>
+<td>Native placement slot type</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bUseAlternateSlotType</code></td>
+<td><code>bool</code></td>
+<td>Uses the alternate placement slot type</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.AlternateSlotType</code></td>
+<td><code>EBuildingSlotType</code> (<a href="native-values.html#ebuildingslottype">values</a>)</td>
+<td>Alternate placement slot type</td>
+<td><code>{enum = "Cell"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.EmbedMode</code></td>
+<td><code>EBuildingGroundEmbedMode</code> (<a href="native-values.html#ebuildinggroundembedmode">values</a>)</td>
+<td>Native ground-embedding mode</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPlaceAtPlayerRotation</code></td>
+<td><code>bool</code></td>
+<td>Uses the player's rotation for placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPermitExtraRotationAxes</code></td>
+<td><code>bool</code></td>
+<td>Allows extra rotation axes during placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPermitRescaling</code></td>
+<td><code>bool</code></td>
+<td>Allows resizing during placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bNoYaw</code></td>
+<td><code>bool</code></td>
+<td>Suppresses yaw rotation during placement</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.RandomRotateIncrement</code></td>
+<td><code>float</code></td>
+<td>Step size for random placement rotation</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.RotationOffset</code></td>
+<td><code>float</code></td>
+<td>Additional placement rotation</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.BuoyantPlacement</code></td>
+<td><code>EBuildingBuoyantPlacementMode</code> (<a href="native-values.html#ebuildingbuoyantplacementmode">values</a>)</td>
+<td>Native buoyant-placement mode</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.TerrainConform</code></td>
+<td><code>EBuildingTerrainConformMode</code> (<a href="native-values.html#ebuildingterrainconformmode">values</a>)</td>
+<td>How the placement conforms to terrain</td>
+<td><code>{enum = "MatchTerrain"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.MaxSlope</code></td>
+<td><code>float</code></td>
+<td>Maximum placement slope</td>
+<td><code>20.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.OverridePlacementDistance</code></td>
+<td><code>float</code></td>
+<td>Override distance used by placement</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.PlacementOriginOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset of the placement origin</td>
+<td><code>{struct = {X = 0.0, Y = 0.0, Z = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.AttachedPlacementOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset used for attached placement</td>
+<td><code>{struct = {X = 0.0, Y = 0.0, Z = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bDoOverrideAllowedWallNormal</code></td>
+<td><code>bool</code></td>
+<td>Enables the custom allowed-wall-normal range</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.OverrideAllowedWallNormal</code></td>
+<td><code>FFloatRange</code></td>
+<td>Allowed range for wall-normal placement</td>
+<td><code>{unreal = "(LowerBound=(Type=Open,Value=0.0),UpperBound=(Type=Open,Value=0.0))"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.DefaultScale</code></td>
+<td><code>float</code></td>
+<td>Initial scale of the placed actor</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SubsequentBuilding</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Building row used for subsequent placement</td>
+<td><code>{unreal = "()"}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sensingdata-members">SensingData members</h2>
+<p>The field path includes <code>SensingData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;SensingData.SoundEventPeriod&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SensingData.SoundEventPeriod</code></td>
+<td><code>float</code></td>
+<td>Interval between periodic sensing sound events</td>
+<td><code>-1.0</code></td>
+</tr>
+<tr>
+<td><code>SensingData.PeriodicSoundEventIntensity</code></td>
+<td><code>float</code></td>
+<td>Intensity of each periodic sensing sound event</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>SensingData.PeriodicSoundEventRange</code></td>
+<td><code>float</code></td>
+<td>Range of each periodic sensing sound event</td>
+<td><code>0.0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="storagedata-members">StorageData members</h2>
+<p>The field path includes <code>StorageData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;StorageData.MeshToDisplayWhenStored&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Art/World/ZN01_Grass/Weeds/SM_Weed_Log_B.SM_Weed_Log_B&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StorageData.MeshToDisplayWhenStored</code></td>
+<td><code>TSoftObjectPtr&lt;UStaticMesh&gt;</code></td>
+<td>Mesh used by stored-item visuals</td>
+<td><code>"/Game/Art/World/ZN01_Grass/Weeds/SM_Weed_Log_B.SM_Weed_Log_B"</code></td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="item-fields.html">Item fields</a></div><div><span>Next</span><a href="native-recipe-fields.html">Native recipe fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-item-fields">Native item fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-unlockrecipes">Example: UnlockRecipes</a></li>
+<li><a href="#example-newresearchunlockrecipes">Example: NewResearchUnlockRecipes</a></li>
+<li><a href="#example-techtreeunlocks">Example: TechTreeUnlocks</a></li>
+<li><a href="#example-enhancementtagupdates">Example: EnhancementTagUpdates</a></li>
+<li><a href="#example-playerequippedactorpropreplacement">Example: PlayerEquippedActorPropReplacement</a></li>
+<li><a href="#example-customequippedactors">Example: CustomEquippedActors</a></li>
+<li><a href="#example-armorattachdata">Example: ArmorAttachData</a></li>
+<li><a href="#example-firstpersonarmorattachdata">Example: FirstPersonArmorAttachData</a></li>
+<li><a href="#example-equippabledata">Example: EquippableData</a></li>
+<li><a href="#example-blockanim">Example: BlockAnim</a></li>
+<li><a href="#example-alternateattackcombodata">Example: AlternateAttackComboData</a></li>
+<li><a href="#example-swimmingattackcombodata">Example: SwimmingAttackComboData</a></li>
+<li><a href="#example-ammoattackdata">Example: AmmoAttackData</a></li>
+<li><a href="#example-consumabledata">Example: ConsumableData</a></li>
+<li><a href="#example-haulingdata">Example: HaulingData</a></li>
+<li><a href="#example-processingoptions">Example: ProcessingOptions</a></li>
+<li><a href="#example-spoildata">Example: SpoilData</a></li>
+<li><a href="#example-throwdata">Example: ThrowData</a></li>
+<li><a href="#example-powerdata">Example: PowerData</a></li>
+<li><a href="#example-inspectdata">Example: InspectData</a></li>
+<li><a href="#example-glidingdata">Example: GlidingData</a></li>
+<li><a href="#example-placementdata">Example: PlacementData</a></li>
+<li><a href="#example-sensingdata">Example: SensingData</a></li>
+<li><a href="#example-storagedata">Example: StorageData</a></li>
+</ul>
+</li>
+<li><a href="#armorattachdata-members">ArmorAttachData members</a><ul>
+<li><a href="#example-armorattachdataarmorattachactor">Example: ArmorAttachData.ArmorAttachActor</a></li>
+</ul>
+</li>
+<li><a href="#firstpersonarmorattachdata-members">FirstPersonArmorAttachData members</a><ul>
+<li><a href="#example-firstpersonarmorattachdataarmorattachactor">Example: FirstPersonArmorAttachData.ArmorAttachActor</a></li>
+</ul>
+</li>
+<li><a href="#equippabledata-members">EquippableData members</a><ul>
+<li><a href="#example-equippabledataequipanim">Example: EquippableData.EquipAnim</a></li>
+<li><a href="#example-equippabledatastatuseffects">Example: EquippableData.StatusEffects</a></li>
+<li><a href="#example-equippabledatahiddenstatuseffects">Example: EquippableData.HiddenStatusEffects</a></li>
+<li><a href="#example-equippabledatarepairrecipe">Example: EquippableData.RepairRecipe</a></li>
+</ul>
+</li>
+<li><a href="#attackcombodata-members">AttackComboData members</a></li>
+<li><a href="#alternateattackcombodata-members">AlternateAttackComboData members</a></li>
+<li><a href="#swimmingattackcombodata-members">SwimmingAttackComboData members</a><ul>
+<li><a href="#example-swimmingattackcombodataattacks">Example: SwimmingAttackComboData.Attacks</a></li>
+</ul>
+</li>
+<li><a href="#haulingdata-members">HaulingData members</a><ul>
+<li><a href="#example-haulingdatastarthaulingstatuseffects">Example: HaulingData.StartHaulingStatusEffects</a></li>
+<li><a href="#example-haulingdatastophaulingstatuseffects">Example: HaulingData.StopHaulingStatusEffects</a></li>
+</ul>
+</li>
+<li><a href="#spoildata-members">SpoilData members</a></li>
+<li><a href="#throwdata-members">ThrowData members</a><ul>
+<li><a href="#example-throwdatathrowanim">Example: ThrowData.ThrowAnim</a></li>
+</ul>
+</li>
+<li><a href="#powerdata-members">PowerData members</a><ul>
+<li><a href="#example-powerdatapowerconversions">Example: PowerData.PowerConversions</a></li>
+</ul>
+</li>
+<li><a href="#inspectdata-members">InspectData members</a></li>
+<li><a href="#glidingdata-members">GlidingData members</a></li>
+<li><a href="#placementdata-members">PlacementData members</a></li>
+<li><a href="#sensingdata-members">SensingData members</a></li>
+<li><a href="#storagedata-members">StorageData members</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

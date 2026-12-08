@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game files, DLL and UE4SS mods | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html" aria-current="page">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="game-files-dll-and-ue4ss-mods">Game files, DLL and UE4SS mods</h1>
+<p>Mods can change any file of the game and can ship their own code. To protect the PC, nothing is written outside the game folder, and every change is undone after the session</p>
+<h2 id="parts-of-a-mod">Parts of a mod</h2>
+<p>Pak files (<code>.pak</code>, <code>.ucas</code>, <code>.utoc</code>) in the mod folder hold the content. All mods are mounted from one folder of the mod manager, <code>Augusta/Content/Paks/_G2LauncherMods</code></p>
+<p><code>ue4ss/&lt;ModName&gt;/...</code> holds UE4SS mods with Lua scripts or C++ DLLs. They stay out of the game folder. The mod manager collects them into the session folder and adds one line, <code>+ModsFolderPaths = &lt;session folder&gt;/UE4SS</code>, to <code>UE4SS-settings.ini</code> for the session. An <code>enabled.txt</code> is created if the mod has none</p>
+<p><code>gamefiles/</code> mirrors the game folder and is for any other file (ini files and so on). The files are put in place for the session. Replaced files are backed up in a journal. When the game closes, or on the next mod manager start after a crash, the originals come back and added files are removed</p>
+<p>When two mods replace the same game file, or ship a UE4SS mod with the same name, the later mod in load order wins</p>
+<p><code>pack_mod.py</code> copies <code>gamefiles/</code> and <code>ue4ss/</code> next to the pak files</p>
+<h2 id="a-ready-made-mod-as-it-is">A ready-made mod as it is</h2>
+<p>A mod made without Amber works without changes:</p>
+<ol>
+<li>Put its pak files (<code>.pak</code>, <code>.ucas</code>, <code>.utoc</code>) in a folder named after the mod, unchanged</li>
+<li>Put its DLL or other game files in <code>gamefiles/</code>, at the same path they have in the game folder, for example <code>gamefiles/Augusta/Binaries/Win64/MyMod.dll</code>. A UE4SS mod goes in <code>ue4ss/&lt;ModName&gt;/</code></li>
+<li>Install the folder or a zip of it in the mod manager</li>
+</ol>
+<p>Name, version, picture and icon are optional. The mod manager reads <code>mod.json</code>, <code>preview.png</code>, <code>icon.png</code> and <code>settings.schema.json</code> from inside the pak, or from the folder next to it. Without them the mod is named after its folder</p>
+<p>UE4SS is loaded through <code>Augusta/Binaries/Win64/dwmapi.dll</code>. A DLL of the same name replaces it, so a mod's own loader DLL needs another name</p>
+<p>Leave out of the folder what the mod manager already provides:</p>
+<ul>
+<li>UE4SS itself (<code>dwmapi.dll</code>, <code>ue4ss/UE4SS.dll</code> and its settings). Players get it from the mod manager</li>
+<li>An updater that writes into the game's <code>Content\Paks</code>. The mod manager adds a mod's paks only while the game runs and removes them afterwards, so such an updater would find nothing to update or would leave its own copy behind. For updates, put a Nexus Mods or GitHub link in <code>mod.json</code>. The mod manager checks it and shows when a newer version is out</li>
+</ul>
+<p>A translation made of paks, with its text bundles, textures and fonts, works this way unchanged: a folder with its three pak files is enough. A translation can also be a mod of plain text files, see <a href="tutorial-translation.html">Game translation</a></p>
+<h2 id="load-order-of-pak-files">Load order of pak files</h2>
+<p>Unreal ranks pak containers by their name. A name ending in <code>_&lt;N&gt;_P</code> with N of 1 or more ranks above one ending in plain <code>_P</code>. The game's own container is <code>Augusta-Windows_0_P</code>. A mod container named <code>MyMod_P</code> would rank the same as the game and could not replace any game asset</p>
+<p>The mod manager therefore mounts each container as <code>&lt;name&gt;_&lt;100 + position&gt;_P</code>. Every mod ranks above the game, and a mod later in the load order ranks above an earlier one. Mod authors do not need to name their files in any special way</p>
+<p>See <a href="tutorial-replacement.html">Asset replacements</a> for an example texture cooked at its original path</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="game-data.html">Game data</a></div><div><span>Next</span><a href="converting.html">Converting old mods</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#game-files-dll-and-ue4ss-mods">Game files, DLL and UE4SS mods</a><ul>
+<li><a href="#parts-of-a-mod">Parts of a mod</a></li>
+<li><a href="#a-ready-made-mod-as-it-is">A ready-made mod as it is</a></li>
+<li><a href="#load-order-of-pak-files">Load order of pak files</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="multiplayer">Multiplayer</h1>
+<p>Nothing on this page has been tested with two players yet. It describes what the framework does, tested on one computer as the host</p>
+<p>The host and every player need the same mods in the same versions. Each player's game applies the mods itself. The game only sends what it always sends, such as which item row is in a slot</p>
+<h2 id="what-runs-where">What runs where</h2>
+<table>
+<thead>
+<tr>
+<th>Part of a mod</th>
+<th>Runs on</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data: items, recipes, rows, patches, loot, classes, text</td>
+<td>Every player</td>
+<td>Each game reads its own tables. A player without the mod has no row for the item</td>
+</tr>
+<tr>
+<td>Models, materials, signs, storage sizes</td>
+<td>Every player</td>
+<td>Drawn by each game</td>
+</tr>
+<tr>
+<td>Map pieces (<code>level</code>)</td>
+<td>Every player</td>
+<td>Hidden by each game</td>
+</tr>
+<tr>
+<td>Foliage (<code>foliage</code>)</td>
+<td>Host</td>
+<td>The game's foliage manager removes it</td>
+</tr>
+<tr>
+<td>Levels of the mod (<code>levels</code>)</td>
+<td>Every player</td>
+<td>Each game loads its own copy. Put only meshes, lights and other things that need no syncing in a level</td>
+</tr>
+<tr>
+<td>Items placed once per world (<code>world</code>), moved pickups</td>
+<td>Host</td>
+<td>The host places them, and the game sends them to every player</td>
+</tr>
+<tr>
+<td>New creatures (habitats, <code>world</code>)</td>
+<td>Host</td>
+<td>The host's game spawns them. They are creatures of the mod's own class, which carries the model and size, so every player's copy of the mod draws them</td>
+</tr>
+<tr>
+<td>Restored buildings (<code>preserve</code>)</td>
+<td>Host</td>
+<td></td>
+</tr>
+<tr>
+<td>Recipes known from the start (<code>unlocked</code>)</td>
+<td>Host</td>
+<td>Known recipes belong to the party</td>
+</tr>
+<tr>
+<td>World variables (<code>api.variables</code>)</td>
+<td>Host</td>
+<td>The host's world is saved, and a player's change is sent to the host</td>
+</tr>
+<tr>
+<td>Conversations and terminals</td>
+<td>Every player</td>
+<td>Each game shows its own conversation window</td>
+</tr>
+</tbody>
+</table>
+<p><code>api.drop</code> and <code>api.science</code> change the world, so call them on the host (<code>api.net.isHost()</code>)</p>
+<h2 id="who-needs-a-mod">Who needs a mod</h2>
+<p>The mod author says it in <code>mod.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;multiplayer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;both&quot;</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"both"</code> (default)</td>
+<td>The host and every player need it</td>
+<td>New items, creatures, buildings, recipes, data changes</td>
+</tr>
+<tr>
+<td><code>"client"</code></td>
+<td>Only whoever installs it. Others play without it</td>
+<td>A minimap, a skin, a menu</td>
+</tr>
+<tr>
+<td><code>"host"</code></td>
+<td>Only the host needs it</td>
+<td>Changes only the host's world makes, such as items placed once per world</td>
+</tr>
+</tbody>
+</table>
+<p>The mod manager shows "multiplayer: only you need it" or "multiplayer: only the host needs it" in the mod's details</p>
+<h2 id="the-mod-list-check">The mod list check</h2>
+<p>When a player joins, their framework sends the host the list of their <code>"both"</code> mods, and the host answers with its own. When the lists differ, a window shows the host's list and the player's list, marking each mod the other side lacks or has in another version. A long list scrolls</p>
+<p>The host's setting <strong>Only players with the same mods can join</strong> (Amber Framework settings, on by default) decides what happens then:</p>
+<ul>
+<li>On: the player is sent back to the main menu, and both see the two lists. A player who sends no list within 30 seconds, because they have no Amber Framework, is sent back too when the host has any <code>"both"</code> mod</li>
+<li>Off: both see the window and play on</li>
+</ul>
+<p>A player whose host plays without Amber Framework gets a "MODS NOT CONFIRMED" window after 30 seconds</p>
+<p>Building placement for <code>"both"</code> mods waits for the host's mod list. If a mod is missing from that list, the game closes its placement preview and a window shows the mod name, id and version</p>
+<p>To try this alone, type <code>cfhostlacks &lt;mod id&gt;</code> in the UE4SS console: the game then acts as if the host lacked that mod</p>
+<p>The UE4SS log shows <code>net: mod list sent to the host</code>, <code>net: &lt;player&gt; joined, mods match</code> on the host, and <code>net: the host answered, mods match</code> on the player</p>
+<h2 id="messages-between-players">Messages between players</h2>
+<p>A mod script can send its own text between players. A player's message goes to the host, and the host sends to every player or to one</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">on</span><span class="p">(</span><span class="s2">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">text</span><span class="p">,</span><span class="w"> </span><span class="nv">from</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nv">from</span><span class="p">.</span><span class="py">name</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">&quot; sent &quot;</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">text</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">isHost</span><span class="p">()</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">sendTo</span><span class="p">(</span><span class="nv">from</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;got it&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onKey</span><span class="p">(</span><span class="s2">&quot;F7&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="s2">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;42&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api.net.on(channel, fn)</code></td>
+<td>Calls <code>fn(text, from)</code> for messages of this mod on <code>channel</code>. <code>from.name</code> is the sender's player name, <code>from.host</code> is <code>true</code> for messages from the host</td>
+</tr>
+<tr>
+<td><code>api.net.send(channel, text)</code></td>
+<td>A player sends to the host. The host sends to every other player</td>
+</tr>
+<tr>
+<td><code>api.net.sendTo(from, channel, text)</code></td>
+<td>Host only: answers the player of a received message</td>
+</tr>
+<tr>
+<td><code>api.net.players()</code></td>
+<td>Host only: the other players, <code>{name, controller}</code> each</td>
+</tr>
+<tr>
+<td><code>api.net.isHost()</code></td>
+<td><code>true</code> for the host and in single player</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>channel</code> is made of letters, digits, <code>_</code>, <code>-</code> and <code>.</code>, and the text is any string up to 30000 bytes, sent as is. Turn tables into text yourself</li>
+<li>Messages are only delivered to the same mod on the other side, so the other player needs your mod</li>
+<li>A message to yourself is not delivered. In single player you are the host and <code>send</code> reaches no one</li>
+</ul>
+<p>Messages ride on two calls the game already sends: a player's note text to the host, and the engine's console message from the host to one player. No note is changed and nothing appears on screen</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Dedicated servers are not supported</li>
+</ul></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="scripting.html">Scripting</a></div><div><span>Next</span><a href="models.html">Models</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#multiplayer">Multiplayer</a><ul>
+<li><a href="#what-runs-where">What runs where</a></li>
+<li><a href="#who-needs-a-mod">Who needs a mod</a></li>
+<li><a href="#the-mod-list-check">The mod list check</a></li>
+<li><a href="#messages-between-players">Messages between players</a></li>
+<li><a href="#limits">Limits</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes and audio logs | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details open><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html" aria-current="page">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Quests and conversations</p><article><h1 id="notes-and-audio-logs">Notes and audio logs</h1>
+<p>Finished project: <code>ModSource/Tutorials/ParkNotes</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>This page makes Park Notes, a mod with a note and an audio log lying by the Snackbar. The player picks them up with E like the game's own, and they stay in the Data menu</p>
+<p>The finished mod is in <code>ModSource/Tutorials/ParkNotes</code></p>
+<p><a class="image-link" href="assets/images/notes-note.jpg" target="_blank" rel="noopener" aria-label="Open The note selected in the Data menu, under Keys"><img alt="The note selected in the Data menu, under Keys" src="assets/images/notes-note.jpg" /></a></p>
+<p>Unreal Engine is needed to cook their world classes. See <a href="build.html">Build and install</a></p>
+<h2 id="1-the-world-classes">1. The world classes</h2>
+<p>Each one needs its own class to lie in the world. <code>SourceArt/assets.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;destination&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/ParkNotes&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Note&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;StatueLabNote01&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Art/World/ZN10_Labs/Lab_Props/SM_ElectroFolder_A&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tape&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AudioLogFTUE_Explosion&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Items/General/Audio_Log/SM_Cassette_Tape_A&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>template</code> is a note or audio log of the game. A <code>mesh</code> of your own works here as in any <a href="models.html">model</a></p>
+<h2 id="2-the-manifest">2. The manifest</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Note&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StatueLabNote01&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;note.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;note.text&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stuff&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">subcategory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stuff.Keys&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Note&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Tape&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AudioLogFTUE_Explosion&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tape.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">audioLog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tape&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stuff&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">subcategory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stuff.Keys&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Tape&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+<span class="code-line"><span class="nv">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/ParkNotes/Items/BP_Note_World.BP_Note_World_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121850</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/ParkNotes/Items/BP_Tape_World.BP_Tape_World_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114600</span><span class="p">,</span><span class="w"> </span><span class="mi">121950</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>The note's text</td>
+</tr>
+<tr>
+<td><code>audioLog</code></td>
+<td>Name of a dialog in the mod's <code>dialogs</code> folder, which the tape plays. See <a href="tutorial-lines.html">Add spoken lines</a></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>The Data menu's category: <code>Ominent</code>, <code>Stranger</code>, <code>Places</code> or <code>Stuff</code></td>
+</tr>
+<tr>
+<td><code>subcategory</code></td>
+<td>The section inside it, such as <code>Stuff.Keys</code> or <code>Ominent.Park</code></td>
+</tr>
+</tbody>
+</table>
+<p>Your own categories and sections: <a href="tutorial-data.html">Data menu</a></p>
+<p>Any of these three keys makes the item a key item, which the framework also adds to the game's key item table, the one the Data menu lists</p>
+<p>A key item in the world is a placed actor, like the game's notes, so <code>world</code> uses <code>actor</code> and the class from step 1. The game saves it: once picked up, it stays gone</p>
+<h2 id="3-the-tapes-lines">3. The tape's lines</h2>
+<p><code>dialogs/tape.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;speaker&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tape.speaker&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;one&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;nodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;one&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tape.one&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;next&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;two&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;two&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tape.two&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Add <code>"tape.speaker": "Picnic Organizer"</code> to <code>text/enus.json</code>. The Data menu looks up the speaker when it builds the transcript. Register the speaker in <code>content/scripts/speaker.lua</code> each time a world loads</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onWorld</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">registerSpeaker</span><span class="p">(</span><span class="s2">&quot;tape.speaker&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<p><a class="image-link" href="assets/images/notes-tape.jpg" target="_blank" rel="noopener" aria-label="Open Picnic Tape in the Data menu with both lines attributed to Picnic Organizer"><img alt="Picnic Tape in the Data menu with both lines attributed to Picnic Organizer" src="assets/images/notes-tape.jpg" /></a></p>
+<h2 id="the-date">The date</h2>
+<p>The Data menu shows a date under the name. Set it with <code>fields = {KeyItemDateDay = 3, KeyItemDateMonth = 6, KeyItemDateYear = 90}</code>. Without it the item shows its template's date</p>
+<h2 id="from-a-script">From a script</h2>
+<p><code>api.giveKeyItem(row)</code> gives a note or tape to the party directly, for example as a reward. The game announces it and opens the note like a picked up one</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">giveKeyItem</span><span class="p">(</span><span class="s2">&quot;ParkNotes_Note&quot;</span><span class="p">)</span></span>
+</code></pre></div>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Visit the note and tape near the Snackbar. Collect them and find their entries in the Data menu</p>
+<p>Next: <a href="tutorial-outfit.html">Outfits</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#notes-and-audio-logs">Notes and audio logs</a><ul>
+<li><a href="#1-the-world-classes">1. The world classes</a></li>
+<li><a href="#2-the-manifest">2. The manifest</a></li>
+<li><a href="#3-the-tapes-lines">3. The tape's lines</a></li>
+<li><a href="#the-date">The date</a></li>
+<li><a href="#from-a-script">From a script</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

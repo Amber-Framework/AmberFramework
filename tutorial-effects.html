@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status effects | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details open><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html" aria-current="page">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Items and equipment</p><article><h1 id="status-effects">Status effects</h1>
+<p>Finished project: <code>ModSource/ArsenalWeapons</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>Status effects are rows of the game's <code>Table_StatusEffects</code>: buffs from food, armor set bonuses, poison, the slow of a web. A mod adds its own rows and gives them to characters the way the game does, from food, from equipment or from a script. The example <code>ModSource/ArsenalWeapons</code> gives the Fire Dagger a burn: its hits set the target on fire for 5 seconds</p>
+<p><a class="image-link" href="assets/images/effect-burning.jpg" target="_blank" rel="noopener" aria-label="Open A Giant Aphid burning after a hit with the Fire Dagger, the flame under its health bar"><img alt="A Giant Aphid burning after a hit with the Fire Dagger, the flame under its health bar" src="assets/images/effect-burning.jpg" /></a></p>
+<p>Read <a href="tutorial-item.html">Items and recipes</a> first. Effects on food are in <a href="tutorial-food.html">Food and drink</a></p>
+<h2 id="1-the-effect">1. The effect</h2>
+<p><code>content/fire_dagger.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;InfusionBurnDoT&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Burn&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">12</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">[</span><span class="s2">&quot;DisplayData.Icon&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">asset</span><span class="p">(</span><span class="s2">&quot;Icons/T_BurnIcon&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">[</span><span class="s2">&quot;DisplayData.Name&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;burn.name&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">[</span><span class="s2">&quot;DisplayData.Description&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;burn.description&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The row is a copy of a game effect, <code>template</code>, with the fields you change. <code>InfusionBurnDoT</code> is the game's burn: health damage every <code>Interval</code> seconds. The target's damage modifiers still apply, so a tick can take more or less than <code>Value</code>, as with the game's own burn</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Type</code></td>
+<td>What the effect changes: <code>Health</code>, <code>MoveSpeed</code>, <code>AttackDamage</code>, <code>DamageReduction</code> and about 140 more. The template's type stays unless you set it</td>
+</tr>
+<tr>
+<td><code>Value</code></td>
+<td>An amount for health, food and water (negative for damage), a multiplier for speeds and rates (0.7 is 30% slower)</td>
+</tr>
+<tr>
+<td><code>Duration</code></td>
+<td>Seconds</td>
+</tr>
+<tr>
+<td><code>DurationType</code></td>
+<td><code>Duration</code> (the seconds above), <code>Infinite</code>, <code>Instant</code> or <code>DayNight</code></td>
+</tr>
+<tr>
+<td><code>Interval</code></td>
+<td>Seconds between two ticks of an effect over time</td>
+</tr>
+<tr>
+<td><code>EffectTags</code></td>
+<td>Tags of the effect that the game and other effects check, such as <code>StatusEffect.Infusion</code> on the game's weapon infusions</td>
+</tr>
+<tr>
+<td><code>ClearFlags</code></td>
+<td>A mask of events that remove the effect. For example, <code>1 &lt;&lt; 5</code> clears it when the equipped weapon changes</td>
+</tr>
+<tr>
+<td><code>DamageTypeFlags</code></td>
+<td>A damage-category mask. For <code>AttackDamage</code>, it selects the attack categories receiving the modifier</td>
+</tr>
+<tr>
+<td><code>bShowInUI</code>, <code>bIsNegativeEffectInUI</code></td>
+<td>Whether the icon shows next to the health bar, and whether the game shows it as harmful</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="native-effect-fields.html">native status-effect fields</a> list every field with its type and a Lua example. Use the <a href="game-data.html">game data export</a> of <code>Table_StatusEffects</code> to choose a template</p>
+<p>Both flag fields take unsigned 32-bit integers from <code>0</code> to <code>4294967295</code>. Combine masks with Lua's <code>|</code> operator. For example, <code>(1 &lt;&lt; 1) | (1 &lt;&lt; 3)</code> selects chopping and stabbing damage. A <code>ClearFlags</code> value of <code>0</code> leaves event-based clearing disabled</p>
+<p>For <code>AttackDamage</code>, a <code>DamageTypeFlags</code> value of <code>0</code> contributes to the general damage modifier</p>
+<p>For effects activated by nearby characters, see <a href="manifest.html#proximity-trigger-rows">proximity-trigger rows</a>. They link a radius effect to its target filters and the effects it grants</p>
+<h2 id="2-its-icon">2. Its icon</h2>
+<p>The game's effect icons are white shapes on a transparent background, 64 by 64 pixels. <code>SourceArt/T_BurnIcon.png</code> is the dagger's flame, drawn the same way. The game tints it, red for a harmful effect. It is an entry of <code>SourceArt/assets.json</code> like an item icon:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;icon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/T_BurnIcon.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Icons&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_BurnIcon&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>and the content file loads it with the mod's other assets:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">asset</span><span class="p">(</span><span class="s2">&quot;Icons/T_BurnIcon&quot;</span><span class="p">),</span><span class="w"> </span><span class="nv">expectedClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Script/Engine.Texture2D&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="3-on-a-weapons-hits">3. On a weapon's hits</h2>
+<p>The game's armor and weapon infusions give their targets effects through an effect of their own. While the item is equipped, the player has an effect of type <code>ApplyAttackEffect</code>, and its <code>ExtraData</code> names the effect each hit gives</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;InfusionApplyAttackEffectBurn&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BurnOnHit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">ExtraData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArsenalWeapons_Burn&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">[</span><span class="s2">&quot;DisplayData.Icon&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">asset</span><span class="p">(</span><span class="s2">&quot;Icons/T_BurnIcon&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">[</span><span class="s2">&quot;DisplayData.Name&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;burnOnHit.name&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">[</span><span class="s2">&quot;DisplayData.Description&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;burnOnHit.description&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">EffectTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">DamageTargetTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;(GameplayTags=((TagName=&quot;Stats.Creatures&quot;)))&#39;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}},</span></span>
+</code></pre></div>
+<p><code>DamageTargetTags</code> limits the effect to hits on creatures. Without it the game also gives the burn to the player who hits, as it does with the template row alone. The game's armor rows such as <code>BeeBowStun</code> limit their targets the same way. <code>EffectTags</code> is cleared because the template's <code>StatusEffect.Infusion</code> tag belongs to the game's weapon infusions</p>
+<p>The dagger lists it in its equipment effects, after the effect its template already had:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;EquippableData.StatusEffects&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponSword&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArsenalWeapons_BurnOnHit&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}},</span></span>
+</code></pre></div>
+<p>The item's tooltip in the inventory lists the effect with its icon and name:</p>
+<p><a class="image-link" href="assets/images/effect-tooltip.jpg" target="_blank" rel="noopener" aria-label="Open The Fire Dagger&#x27;s tooltip with the Fire Edge effect"><img alt="The Fire Dagger's tooltip with the Fire Edge effect" src="assets/images/effect-tooltip.jpg" /></a></p>
+<p><code>DamageSourceTags</code> and <code>AttackChargeType</code> limit which attacks count, as on the game's own rows (<code>ApplyAttackEffectStabResistDownTrigger</code> applies only on charged spear attacks)</p>
+<h2 id="4-from-a-script">4. From a script</h2>
+<p><code>api.effects</code> gives and takes effects and runs a function when the game adds or removes one. <code>content/scripts/burn.lua</code> slows a burning target with the game's own slow effect:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="py">effects</span><span class="p">.</span><span class="nf">on</span><span class="p">(</span><span class="s2">&quot;ArsenalWeapons_Burn&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">added</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">target</span><span class="p">)</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">effects</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nv">target</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;MovementSlowMediumShort&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">})</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api.effects.add(target, row)</code></td>
+<td>Gives the effect. Returns <code>false</code> when the target is immune or blocks it</td>
+</tr>
+<tr>
+<td><code>api.effects.remove(target, row)</code></td>
+<td>Takes every copy of it away. Returns how many</td>
+</tr>
+<tr>
+<td><code>api.effects.count(target, row)</code></td>
+<td>How many copies the target has</td>
+</tr>
+<tr>
+<td><code>api.effects.on(row, {added = fn, removed = fn})</code></td>
+<td>Calls <code>fn(target)</code> on the host when the game adds or removes the effect on any character</td>
+</tr>
+</tbody>
+</table>
+<p><code>target</code> is a character: the one a handler receives, a creature from <code>api.onCreature</code>, or <code>nil</code> for the local player. <code>row</code> is the full row name, the mod id in front for the mod's own effects</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Equip the Fire Dagger and hit a creature. Fire Edge appears in the weapon's tooltip and burns the target</p>
+<p>Next: <a href="tutorial-translation.html">Game translation</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#status-effects">Status effects</a><ul>
+<li><a href="#1-the-effect">1. The effect</a></li>
+<li><a href="#2-its-icon">2. Its icon</a></li>
+<li><a href="#3-on-a-weapons-hits">3. On a weapon's hits</a></li>
+<li><a href="#4-from-a-script">4. From a script</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

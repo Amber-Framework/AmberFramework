@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html" aria-current="page">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="trouble-launcher.html">Mod manager warnings</a></li><li><a href="trouble-playing.html">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html" aria-current="page">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="faq">FAQ</h1>
+<h2 id="players">Players</h2>
+<p><strong>Q:</strong> Are my saves safe?</p>
+<p><strong>A:</strong> Saves are never edited by the mod manager. The game saves mod items and buildings like its own. If you remove a mod, its equipped items and buildings are lost the next time the game saves, unless the mod uses <code>preserve</code> (<a href="play-removing.html">Removing mods</a>). Back up your world before trying a mod you might remove</p>
+<p><strong>Q:</strong> Does the game change on disk?</p>
+<p><strong>A:</strong> Only once, at first setup: the mod manager installs UE4SS and Amber Framework in the game folder. Mods are added when the game starts and removed when it closes. <strong>Play Vanilla</strong> starts the game without them. After a crash, the mod manager cleans up the next time it starts</p>
+<p><strong>Q:</strong> What happens after a game update?</p>
+<p><strong>A:</strong> Most mods keep working, because they change single values. If a row a mod uses was renamed or removed, that mod is turned off when a world starts loading, and <code>cfstatus</code> names the row. The other mods still apply. Mods with their own models may need an update when the game moves to a newer Unreal Engine version</p>
+<p><strong>Q:</strong> Can I play multiplayer with mods?</p>
+<p><strong>A:</strong> Yes, if all players have the same mods in the same versions. When someone joins, the mod lists are compared and differences are shown. Dedicated servers are not supported. See <a href="multiplayer.html">Multiplayer</a></p>
+<p><strong>Q:</strong> How do I remove a mod?</p>
+<p><strong>A:</strong> Select it in the mod manager and press <strong>Remove mod</strong> next to its name. Read the save notes above first</p>
+<p><strong>Q:</strong> The game does not start or crashes with mods</p>
+<p><strong>A:</strong> See <a href="troubleshooting.html">Troubleshooting</a>. <strong>Play Vanilla</strong> always works without mods</p>
+<h2 id="mod-authors">Mod authors</h2>
+<p><strong>Q:</strong> Do I need Unreal Engine?</p>
+<p><strong>A:</strong> Only for models, textures, icons, sounds and building classes. Changing numbers, recipes and drops needs only a text editor (<a href="tutorial-first-mod.html">First mod</a>)</p>
+<p><strong>Q:</strong> Can two mods change the same item?</p>
+<p><strong>A:</strong> Yes. Changes to different values both apply. If two mods set the same value, the mod lower in the load order wins. Neither is turned off (<a href="manifest.html#rules-between-mods">Rules between mods</a>)</p>
+<p><strong>Q:</strong> Can I replace a game asset, like a texture or a model?</p>
+<p><strong>A:</strong> The recommended way is to add your own asset and point the game's row at it, which works alongside other mods. Replacing a game file directly is possible with <code>gamefiles/</code> (<a href="native-mods.html">Game files, DLL and UE4SS mods</a>), but if two mods replace the same file only the lower one in the load order is used, and a game update can break it</p>
+<p><strong>Q:</strong> Can I write C++ code?</p>
+<p><strong>A:</strong> C++ ships as a UE4SS DLL mod in <code>ue4ss/</code>, and players confirm code before it runs (<a href="native-mods.html">Game files, DLL and UE4SS mods</a>). For Lua, see <a href="scripting.html">Scripting</a></p>
+<p><strong>Q:</strong> Where do I find row and field names?</p>
+<p><strong>A:</strong> In the <a href="game-data.html">game data export</a>. Models, icons and other assets: <a href="tutorial-game-files.html">Game files</a></p>
+<p><strong>Q:</strong> How do I convert an old pak mod?</p>
+<p><strong>A:</strong> <a href="converting.html">Converting old mods</a> turns table changes into patches once. After that the mod is a normal framework mod</p>
+<p><strong>Q:</strong> What is the "framework" mod in the list?</p>
+<p><strong>A:</strong> Amber Framework itself. It comes with the mod manager and is always on. Mods marked "library" are shared parts other mods use. You can turn them off, and the mods that need them turn off too</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="trouble-console.html">Console and logs</a></div><div><span>Next</span><a href="credits.html">Credits</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#faq">FAQ</a><ul>
+<li><a href="#players">Players</a></li>
+<li><a href="#mod-authors">Mod authors</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

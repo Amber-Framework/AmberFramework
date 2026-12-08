@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World item placement | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details open><summary>World and travel</summary><ul><li><a href="tutorial-world.html" aria-current="page">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">World and travel</p><article><h1 id="world-item-placement">World item placement</h1>
+<p>Finished project: <code>ModSource/Tutorials/SupplyDrop</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>A mod can put items on the ground somewhere in the world for the player to find. The mod built here, Supply Drop, places an AK-74 from Arsenal Weapons and 3 Steel Ingots at a fixed spot of the map. The example <code>ModSource/SnackbarMap</code> does the same with 3 Mighty Globs (row <code>IngotQuartzite</code>) near the Snackbar</p>
+<p>The finished mod is in <code>ModSource/Tutorials/SupplyDrop</code></p>
+<p><a class="image-link" href="assets/images/world-drop.jpg" target="_blank" rel="noopener" aria-label="Open The 3 Mighty Globs of Snackbar Map on the ground"><img alt="The 3 Mighty Globs of Snackbar Map on the ground" src="assets/images/world-drop.jpg" /></a></p>
+<h2 id="1-find-the-spot">1. Find the spot</h2>
+<p>Go to the spot in the game and run the UE4SS console command <code>cfwhere</code>. It prints the player's position as a ready entry:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Twig&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114600</span><span class="p">,</span><span class="w"> </span><span class="mi">121950</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2780</span><span class="p">}},</span></span>
+</code></pre></div>
+<p>Raise <code>z</code> by a little. The items fall to the ground</p>
+<h2 id="2-the-manifest">2. The manifest</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SupplyDrop&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArsenalWeapons_Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121850</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SteelGear_Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114600</span><span class="p">,</span><span class="w"> </span><span class="mi">121950</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>item</code></td>
+<td>Full row name of a game item or another mod's item, or the short name of an item of this mod</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>How many, 1 to 999. Default 1</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code> in centimetres</td>
+</tr>
+</tbody>
+</table>
+<p><code>mod.json</code> lists the mods whose items it places as dependencies</p>
+<h2 id="game-objects">Game objects</h2>
+<p>An entry with <code>actor</code> instead of <code>item</code> places a game object of that Blueprint class: a mushroom, a grass stem, a resource pickup. Snackbar Map places two mushrooms in the clearing by the Snackbar:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Environment/FoliageActors/BP_Mushroom_Roundcap_A.BP_Mushroom_Roundcap_A_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114950</span><span class="p">,</span><span class="w"> </span><span class="mi">121500</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2870</span><span class="p">},</span><span class="w"> </span><span class="nv">rotate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Environment/FoliageActors/BP_Mushroom_Cluster.BP_Mushroom_Cluster_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114500</span><span class="p">,</span><span class="w"> </span><span class="mi">121550</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2870</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><a class="image-link" href="assets/images/world-objects.jpg" target="_blank" rel="noopener" aria-label="Open The mushroom cluster of Snackbar Map"><img alt="The mushroom cluster of Snackbar Map" src="assets/images/world-objects.jpg" /></a></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actor</code></td>
+<td>Class path of a game Blueprint, ending in <code>_C</code>. Class paths are in the game data export and in FModel (<a href="tutorial-game-files.html">Game files</a>)</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Position <code>{x, y, z}</code>. The object does not fall: put <code>z</code> on the ground</td>
+</tr>
+<tr>
+<td><code>rotate</code></td>
+<td><code>{pitch, yaw, roll}</code>. Default <code>{0, 0, 0}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The game saves these objects like its own: a mushroom the player cuts down stays gone after saving and loading, and is not placed again. Use classes the game saves, such as plants, mushrooms and pickups</p>
+<h2 id="placement-is-saved-with-the-world">Placement is saved with the world</h2>
+<p>The placement list is applied when this mod first loads in a particular saved world. For example, after you collect the three ingots and save, loading that save does not give you three more. A different world has its own placement record</p>
+<ul>
+<li>Each entry is placed a few seconds after the world loads. Collected items and destroyed objects are not replenished by reloading</li>
+<li>The game saves the items like any item on the ground</li>
+<li>Loading a save from before the placement places the items again, because that save does not have them</li>
+<li>Changing an entry's item, count or position makes it a new entry, placed again in worlds that had the old one</li>
+<li>Only the host places items in multiplayer</li>
+</ul>
+<p>The record of which entries a world has is part of its save, so every save knows its own</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Visit the configured drop location and collect the items. Save and reload that world: the collected items are not placed again</p>
+<p>Next: <a href="tutorial-vfx.html">Visual effects</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#world-item-placement">World item placement</a><ul>
+<li><a href="#1-find-the-spot">1. Find the spot</a></li>
+<li><a href="#2-the-manifest">2. The manifest</a></li>
+<li><a href="#game-objects">Game objects</a></li>
+<li><a href="#placement-is-saved-with-the-world">Placement is saved with the world</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

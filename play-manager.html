@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mod manager | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html" aria-current="page">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Play topics"><details open><summary>Playing with mods</summary><ul><li><a href="players.html">Playing with mods</a></li><li><a href="play-setup.html">First setup</a></li><li><a href="play-manager.html" aria-current="page">Mod manager</a></li><li><a href="play-in-game.html">Mods screen in the game</a></li><li><a href="play-together.html">Playing together</a></li><li><a href="play-removing.html">Removing mods</a></li></ul></details></nav></details><main><p class="section-name">Playing with mods</p><article><h1 id="mod-manager">Mod manager</h1>
+<p>Mods are installed and launched with <strong>Grounded 2 Mod Manager</strong> (<code>Grounded2ModManager.exe</code>)</p>
+<p><a class="image-link" href="assets/images/mod-manager.png" target="_blank" rel="noopener" aria-label="Open Grounded 2 Mod Manager"><img alt="Grounded 2 Mod Manager" src="assets/images/mod-manager.png" /></a></p>
+<h2 id="installing-mods">Installing mods</h2>
+<ol>
+<li>Open <strong>Grounded 2 Mod Manager</strong> from the Start menu or its desktop shortcut</li>
+<li>Drag a mod folder or a <code>.zip</code>, <code>.rar</code> or <code>.7z</code> archive onto the window</li>
+<li>Find the mod under <strong>Installed Mods</strong> and set its switch to <strong>ON</strong></li>
+</ol>
+<p>One archive can install several mods. Installing a mod you already have updates it and keeps your settings</p>
+<p>Click a mod to see its picture, description, author, links and settings on the right. <strong>Remove mod</strong> shows the folder it will delete and the folders of any dependent mods you can remove with it</p>
+<p>The field above the list searches mod names, authors, descriptions, categories and tags. Next to it you can show the mods of one category or of one author, and sort the list by load order, name, author or install date. Custom in the category list shows the mods with a category of their own. Sorting only changes what you see. The load order stays as it is</p>
+<h2 id="mod-status">Mod status</h2>
+<p><a class="image-link" href="assets/images/mod-manager-states.png" target="_blank" rel="noopener" aria-label="Open Mod states"><img alt="Mod states" src="assets/images/mod-manager-states.png" /></a></p>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green arrows</td>
+<td>A newer version is on the mod's page. Click the icon to open the page</td>
+</tr>
+<tr>
+<td>Red sign</td>
+<td>A blocking problem such as a missing or incompatible dependency. Click the icon to copy the message. A dependency download link appears in the details when the author supplies one</td>
+</tr>
+<tr>
+<td>Yellow sign</td>
+<td>A compatibility or dependency warning. Click the icon to copy the messages</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>The mod is off. Its icon is dimmed and its name, version and author are struck through</td>
+</tr>
+</tbody>
+</table>
+<p>Hover over an icon to read what it means. Multiple warnings appear on separate lines in the same tooltip. The age warning uses the package's build date, not its installation date. Packages without a recorded build date have no age warning</p>
+<p>Updates are checked for mods that link to Nexus Mods or GitHub, at most once every few hours. To turn this off, open <strong>Settings</strong> and switch off <strong>Check for mod updates</strong></p>
+<h2 id="playing">Playing</h2>
+<p>Select <strong>Play Modded</strong> to start with the mods you turned on. Select <strong>Play Vanilla</strong> to start without mods</p>
+<p>If a mod has a problem, <strong>Play Modded</strong> first lists the problems in one window. <strong>Play anyway</strong> skips mods with blocking dependency problems</p>
+<p>Mods are added when the game starts and removed when it closes. Only UE4SS and Amber Framework stay in the game folder, from the <a href="play-setup.html">first setup</a>. If the PC or the mod manager crashed during a game, everything is cleaned up the next time the mod manager starts</p>
+<p>With mods active, the version line in the game's main menu ends with "Modded: Amber Framework, N mods"</p>
+<h3 id="launch-from-a-shortcut">Launch from a shortcut</h3>
+<p>In <strong>Settings</strong>, find <strong>Play with mods</strong> and press <strong>Create desktop shortcut</strong>. <strong>Grounded 2 with Mods</strong> starts the game with the enabled mods and saved load order, without showing the manager window. Changes made in the manager apply to the next launch through the same shortcut</p>
+<p>You can also add an argument to a shortcut or run the manager from a command line:</p>
+<div class="code-block"><div class="code-tools"><span>text</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line">Grounded2ModManager.exe --play</span>
+<span class="code-line">Grounded2ModManager.exe --vanilla</span>
+</code></pre></div>
+<p><code>--create-shortcut "C:\Path\Grounded 2 with Mods.lnk"</code> creates the same shortcut at a chosen path</p>
+<p><code>--play</code> starts with the enabled mods. <code>--vanilla</code> starts without mods. The session runs in the background and restores temporary files when the game closes. Launching the shortcut again while its session is running does not start another session</p>
+<p>If an enabled mod has a missing dependency or an error, direct launch shows the problem instead of silently leaving the mod out. Open the manager to resolve it or choose <strong>Play anyway</strong> there. Yellow cautions do not block launch</p>
+<h2 id="profiles">Profiles</h2>
+<ol>
+<li>Open <strong>Profiles</strong> and choose <strong>New profile</strong></li>
+<li>Enter a name. Leave <strong>Copy current mods</strong> on to copy the active library, load order and settings</li>
+<li>Select the profile and choose <strong>Use profile</strong></li>
+</ol>
+<p>Each profile has its own mods folder, so it can keep different mod versions, settings and load order. The desktop shortcut uses the active profile</p>
+<p>Select a profile and choose <strong>Export</strong> to save it as a ZIP with its mods and settings. Open the ZIP through <strong>Import</strong> or drop it onto the manager to add it to <strong>Profiles</strong>. Choose <strong>Use profile</strong> to play with it</p>
+<h2 id="load-order">Load order</h2>
+<p><a class="image-link" href="assets/images/mod-manager-order.png" target="_blank" rel="noopener" aria-label="Open Load order"><img alt="Load order" src="assets/images/mod-manager-order.png" /></a></p>
+<p><strong>Load order</strong> at the bottom opens the list of all mods in the order they load. Drag a mod or use its arrows to move it, then press <strong>Save</strong>. Amber Framework always loads first</p>
+<p>If two mods change the same value, for example the damage of one sword, the last mod to write that value wins. Both mods stay on, and everything else they change still applies</p>
+<p><strong>Export</strong> saves the order and which mods are on to a file, which you can share. <strong>Import</strong> reads such a file. If it lists mods you don't have, you are told which ones</p>
+<h2 id="mod-settings">Mod settings</h2>
+<p>A mod's settings are under its description on the right, grouped the way its author chose. A change is saved at once. <strong>Reset</strong> puts one setting back to its default, shown when you hover over the button. The same settings are also in the game's <a href="play-in-game.html">Mods screen</a></p>
+<h2 id="settings">Settings</h2>
+<p><strong>Settings</strong> at the bottom left holds the game folder, the mods folder, the update check and <strong>Developer mode</strong>. <strong>Select...</strong> next to a folder opens a folder picker</p>
+<p>Developer mode is for making mods. It adds the <strong>Developer</strong> tab and Item Placement in the game's pause menu. Playing with mods does not need it</p>
+<p><strong>When closing</strong> controls the window's Close button. With <strong>Minimize to tray</strong>, select the manager icon in the Windows notification area to open the window again. Right-click the icon and choose <strong>Exit</strong> to quit</p>
+<p>Turn on <strong>Open after game closes</strong> to show the manager when the next game session ends. This also applies to the desktop shortcut</p>
+<p><strong>Reset to defaults</strong> fills in the default folders and options. Choose <strong>Save</strong> to apply them</p>
+<h2 id="developer-tab">Developer tab</h2>
+<p>The Developer tab runs the framework's tools for mod authors:</p>
+<ul>
+<li><strong>New mod</strong> makes a mod folder in <code>ModSource</code> from a template</li>
+<li><strong>Unreal project</strong> sets up the project models and Blueprints are cooked in</li>
+<li><strong>Build</strong> cooks and packs a mod and installs it in the mod list. <strong>Pack and play</strong> also starts the game</li>
+<li><strong>Game files</strong> unpacks game files by part of their name, or all of them</li>
+<li><strong>Game data</strong> exports every data table of the game, see <a href="game-data.html">Game data</a></li>
+</ul>
+<p>The tools write what they do in <strong>Output</strong> on the right. <strong>Stop</strong> ends the one that is running</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="play-setup.html">First setup</a></div><div><span>Next</span><a href="play-in-game.html">Mods screen in the game</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#mod-manager">Mod manager</a><ul>
+<li><a href="#installing-mods">Installing mods</a></li>
+<li><a href="#mod-status">Mod status</a></li>
+<li><a href="#playing">Playing</a><ul>
+<li><a href="#launch-from-a-shortcut">Launch from a shortcut</a></li>
+</ul>
+</li>
+<li><a href="#profiles">Profiles</a></li>
+<li><a href="#load-order">Load order</a></li>
+<li><a href="#mod-settings">Mod settings</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#developer-tab">Developer tab</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native creature-row fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html" aria-current="page">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-creature-row-fields">Native creature-row fields</h1>
+<p>These are fields of <code>Table_CharacterData</code>, which holds creature names, placement, taming, pet and mount metadata. Use <code>rows.fields</code> or <code>patches.set</code> targeting <code>CharactersTable</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CharactersTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ant_Worker_Brown&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">SummoningFromWheelCooldownTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">BuildingCapabilities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Set health, movement and behavior through <a href="tutorial-creatures.html#2-its-class">creature classes and components</a>. <a href="tutorial-mount.html">Custom mounts</a> covers saddles, hatching and evolution</p>
+<p><code>BuildingCapabilities</code> combines native flags: <code>1</code> permits placement, <code>2</code> relocation and <code>4</code> recycling. <code>7</code> permits all three. <code>MountStats</code> stores the native crafting, building, combat and traversal ratings</p>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Icon</code></td>
+<td><code>UObject*</code></td>
+<td>Creature icon asset</td>
+<td><code>"/Game/Blueprints/Items/Icons/ICO_Koi.ICO_Koi"</code></td>
+</tr>
+<tr>
+<td><code>ModIcon</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>Additional icon used to identify the modded item</td>
+<td><code>"/Game/UI/Images/System/T_UI_Mod_ORC.T_UI_Mod_ORC"</code></td>
+</tr>
+<tr>
+<td><code>HudIcon</code></td>
+<td><code>UObject*</code></td>
+<td>Icon used for this row in the HUD</td>
+<td><code>"/Game/Blueprints/Items/Icons/ICO_Temp.ICO_Temp"</code></td>
+</tr>
+<tr>
+<td><code>CharacterName</code></td>
+<td><code>FLocString</code></td>
+<td>Localized creature name</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>CharacterTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Tags that identify the creature to native filters</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Stats.Player\")))"}</code></td>
+</tr>
+<tr>
+<td><code>bTameable</code></td>
+<td><code>bool</code></td>
+<td>Allows the creature to participate in the native taming system</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bNotifyOnTame</code></td>
+<td><code>bool</code></td>
+<td>Raises the native taming notification when tamed</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>TamingFood</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Item rows accepted as taming food</td>
+<td><a href="#example-tamingfood">Example</a></td>
+</tr>
+<tr>
+<td><code>PetPersonalities</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Personality rows available to pets of this creature type</td>
+<td><a href="#example-petpersonalities">Example</a></td>
+</tr>
+<tr>
+<td><code>ActivePetPassiveEffects</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+<td>Status effects supplied by an active pet</td>
+<td><a href="#example-activepetpassiveeffects">Example</a></td>
+</tr>
+<tr>
+<td><code>TamedAbilitiesDescription</code></td>
+<td><code>FLocString</code></td>
+<td>Localized description of the tamed creature's abilities</td>
+<td><code>{text = "example.description"}</code></td>
+</tr>
+<tr>
+<td><code>BestiaryItem</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Item row for the creature's bestiary card</td>
+<td><code>{unreal = "()"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData</code></td>
+<td><code>FPlacementData</code></td>
+<td>Spawn actor class and shared placement settings</td>
+<td><a href="#example-placementdata">Example</a></td>
+</tr>
+<tr>
+<td><code>SpawnerCustomPropertyData</code></td>
+<td><code>UCustomPropertyDataAsset*</code></td>
+<td>Additional property data supplied when spawning this creature</td>
+<td><code>"/Game/Design/CustomizablePropertyData/DefaultCreatureSpawnerData.DefaultCreatureSpawnerData"</code></td>
+</tr>
+<tr>
+<td><code>SummoningFromWheelCooldownTime</code></td>
+<td><code>float</code></td>
+<td>Cooldown in seconds for summoning from the wheel</td>
+<td><code>15.0</code></td>
+</tr>
+<tr>
+<td><code>SummoningEQSRequest</code></td>
+<td><code>UEQSRequest*</code></td>
+<td>Environment Query request used to find a summon position</td>
+<td><code>"/Game/_Dev/AI/EQS/Buggies/EQSRequest_BuggySummoning_Ant.EQSRequest_BuggySummoning_Ant"</code></td>
+</tr>
+<tr>
+<td><code>SummoningUnderwaterEQSRequest</code></td>
+<td><code>UEQSRequest*</code></td>
+<td>Environment Query request used for underwater summon positions</td>
+<td><a href="#example-summoningunderwatereqsrequest">Example</a></td>
+</tr>
+<tr>
+<td><code>TamedTeam</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Team row for the tamed creature</td>
+<td><code>{handle = {table = "/Game/Blueprints/Table_Teams.Table_Teams", row = "SubjectV"}}</code></td>
+</tr>
+<tr>
+<td><code>CombatTamedTeam</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Team row used by the tamed creature in combat</td>
+<td><code>{handle = {table = "/Game/Blueprints/Table_Teams.Table_Teams", row = "SubjectV"}}</code></td>
+</tr>
+<tr>
+<td><code>MountingRequiredEquippedItem</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Equipment row required for mounting, such as a saddle</td>
+<td><code>{handle = {table = "/Game/Blueprints/Items/Table_AllItems.Table_AllItems", row = "AntSaddle"}}</code></td>
+</tr>
+<tr>
+<td><code>MountStats</code></td>
+<td><code>FMountStats</code></td>
+<td>Native crafting, building, combat and traversal ratings</td>
+<td><code>{struct = {Crafting = 2.0, Building = 2.0, Combat = 100.0, Traversal = 77.5}}</code></td>
+</tr>
+<tr>
+<td><code>MountQuickSlot</code></td>
+<td><code>TEnumAsByte&lt;EMountQuickSlotType&gt;</code> (<a href="native-values.html#emountquickslottype">values</a>)</td>
+<td>Quick-slot category used for this mount</td>
+<td><code>{enum = "ANY_ANT"}</code></td>
+</tr>
+<tr>
+<td><code>BuildingCapabilities</code></td>
+<td><code>uint8</code></td>
+<td>Mounted building actions: 1 place, 2 relocate and 4 recycle</td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>SpecificMountedInputMappingContext</code></td>
+<td><code>UInputMappingContext*</code></td>
+<td>Enhanced Input mapping context used while riding this creature</td>
+<td><code>"/Game/_Augusta/Inputs/InputMappingContexts/IMC_Mounted_Spider.IMC_Mounted_Spider"</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-tamingfood"></a></p>
+<h3 id="example-tamingfood">Example: TamingFood</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">TamingFood</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Table_AllItems.Table_AllItems&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PlantSlurry&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-petpersonalities"></a></p>
+<h3 id="example-petpersonalities">Example: PetPersonalities</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PetPersonalities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/DataTables/Table_PetPersonalities.Table_PetPersonalities&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Absentminded&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-activepetpassiveeffects"></a></p>
+<h3 id="example-activepetpassiveeffects">Example: ActivePetPassiveEffects</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">ActivePetPassiveEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArmorAntSet&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-placementdata"></a></p>
+<h3 id="example-placementdata">Example: PlacementData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PlacementData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bHasUGCInteractions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MonthToUnlockForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">UGCSubcategoryTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SubcategoryOrderPriority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bRequiresFoundersPackForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorFlipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorWall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorCeiling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorWallVisualRotator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Yaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bUseAlternateSlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AlternateSlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Cell&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">EmbedMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPlaceAtPlayerRotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitExtraRotationAxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitRescaling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bNoYaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RandomRotateIncrement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RotationOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">BuoyantPlacement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TerrainConform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MatchTerrain&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MaxSlope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverridePlacementDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">PlacementOriginOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AttachedPlacementOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bDoOverrideAllowedWallNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverrideAllowedWallNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(LowerBound=(Type=Open,Value=0.0),UpperBound=(Type=Open,Value=0.0))&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DefaultScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SubsequentBuilding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-summoningunderwatereqsrequest"></a></p>
+<h3 id="example-summoningunderwatereqsrequest">Example: SummoningUnderwaterEQSRequest</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">SummoningUnderwaterEQSRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Releases/Release_0_5_0/AI/EQS/Buggies/EQSRequest_BuggySummoning_ToeBiter_Underwater.EQSRequest_BuggySummoning_ToeBiter_Underwater&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<h2 id="placementdata-members">PlacementData members</h2>
+<p>The field path includes <code>PlacementData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;PlacementData.bPermitForUGC&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PlacementData.bPermitForUGC</code></td>
+<td><code>bool</code></td>
+<td>Makes the item available to Playgrounds placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bHasUGCInteractions</code></td>
+<td><code>bool</code></td>
+<td>Marks the placed actor as having Playgrounds interactions</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.MonthToUnlockForUGC</code></td>
+<td><code>EPlacementDataMonthUnlock</code> (<a href="native-values.html#eplacementdatamonthunlock">values</a>)</td>
+<td>Native month-based Playgrounds unlock setting</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.UGCSubcategoryTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Category tag used by the Playgrounds catalog</td>
+<td><code>{tag = "Category.ActorPlacement.BuildingGrid.Creatures.ORC"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SubcategoryOrderPriority</code></td>
+<td><code>int32</code></td>
+<td>Catalog priority within that category, lowest first</td>
+<td><code>2147483647</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bRequiresFoundersPackForUGC</code></td>
+<td><code>bool</code></td>
+<td>Requires the Founders Pack for Playgrounds availability</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.Actor</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class used for ordinary placement</td>
+<td><code>"/Game/Blueprints/Creatures/Mant/BP_Mant.BP_Mant_C"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorFlipped</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the flipped placement variant</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorWall</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the wall placement variant</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorCeiling</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the ceiling placement variant</td>
+<td><code>"None"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorWallVisualRotator</code></td>
+<td><code>FRotator</code></td>
+<td>Visual rotation of the wall placement variant</td>
+<td><code>{struct = {Pitch = 0.0, Yaw = 0.0, Roll = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SlotType</code></td>
+<td><code>EBuildingSlotType</code> (<a href="native-values.html#ebuildingslottype">values</a>)</td>
+<td>Native placement slot type</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bUseAlternateSlotType</code></td>
+<td><code>bool</code></td>
+<td>Uses the alternate placement slot type</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.AlternateSlotType</code></td>
+<td><code>EBuildingSlotType</code> (<a href="native-values.html#ebuildingslottype">values</a>)</td>
+<td>Alternate placement slot type</td>
+<td><code>{enum = "Cell"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.EmbedMode</code></td>
+<td><code>EBuildingGroundEmbedMode</code> (<a href="native-values.html#ebuildinggroundembedmode">values</a>)</td>
+<td>Native ground-embedding mode</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPlaceAtPlayerRotation</code></td>
+<td><code>bool</code></td>
+<td>Uses the player's rotation for placement</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPermitExtraRotationAxes</code></td>
+<td><code>bool</code></td>
+<td>Allows extra rotation axes during placement</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPermitRescaling</code></td>
+<td><code>bool</code></td>
+<td>Allows resizing during placement</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bNoYaw</code></td>
+<td><code>bool</code></td>
+<td>Suppresses yaw rotation during placement</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.RandomRotateIncrement</code></td>
+<td><code>float</code></td>
+<td>Step size for random placement rotation</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.RotationOffset</code></td>
+<td><code>float</code></td>
+<td>Additional placement rotation</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.BuoyantPlacement</code></td>
+<td><code>EBuildingBuoyantPlacementMode</code> (<a href="native-values.html#ebuildingbuoyantplacementmode">values</a>)</td>
+<td>Native buoyant-placement mode</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.TerrainConform</code></td>
+<td><code>EBuildingTerrainConformMode</code> (<a href="native-values.html#ebuildingterrainconformmode">values</a>)</td>
+<td>How the placement conforms to terrain</td>
+<td><code>{enum = "MatchTerrain"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.MaxSlope</code></td>
+<td><code>float</code></td>
+<td>Maximum placement slope</td>
+<td><code>20.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.OverridePlacementDistance</code></td>
+<td><code>float</code></td>
+<td>Override distance used by placement</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.PlacementOriginOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset of the placement origin</td>
+<td><code>{struct = {X = 0.0, Y = 0.0, Z = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.AttachedPlacementOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset used for attached placement</td>
+<td><code>{struct = {X = 0.0, Y = 0.0, Z = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bDoOverrideAllowedWallNormal</code></td>
+<td><code>bool</code></td>
+<td>Enables the custom allowed-wall-normal range</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.OverrideAllowedWallNormal</code></td>
+<td><code>FFloatRange</code></td>
+<td>Allowed range for wall-normal placement</td>
+<td><code>{unreal = "(LowerBound=(Type=Open,Value=0.0),UpperBound=(Type=Open,Value=0.0))"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.DefaultScale</code></td>
+<td><code>float</code></td>
+<td>Initial scale of the placed actor</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SubsequentBuilding</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Building row used for subsequent placement</td>
+<td><code>{unreal = "()"}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mountstats-members">MountStats members</h2>
+<p>The field path includes <code>MountStats.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;MountStats.Crafting&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MountStats.Crafting</code></td>
+<td><code>float</code></td>
+<td>Crafting rating stored for the mount</td>
+<td><code>2.0</code></td>
+</tr>
+<tr>
+<td><code>MountStats.Building</code></td>
+<td><code>float</code></td>
+<td>Building rating stored for the mount</td>
+<td><code>2.0</code></td>
+</tr>
+<tr>
+<td><code>MountStats.Combat</code></td>
+<td><code>float</code></td>
+<td>Combat rating stored for the mount</td>
+<td><code>50.0</code></td>
+</tr>
+<tr>
+<td><code>MountStats.Traversal</code></td>
+<td><code>float</code></td>
+<td>Traversal rating stored for the mount</td>
+<td><code>50.0</code></td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-building-fields.html">Native building fields</a></div><div><span>Next</span><a href="native-effect-fields.html">Native status-effect fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-creature-row-fields">Native creature-row fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-tamingfood">Example: TamingFood</a></li>
+<li><a href="#example-petpersonalities">Example: PetPersonalities</a></li>
+<li><a href="#example-activepetpassiveeffects">Example: ActivePetPassiveEffects</a></li>
+<li><a href="#example-placementdata">Example: PlacementData</a></li>
+<li><a href="#example-summoningunderwatereqsrequest">Example: SummoningUnderwaterEQSRequest</a></li>
+</ul>
+</li>
+<li><a href="#placementdata-members">PlacementData members</a></li>
+<li><a href="#mountstats-members">MountStats members</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html" aria-current="page">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="models">Models</h1>
+<p>An item, a building or a creature with its own 3D model gets its own classes, made the way the game makes its item variants. The classes are children of the template's classes and change only the mesh, the material and the placement. The game then spawns them like its own, in the hand, on the ground, far away and back, and after a save. Tutorials: <a href="tutorial-model.html">Weapon models</a>, <a href="tutorial-building.html">Scripted buildings</a>, <a href="tutorial-creatures.html">Custom creatures</a></p>
+<p>A model takes two parts:</p>
+<ol>
+<li>An <code>item</code>, <code>building</code> or <code>creature</code> entry in <code>SourceArt/assets.json</code>. The cook tool builds the classes from it</li>
+<li><code>model = "&lt;entry name&gt;"</code> on the item, building or creature in the manifest</li>
+</ol>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;material&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MI_Gun&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;parent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Items/Weapons/Gun_Paintball/Textures/MI_Weapon_Gun_Paintball_Equip.MI_Weapon_Gun_Paintball_Equip&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Albedo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Textures/T_Gun_C.T_Gun_C&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;vectors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Emissive Color&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]}},</span></span>
+<span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Gun&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SplinterCannon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_Gun&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;material&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials/MI_Gun&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;attach&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SkeletalMesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;hide&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;SkeletalMesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;ArrowMesh&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-26.7</span><span class="p">,</span><span class="w"> </span><span class="mi">-3</span><span class="p">,</span><span class="w"> </span><span class="mi">-15</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;scale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.3</span><span class="p">}}</span></span>
+</code></pre></div>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Gun&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SplinterCannon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Gun&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="asset-entry-fields">Asset entry fields</h2>
+<p><code>SourceArt/assets.json</code> describes assets to import and classes to create. <code>destination</code> is their package folder, such as <code>/Game/Mods/MyMod</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>What this entry creates or imports: <code>staticmesh</code>, <code>skeletalmesh</code>, <code>texture</code>, <code>animation</code>, <code>montage</code>, <code>sound</code>, <code>material</code>, <code>item</code>, <code>building</code> or <code>creature</code>. Other types are explained in the tutorial that uses them</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Asset name without an extension</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>Folder below <code>destination</code>, such as <code>Meshes</code> or <code>Textures</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>File to import, relative to the mod folder, such as <code>SourceArt/Meshes/SM_Chest.fbx</code></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>Texture import settings, described below. On a <code>gameMesh</code> entry, use <code>skeletal</code> for a skeletal mesh or <code>static</code> for a static mesh</td>
+</tr>
+<tr>
+<td><code>textures</code></td>
+<td>Texture overrides on a material. For a layered parameter use <code>{ "path": "Textures/T_Color", "layer": 0 }</code> as the value for its name, with a zero-based layer index</td>
+</tr>
+<tr>
+<td><code>generated</code></td>
+<td>An entry type for another asset created by an import, such as a skeletal mesh's skeleton or animation. It includes that asset in the cooked output</td>
+</tr>
+<tr>
+<td><code>asset</code></td>
+<td>An entry type for an asset already authored in Unreal Editor, such as a Behavior Tree</td>
+</tr>
+<tr>
+<td><code>gameMesh</code></td>
+<td>An editor stand-in at the <code>path</code> of an existing game mesh. The game supplies the real mesh at runtime. <code>kind</code> defaults to <code>static</code>, optional <code>source</code> supplies an FBX preview, and <code>slots</code> lists a skeletal stand-in's material-slot names. Item and creature entries set the type and slots automatically when referencing a game mesh</td>
+</tr>
+<tr>
+<td><code>gameAsset</code></td>
+<td>An entry type that creates an editor stand-in for a referenced game asset. Its <code>path</code> points outside <code>/Game/Mods</code>, and it is not shipped</td>
+</tr>
+<tr>
+<td><code>skeleton</code></td>
+<td>Skeleton asset path, relative to <code>destination</code> or a full <code>/Game</code> path. A <code>skeletalmesh</code> entry can reuse an authored mod skeleton and retain its sockets. List that skeleton as an <code>asset</code> entry. Animation entries include their referenced mod skeleton automatically</td>
+</tr>
+<tr>
+<td><code>additive</code></td>
+<td>On an <code>animation</code> entry, <code>true</code> imports a local-space additive clip relative to the skeleton's reference pose. Bones that do not move add no change to the underlying game pose</td>
+</tr>
+<tr>
+<td><code>rootMotion</code></td>
+<td>On an <code>animation</code> entry, <code>true</code> enables Unreal's <strong>Enable Root Motion</strong> setting. A montage can use the movement of the root bone to move the character</td>
+</tr>
+<tr>
+<td><code>collision</code></td>
+<td>On a <code>staticmesh</code> entry, <code>"auto"</code> generates simple collision, <code>"custom"</code> imports collision shapes from the source file, and <code>"complex"</code> uses the mesh triangles for both simple and complex collision. Use <code>"complex"</code> on stationary surfaces where a convex shape would cover an opening or depression. For a decorative mesh without collision shapes, use <code>"none"</code></td>
+</tr>
+<tr>
+<td><code>nanite</code></td>
+<td>Set to <code>true</code> on a <code>staticmesh</code> entry to import it as a Nanite mesh. The default is <code>false</code>. When the mesh supplies its own complex collision, the importer keeps all source triangles in its fallback mesh</td>
+</tr>
+<tr>
+<td><code>collisionMesh</code></td>
+<td>With <code>"collision": "complex"</code>, use another static mesh for collision. For example, <code>"collisionMesh": "Physics/SM_Ground"</code> uses that mesh's triangles for the surface the player walks on. Give both meshes the same local origin and scale. The path can be relative to the mod's destination or a full Unreal asset path</td>
+</tr>
+<tr>
+<td><code>mesh</code>, <code>skeletal</code>, <code>material</code></td>
+<td>References to imported assets used by an item, building or creature class. Relative paths start below <code>destination</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>{"type": "texture", "kind": "icon", "source": "SourceArt/T_Chest.png", "folder": "Icons", "name": "T_Chest"}</code> imports a PNG with UI texture settings as <code>/Game/Mods/MyMod/Icons/T_Chest</code></p>
+<h3 id="texture-settings">Texture settings</h3>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td>Color textures with sRGB and world-texture mipmaps</td>
+</tr>
+<tr>
+<td><code>normal</code></td>
+<td>Normal maps with normal-map compression and sRGB off</td>
+</tr>
+<tr>
+<td><code>mask</code></td>
+<td>Packed masks such as roughness, metallic and ambient occlusion, with sRGB off</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>UI textures without streamed world-texture mipmaps</td>
+</tr>
+<tr>
+<td><code>pixel</code></td>
+<td>Pixel art with nearest filtering and no mipmaps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="item-entry">Item entry</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Entry name. The classes are <code>Items/BP_&lt;name&gt;_Equipped</code> and <code>Items/BP_&lt;name&gt;_World</code></td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>Row of the game item whose classes are the parents. Use the same template as the manifest item</td>
+</tr>
+<tr>
+<td><code>row</code></td>
+<td>The item's row. Default <code>&lt;mod id&gt;_&lt;name&gt;</code>, the row the manifest item gets. A skin names the game row it changes, for example <code>SwordAntRed</code></td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>Static mesh, <code>Meshes/SM_X</code> inside the mod or a full game path</td>
+</tr>
+<tr>
+<td><code>skeletal</code></td>
+<td>Skeletal mesh instead of <code>mesh</code></td>
+</tr>
+<tr>
+<td><code>animation</code></td>
+<td>Animation that loops on the skeletal mesh</td>
+</tr>
+<tr>
+<td><code>poseable</code></td>
+<td><code>true</code>: scripts move the bones (<a href="scripting.html#buildings">Scripting</a>). Not together with <code>animation</code></td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>A relative path to the mod's material, such as <code>Materials/MI_Gun</code>, or the full object path of a game material. Omit this field to use the mesh's materials</td>
+</tr>
+<tr>
+<td><code>materials</code></td>
+<td>Material paths in mesh slot order, using the same path format as <code>material</code></td>
+</tr>
+<tr>
+<td><code>equipped</code></td>
+<td>Placement in the hand, or <code>false</code> to keep the template's held class, for example for a crafting material</td>
+</tr>
+<tr>
+<td><code>world</code></td>
+<td>Placement on the ground, or <code>false</code> to keep the template's world class</td>
+</tr>
+<tr>
+<td><code>inspect</code></td>
+<td><code>true</code> or placement settings to create a separate inspect actor, selected by <code>inspectModel</code> on the manifest item</td>
+</tr>
+</tbody>
+</table>
+<p>Placement keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>location</code></td>
+<td>Offset in cm: forward, right, up</td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td>Pitch, yaw, roll in degrees</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>A number or <code>[x, y, z]</code></td>
+</tr>
+<tr>
+<td><code>attach</code></td>
+<td>Template component the model is attached to, for example <code>SkeletalMesh</code> of a ranged weapon. Without it a static mesh replaces the template's mesh</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td>Template components to hide. A hidden skeletal mesh keeps its sockets for aiming and firing</td>
+</tr>
+</tbody>
+</table>
+<p>A skeletal or poseable model, or one with <code>attach</code>, is a component of its own named <code>Model</code>. Without <code>attach</code>, equipped models empty the template's mesh, while dropped models keep it hidden for the game's item physics and collision</p>
+<h3 id="inspect-actors">Inspect actors</h3>
+<p>An item can use different actors on the ground and in its preview. Add <code>inspect</code> to its model entry:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_Charm&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;world&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;scale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;inspect&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;rotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;scale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">}}</span></span>
+</code></pre></div>
+<p>This creates <code>Items/BP_Charm_World</code> and <code>Items/BP_Charm_Inspect</code>. The inspect class derives from the template's inspect actor when it has one, or its world actor otherwise. <code>inspect.parent</code> can name another parent actor class. The inspect placement is independent of the dropped model, and the inspect actor needs no lite-data record</p>
+<p>On the manifest item, set <code>model = "Charm", inspectModel = "Charm"</code>. For a trinket, <code>equipped = false</code> keeps its native equipped class. To change only the preview, use <code>world = false, equipped = false</code> in the asset entry and set only <code>inspectModel</code> on the item</p>
+<p>Use <code>InspectData.ModelScale</code> on the item to adjust menu framing for the new geometry. The <a href="item-fields.html#inspect-and-dropped-actors">item-field reference</a> covers framing, inherited preview materials and classes authored directly in Unreal</p>
+<h2 id="projectile-entry">Projectile entry</h2>
+<p>A flying arrow or bolt of the mod, a child of one of the game's. A stuck one gives back the mod's item. See <a href="tutorial-ammo.html">Bow ammunition</a></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Entry name. The class is <code>Items/BP_&lt;name&gt;_Projectile</code></td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>Class of the game's projectile, as an attack row names it in <code>ProjectileClass</code></td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>The mod's item a stuck projectile gives back. <code>itemRow</code> takes a full row name instead</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>Optional static mesh in place of the parent's, <code>Meshes/SM_X</code> inside the mod or a full game path</td>
+</tr>
+<tr>
+<td><code>materials</code></td>
+<td>Optional list of materials for the mesh, one per slot. Mod materials or full game paths</td>
+</tr>
+</tbody>
+</table>
+<h2 id="building-entry">Building entry</h2>
+<p>The same keys as an item entry, without <code>equipped</code> and <code>world</code>. <code>location</code>, <code>rotation</code>, <code>scale</code> and <code>hide</code> are on the entry itself. The class is <code>Buildings/BP_&lt;name&gt;</code> and names its row in its defaults</p>
+<p>The building row's placement, coziness and preview settings are listed in <a href="native-building-fields.html">Native building fields</a></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>meshes</code></td>
+<td>More inherited meshes of the class by component name: <code>{"SwingDoor": {"mesh": "Meshes/SM_Leaf", "material": "Materials/MI_Oak"}}</code>. A door has its frame as the model and its leaf here</td>
+</tr>
+<tr>
+<td><code>collisionBox</code></td>
+<td>A blocking box of a given size for buildings: <code>{"size": [50, 60, 110], "at": [0, 0, 110]}</code> in half sizes. With <code>collision</code> false it stops players at the tower and lets them walk through the blades</td>
+</tr>
+<tr>
+<td><code>collision</code></td>
+<td>Skeletal models only. <code>true</code> (default) adds an invisible blocking box the size of the model. <code>false</code> lets players walk through it, for example turning windmill blades. The box takes the build and use prompts either way</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creature-entry">Creature entry</h2>
+<p>The class is <code>Creatures/BP_&lt;mod id&gt;_&lt;name&gt;</code>, a child of the template creature's class. It names its row in its defaults</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>template</code>, <code>row</code></td>
+<td>As for an item. <code>template</code> is a row of <code>Table_CharacterData</code></td>
+</tr>
+<tr>
+<td><code>skeletal</code></td>
+<td>The creature's skeletal mesh</td>
+</tr>
+<tr>
+<td><code>materials</code></td>
+<td><code>{"Slot": material}</code>. Slots named like a slot or a material of the template's model keep the template's material</td>
+</tr>
+<tr>
+<td><code>animClass</code></td>
+<td>Animation Blueprint class for the creature's skeletal mesh, for example <code>Animation/ABP_Mimic.ABP_Mimic_C</code>. The Blueprint must target the mesh's skeleton</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Size as a multiple of the template's, 0.1 to 10</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>habitat</code> entry places one of the game's encounters for a creature in the mod level <code>Habitats/L_Habitats</code>. Its keys are in <a href="tutorial-creatures.html#4-its-habitat">Custom creatures</a></p>
+<h2 id="material">Material</h2>
+<p>A <code>material</code> entry is an instance of a game material with the mod's textures, so no shaders are shipped</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parent</code></td>
+<td>Object path of a game material. The paintball gun material suits most props and hand-held items</td>
+</tr>
+<tr>
+<td><code>textures</code></td>
+<td><code>{"Parameter": texture path}</code>. The paintball material uses <code>Albedo</code>, <code>Normal</code>, <code>RMA</code> (roughness, metallic, ambient occlusion), <code>Emissive Texture</code>, <code>FresnelMask</code> and <code>SSSMask</code></td>
+</tr>
+<tr>
+<td><code>vectors</code></td>
+<td><code>{"Parameter": [r, g, b, a]}</code>. <code>Emissive Color</code> above 1 makes the glow brighter</td>
+</tr>
+<tr>
+<td><code>scalars</code></td>
+<td><code>{"Parameter": number}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Parameter names come from the material. Open it in FModel to see them (<a href="tutorial-game-files.html">Game files</a>)</p>
+<h2 id="skins">Skins</h2>
+<p>A skin gives a game item or building the classes of a model without a new row. <code>SimpleBedLook</code> uses the mod's mesh and material on the existing <code>BedSimple</code> row. See <a href="tutorial-bed.html">Beds</a></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;building&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SimpleBedLook&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BedSimple&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BedSimple&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_MinecraftBed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;material&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials/MI_MinecraftBed&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">skins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BedSimple&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">choice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;simpleBed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">models</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Minecraft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SimpleBedLook&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>simpleBed</code> is a <a href="tutorial-presets.html">choice setting</a>. <code>Minecraft</code> uses <code>SimpleBedLook</code> for newly placed Simple Beds. <code>Game</code> has no model entry, so it uses the game's class</p>
+<h2 id="far-away-and-saved">Far away and saved</h2>
+<p>Far from the player the game keeps an item or a creature as a short record and restores it from it. The cook tool writes that record for each item and creature class, under <code>/Game/LiteData/Mods/&lt;mod id&gt;/</code>, where the game looks for it. The framework adds the records to the game's list when the game starts. Without a record the game does not spawn the class at all</p>
+<h2 id="item-placement">Item Placement</h2>
+<p><a class="image-link" href="assets/images/item-placement.png" target="_blank" rel="noopener" aria-label="Open Item Placement"><img alt="Item Placement" src="assets/images/item-placement.png" /></a></p>
+<p>Item Placement is a tool for mod authors. Turn on <strong>Developer mode</strong> in the mod manager's <strong>Settings</strong> and the Mods Menu mod, which adds the button. Hold the mod item in the game, open the pause menu and choose <strong>Item Placement</strong>. The button appears only while you hold an item with its own classes</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First-person camera</td>
+<td>Switches the camera to check the item in both views. Both views use the same values</td>
+</tr>
+<tr>
+<td>Position X, Y, Z</td>
+<td>Forward, right and up, in cm</td>
+</tr>
+<tr>
+<td>Pitch, Yaw, Roll</td>
+<td>Rotation in degrees</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>Size of the model</td>
+</tr>
+</tbody>
+</table>
+<p>Drag a slider, or type a number next to it and press Enter. With the slider focused, Left and Right change the position by 0.1 cm, rotation by 1 degree or scale by 0.01. <strong>Reset</strong> restores the mod's original value for that row</p>
+<p>Select <strong>Save</strong> to write the values to <code>%LOCALAPPDATA%\G2Launcher\Tuning\&lt;name&gt;.json.txt</code>. Closing Item Placement also saves any edits made since the last save. Copy <code>location</code>, <code>rotation</code> and <code>scale</code> into the item's <code>"equipped"</code> entry and cook the mod again</p>
+<h2 id="static-meshes-and-padsm2">Static meshes and PadSM2</h2>
+<p>The game's engine expects an extra value in each static mesh section that the stock Unreal 5.7 cook does not write. Such meshes crash the game. <strong>Cook &amp; Pack</strong> in the <a href="editor-plugin.html">editor plugin</a> and <code>Tools/cook_assets.py</code> cook static meshes unversioned and patch them with <a href="https://github.com/hypermodule/PadSM2">PadSM2</a> automatically. Skeletal meshes, animations, textures and sounds need no patch</p>
+<h2 id="text-on-models">Text on models</h2>
+<p>Scripts can put text on a model with <code>building.label</code>, in the game's fonts. See <a href="scripting.html#text-on-a-model">Scripting</a></p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="multiplayer.html">Multiplayer</a></div><div><span>Next</span><a href="game-data.html">Game data</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#models">Models</a><ul>
+<li><a href="#asset-entry-fields">Asset entry fields</a><ul>
+<li><a href="#texture-settings">Texture settings</a></li>
+</ul>
+</li>
+<li><a href="#item-entry">Item entry</a><ul>
+<li><a href="#inspect-actors">Inspect actors</a></li>
+</ul>
+</li>
+<li><a href="#projectile-entry">Projectile entry</a></li>
+<li><a href="#building-entry">Building entry</a></li>
+<li><a href="#creature-entry">Creature entry</a></li>
+<li><a href="#material">Material</a></li>
+<li><a href="#skins">Skins</a></li>
+<li><a href="#far-away-and-saved">Far away and saved</a></li>
+<li><a href="#item-placement">Item Placement</a></li>
+<li><a href="#static-meshes-and-padsm2">Static meshes and PadSM2</a></li>
+<li><a href="#text-on-models">Text on models</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

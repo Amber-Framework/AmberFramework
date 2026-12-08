@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character reactions | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details open><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html" aria-current="page">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Creatures and characters</p><article><h1 id="character-reactions">Character reactions</h1>
+<p>Finished project: <code>ModSource/Tutorials/ReactionDemo</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>Character Reactions adds a teen's reaction when looking at a Giant Aphid, plus a conversation when entering a place by the Snackbar. The example's source is <code>ModSource/Tutorials/ReactionDemo</code>. Its creature example uses the optional Giant Aphid mod</p>
+<p>The framework supplies native trigger registration. The separate mod supplies its conversations, target choices and locations</p>
+<p><a class="image-link" href="assets/images/reactions-creature.jpg" target="_blank" rel="noopener" aria-label="Open Hoops reacts to a Giant Aphid in the game"><img alt="Hoops reacts to a Giant Aphid in the game" src="assets/images/reactions-creature.jpg" /></a></p>
+<h2 id="write-the-reaction">Write the reaction</h2>
+<p>Use the same conversation format as <a href="tutorial-lines.html">character conversations</a>. For example, <code>dialogs/creature.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;speaker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Player&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;notice&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;nodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;notice&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;reaction.creature&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>In <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;reaction.creature&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;That aphid looks different from the others.&quot;</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>Player</code> resolves to the teen involved in the conversation. Other language files translate the same key. Build the conversation asset with the <a href="authoring.html">authoring tools</a></p>
+<h2 id="react-to-a-creature">React to a creature</h2>
+<p>In <code>content/scripts/reactions.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onCreature</span><span class="p">(</span><span class="s2">&quot;GiantAphid_Aphid&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">creature</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">react</span><span class="p">(</span><span class="s2">&quot;creature&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">creature</span><span class="p">.</span><span class="nf">actor</span><span class="p">(),</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2200</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">})</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<p><code>onCreature</code> runs for full creatures as they spawn, stream in or load with the world. Pass its raw <code>creature.actor()</code> to the reaction helper. The same helper accepts other live actors, including a mod's prop or landmark actor</p>
+<p><code>api.conversation.react(name, actor, options)</code> uses the game's look-trigger manager and banter starter. Existing compatible components are reused. Actors without them receive temporary native components. The game supplies sight detection, conversation scheduling and its normal banter rules. Detection does not use a Lua proximity loop</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range</code></td>
+<td>Optional maximum sight range in cm. Omit to retain the native component value</td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>Optional native <code>AngleRange</code> value in degrees, greater than zero and at most 180. Omit to retain its value</td>
+</tr>
+<tr>
+<td><code>chance</code></td>
+<td>Native percentage from 0 to 100. Defaults to 100</td>
+</tr>
+<tr>
+<td><code>combat</code></td>
+<td>Optional permission to start during normal combat. Omit to retain the native value</td>
+</tr>
+<tr>
+<td><code>wave</code></td>
+<td>Optional permission during a wave. Omit to retain the native value</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>Optional native condition on a world variable of this mod</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>when = {variable = "discovered", equals = 0}</code> permits the reaction while that variable is zero. A line can set it to one through its conversation node, making later sights ineligible. Define the variable in <code>variables.json</code>, as in <a href="scripting.html#world-variables">world variables</a></p>
+<h2 id="remove-or-replace-a-reaction">Remove or replace a reaction</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">reaction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">react</span><span class="p">(</span><span class="s2">&quot;creature&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">actor</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1800</span><span class="p">})</span></span>
+<span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nb">tostring</span><span class="p">(</span><span class="nv">reaction</span><span class="p">.</span><span class="nf">isActive</span><span class="p">()))</span></span>
+<span class="code-line"><span class="nv">reaction</span><span class="p">.</span><span class="nf">remove</span><span class="p">()</span></span>
+</code></pre></div>
+<p>While registered, the mod's conversation replaces that actor's native banter reference. Removal restores the previous reference and changed settings, and destroys components added by the helper. Registering another reaction on the same actor replaces the previous registration. Old handles cannot remove the replacement</p>
+<p><code>isActive()</code> reports whether the registration and its components still exist. A false variable condition does not dispose it. <code>remove()</code> returns <code>false</code> after disposal. Actor end play and world travel dispose registrations. Register through the appropriate actor lifecycle callback so the reaction is applied again when that actor returns</p>
+<h2 id="react-when-entering-a-place">React when entering a place</h2>
+<p>Use the existing native conversation trigger box for an area reaction:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onWorld</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">trigger</span><span class="p">(</span><span class="s2">&quot;place&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114200</span><span class="p">,</span><span class="w"> </span><span class="mi">121100</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2809</span><span class="p">},</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">350</span><span class="p">,</span><span class="w"> </span><span class="mi">350</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">when</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;placeReady&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">equals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">})</span></span>
+<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
+</code></pre></div>
+<p><code>size</code> contains half extents in cm. Character Reactions defines <code>placeReady</code> as one in <code>variables.json</code>. The game saves the box's played count, so an area conversation plays once. For sight of a particular landmark actor, use <code>react</code> on that actor instead</p>
+<p><a class="image-link" href="assets/images/reactions-place.jpg" target="_blank" rel="noopener" aria-label="Open The separate area&#x27;s conversation uses the native subtitle display"><img alt="The separate area's conversation uses the native subtitle display" src="assets/images/reactions-place.jpg" /></a></p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Approach an aphid and enter the configured area near the Snackbar. Each trigger plays its character conversation</p>
+<p>Next: <a href="tutorial-animation.html">Animated models</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#character-reactions">Character reactions</a><ul>
+<li><a href="#write-the-reaction">Write the reaction</a></li>
+<li><a href="#react-to-a-creature">React to a creature</a></li>
+<li><a href="#remove-or-replace-a-reaction">Remove or replace a reaction</a></li>
+<li><a href="#react-when-entering-a-place">React when entering a place</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

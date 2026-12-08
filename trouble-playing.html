@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playing | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html" aria-current="page">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="trouble-launcher.html">Mod manager warnings</a></li><li><a href="trouble-playing.html" aria-current="page">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="playing">Playing</h1>
+<h2 id="mods-do-not-load-in-the-game">Mods do not load in the game</h2>
+<p>Start the game with <strong>Play Modded</strong> in the mod manager. Started from Steam, the game runs without mods. With mods active, the version line in the main menu ends with "Modded: Amber Framework, N mods"</p>
+<h2 id="changes-in-the-mods-screen-do-nothing">Changes in the Mods screen do nothing</h2>
+<p>Some setting changes apply after a restart, and closing the Mods screen names the mods that wait for one. Mods are turned on and off and ordered in the mod manager. See <a href="play-in-game.html">Mods screen in the game</a></p>
+<h2 id="buildings-of-a-removed-mod-are-gone">Buildings of a removed mod are gone</h2>
+<p>Without the mod, the game drops its buildings the next time it saves. Mods with <code>"preserve": true</code> bring them back when you install the mod again. See <a href="play-removing.html">Removing mods</a></p>
+<h2 id="multiplayer-problems">Multiplayer problems</h2>
+<p>All players need the same mods in the same versions. After joining, a "MODS DIFFER" window shows what each side is missing. "MODS NOT CONFIRMED" means the host didn't answer: the host plays without Amber Framework. See <a href="multiplayer.html">Multiplayer</a></p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="trouble-launcher.html">Mod manager warnings</a></div><div><span>Next</span><a href="trouble-crashes.html">Crashes</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#playing">Playing</a><ul>
+<li><a href="#mods-do-not-load-in-the-game">Mods do not load in the game</a></li>
+<li><a href="#changes-in-the-mods-screen-do-nothing">Changes in the Mods screen do nothing</a></li>
+<li><a href="#buildings-of-a-removed-mod-are-gone">Buildings of a removed mod are gone</a></li>
+<li><a href="#multiplayer-problems">Multiplayer problems</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

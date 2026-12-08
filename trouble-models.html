@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html" aria-current="page">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="trouble-launcher.html">Mod manager warnings</a></li><li><a href="trouble-playing.html">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html" aria-current="page">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="models">Models</h1>
+<h2 id="the-model-is-in-the-wrong-place-in-the-hand">The model is in the wrong place in the hand</h2>
+<p>Turn on <strong>Developer mode</strong> in the mod manager's <strong>Settings</strong>, hold the item, open the pause menu and choose <strong>Item Placement</strong>. Adjust the model and select <strong>Save</strong>, then copy the saved values into the item entry in <code>SourceArt/assets.json</code>. See <a href="models.html#item-placement">Item Placement</a></p>
+<h2 id="the-model-is-invisible-or-grey">The model is invisible or grey</h2>
+<ul>
+<li><code>model</code> in the manifest names the item entry of <code>SourceArt/assets.json</code>, and that entry's <code>mesh</code> or <code>skeletal</code> names the cooked mesh, for example <code>Meshes/SM_Name</code></li>
+<li>Grey usually means the entry has no <code>material</code> and the model shows its fallback material. A texture the material names but that is missing stops the build</li>
+</ul></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="trouble-game-data.html">Game data</a></div><div><span>Next</span><a href="trouble-buildings.html">Buildings</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#models">Models</a><ul>
+<li><a href="#the-model-is-in-the-wrong-place-in-the-hand">The model is in the wrong place in the hand</a></li>
+<li><a href="#the-model-is-invisible-or-grey">The model is invisible or grey</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

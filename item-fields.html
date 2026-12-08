@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html" aria-current="page">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="item-fields">Item fields</h1>
+<p>An entry in <code>items</code> copies a native item row. Its <code>fields</code> can change the row's properties, including nested structures and arrays. Find the template in the <a href="game-data.html">game data export</a> to see its field names and current values</p>
+<p>The <a href="native-item-fields.html">native item-field catalog</a> lists every field, its type and a Lua example. <a href="native-values.html">Native values</a> covers the members inside arrays and the enum choices</p>
+<h2 id="structs-and-arrays">Structs and arrays</h2>
+<p>Use <code>struct</code> for named fields and <code>array</code> for a list of values. They can contain each other. The field names inside them are the game's native names</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{struct = {Field = value}}</code></td>
+<td>One native structure</td>
+</tr>
+<tr>
+<td><code>{array = {value, value}}</code></td>
+<td>A native array, in the given order</td>
+</tr>
+<tr>
+<td><code>{array = {}}</code></td>
+<td>Clear an array</td>
+</tr>
+<tr>
+<td><code>{tag = "WeaponUpgrade.MintChop"}</code></td>
+<td>One gameplay tag</td>
+</tr>
+<tr>
+<td><code>{enum = "Item"}</code></td>
+<td>One native enum value inside a structure</td>
+</tr>
+<tr>
+<td><code>{handle = {table = "AllItemsTable", row = "Sap"}}</code></td>
+<td>A reference to a row</td>
+</tr>
+</tbody>
+</table>
+<p>Numbers, booleans and strings go directly inside a structure or array. Object paths are strings. A row handle inside a structure still checks that its table and row exist. A table named by object path is loaded with the mod</p>
+<p>These forms use the same native field writer as <code>{unreal = "..."}</code>. For other containers, such as maps and sets, use the exported Unreal text. See <a href="manifest.html#values">Values</a> for the other supported forms</p>
+<h2 id="enhancement-tag-changes">Enhancement tag changes</h2>
+<p><code>EnhancementTagUpdates</code> is an array of structures. Each entry has a <code>From</code> tag and a <code>To</code> tag. When a saved item loads, the game replaces a matching stored enhancement tag. Use it to migrate existing enhanced items when their enhancement tags change</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">EnhancementTagUpdates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.MintChop&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.MintSlash&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.SaltChop&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.SaltSlash&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.SourChop&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.SourSlash&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">From</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.SpicyChop&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">To</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WeaponUpgrade.SpicySlash&quot;</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The same first pair as Unreal text:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">EnhancementTagUpdates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;((From=(TagName=&quot;WeaponUpgrade.MintChop&quot;),To=(TagName=&quot;WeaponUpgrade.MintSlash&quot;)))&#39;</span><span class="p">},</span></span>
+</code></pre></div>
+<p><code>ValidEnhancementTags</code> is a tag container listing the enhancements the item accepts. Its shape is <code>(GameplayTags=((TagName="...")))</code>. Use <a href="manifest.html#enhancements">enhancements</a> to add a new Smithing Station enhancement and its costs</p>
+<h2 id="repair-requirements">Repair requirements</h2>
+<p><code>EquippableData.RepairRecipe</code> is an array of requirements. Each one identifies its type, item, count and whether that count is shown</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">[</span><span class="s2">&quot;EquippableData.RepairRecipe&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AllItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ScorpionStripedChunk&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">ItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">bShowCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AllItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeatherBerryRed&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">ItemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">bShowCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>Type = Item</code> means an item requirement. <code>Item</code> is its full row handle, <code>ItemCount</code> is the quantity and <code>bShowCount</code> controls the displayed count. For ordinary item requirements, the shorter form is <code>{ingredients = {{item = "ScorpionStripedChunk", count = 1}, {item = "LeatherBerryRed", count = 1}}}</code></p>
+<h2 id="inspect-and-dropped-actors">Inspect and dropped actors</h2>
+<p>An item's preview and its dropped actor have separate fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WorldActor</code></td>
+<td>The actor created when the item is dropped</td>
+</tr>
+<tr>
+<td><code>PlayerEquippedActor</code></td>
+<td>The actor used while it is equipped</td>
+</tr>
+<tr>
+<td><code>InspectData.InspectModelOverrideSoft</code></td>
+<td>An actor class used for the item preview</td>
+</tr>
+<tr>
+<td><code>InspectData.InspectStaticMeshOverrideSoft</code></td>
+<td>A static mesh used for the preview</td>
+</tr>
+<tr>
+<td><code>InspectData.InspectSkeletalMeshOverrideSoft</code></td>
+<td>A skeletal mesh used for the preview</td>
+</tr>
+<tr>
+<td><code>InspectData.InspectMaterialsOverride</code></td>
+<td>Preview materials, in slot order</td>
+</tr>
+<tr>
+<td><code>InspectData.ModelScale</code></td>
+<td>Camera framing for the preview</td>
+</tr>
+</tbody>
+</table>
+<p>For a trinket with its own actor classes:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyTrinket/Items/BP_Charm_World.BP_Charm_World_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;class&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">expectedClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Script/Maine.SpawnedItem&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyTrinket/Items/BP_Charm_Inspect.BP_Charm_Inspect_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;class&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">expectedClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Script/Engine.Actor&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+<span class="code-line"><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">WorldActor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyTrinket/Items/BP_Charm_World.BP_Charm_World_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">[</span><span class="s2">&quot;InspectData.InspectModelOverrideSoft&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyTrinket/Items/BP_Charm_Inspect.BP_Charm_Inspect_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The world class derives from the template's dropped-item class and needs its matching lite-data record. An <a href="models.html#inspect-actors">item model entry</a> creates these classes and records. Use <code>model = "Charm", inspectModel = "Charm"</code> on the manifest item to select its generated world and inspect classes. The inspect actor has its own placement settings</p>
+<p>Adjust <code>InspectData.ModelScale</code> to frame the new geometry. Larger values move the preview camera farther away. Inspect placement controls the actor's mesh size and rotation, while <code>ModelScale</code> controls its framing in the menu</p>
+<p><code>InspectData.InspectMaterialsOverride</code> can replace the actor's materials. Set it to <code>{array = {}}</code> to use the actor's own materials</p>
+<h2 id="helmet-overlays">Helmet overlays</h2>
+<p><code>helmetOverlay</code> selects a texture for the native HUD's helmet overlay image:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Visor&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GasMask&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">helmetOverlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyHelmet/Textures/T_VisorOverlay.T_VisorOverlay&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The texture is loaded with the mod and uses the game's helmet-overlay material. Import a PNG with transparency as a <a href="models.html#texture-settings">UI texture</a>, using <code>"kind": "icon"</code>. The game's overlay is <code>/Game/UI/Images/HUD_Overlays/T_Gasmask_Overlay_C.T_Gasmask_Overlay_C</code></p>
+<p>For a helmet that already exists, add a top-level entry:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">helmetOverlays</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GasMask&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">texture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyHelmet/Textures/T_VisorOverlay.T_VisorOverlay&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>item</code> is a full item row name. The overlay follows the equipped Head item, the player's own first-person view, item condition and the player's gas-mask visibility setting. The last enabled mod supplying an overlay for that item wins. Returning to another helmet restores its normal brush</p>
+<h2 id="menu-order">Menu order</h2>
+<p>Choose the table that the menu lists. The crafting screen lists recipe rows from <code>CraftingRecipeTable</code>, so use the recipe's full name there:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CraftingRecipeTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyTrinket_CharmRecipe&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;TrinketThistle&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>The item row and its recipe row can have different names. To place a custom trinket next to a native one in the Playgrounds catalog:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AllItemsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyTrinket_Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AccessoryEarwig&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p>Both items must belong to the same catalog category and have the same <code>PlacementData.SubcategoryOrderPriority</code>. Lower priority values appear first. <a href="manifest.html#order">Order</a> describes the separate rules for creature cards, crafting recipes and backpack sorting</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Next</span><a href="native-item-fields.html">Native item fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#item-fields">Item fields</a><ul>
+<li><a href="#structs-and-arrays">Structs and arrays</a></li>
+<li><a href="#enhancement-tag-changes">Enhancement tag changes</a></li>
+<li><a href="#repair-requirements">Repair requirements</a></li>
+<li><a href="#inspect-and-dropped-actors">Inspect and dropped actors</a></li>
+<li><a href="#helmet-overlays">Helmet overlays</a></li>
+<li><a href="#menu-order">Menu order</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

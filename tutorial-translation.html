@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game translation | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details open><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html" aria-current="page">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Assets and localization</p><article><h1 id="game-translation">Game translation</h1>
+<p>Finished project: <code>ModSource/Tutorials/RussianSample</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>This page makes Russian Sample, a mod that adds Russian to the game's language menu and translates a few lines of the game</p>
+<p>The finished mod is in <code>ModSource/Tutorials/RussianSample</code></p>
+<p><a class="image-link" href="assets/images/translation.jpg" target="_blank" rel="noopener" aria-label="Open The inventory with the sample&#x27;s lines in Russian"><img alt="The inventory with the sample's lines in Russian" src="assets/images/translation.jpg" /></a></p>
+<p>No Unreal Engine is needed. For a mod's own text, see <a href="tutorial-localization.html">Text and translations</a></p>
+<h2 id="1-the-games-lines">1. The game's lines</h2>
+<p><a href="game-data.html">Export game data</a> writes <code>gametext-enus.json</code> with every line of the game, by table and string ID:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"></span>
+<span class="code-line"><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;game/gui&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;65&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Backpack&quot;</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;72&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Head&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="p">},</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;game/items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;50&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sprig Bow&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="p">}</span></span>
+<span class="code-line"></span>
+</code></pre></div>
+<p>The export always has the game's English lines, whatever language the game runs in</p>
+<h2 id="2-the-translation">2. The translation</h2>
+<p>Copy the lines you translate into <code>gametext/&lt;language&gt;.json</code>, with the same tables and IDs:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"></span>
+<span class="code-line"><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;game/gui&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;65&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Рюкзак&quot;</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;72&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Голова&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="p">},</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;game/items&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;50&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Лук из веточки&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="p">}</span></span>
+<span class="code-line"></span>
+</code></pre></div>
+<p>A line the file does not have stays as the game has it. A file can also change lines of a language the game has, such as <code>gametext/enus.json</code> for English</p>
+<p>Language codes are those of <a href="tutorial-localization.html#1-language-files">the mod's own text</a>, plus the languages below</p>
+<h2 id="3-a-new-language">3. A new language</h2>
+<p>The game knows five languages it has no text for. A mod adds one to the menu in <code>mod.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"></span>
+<span class="code-line"><span class="p">{</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;RussianSample&quot;</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Russian Sample&quot;</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;apiVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;author&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sidiusz&quot;</span><span class="p">,</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;categories&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;translation&quot;</span><span class="p">],</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;languages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ruru&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Русский&quot;</span><span class="p">}]</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="p">}</span></span>
+<span class="code-line"></span>
+</code></pre></div>
+<p>| <code>code</code> | Language |</p>
+<p>| --- | --- |</p>
+<p>| <code>ruru</code> | Russian |</p>
+<p>| <code>plpl</code> | Polish |</p>
+<p>| <code>trtr</code> | Turkish |</p>
+<p>| <code>thth</code> | Thai |</p>
+<p>| <code>arsa</code> | Arabic |</p>
+<p><code>name</code> is what the menu shows, next to the game's own name of the language. In the new language, every line no translation has is in English. That covers the game, this mod and other mods. A mod with its own <code>text/ruru.json</code> shows its own text in Russian there</p>
+<p>When Windows runs in that language, the game starts in it</p>
+<p>The game's fonts have Cyrillic, so Russian looks like the rest of the game. Thai shows in a plain font of the system. In Arabic the game turns its whole interface right to left and writes numbers in Arabic digits. Polish and Turkish were checked only for the switch of language, not on screen</p>
+<p><a class="image-link" href="assets/images/translation-menu.jpg" target="_blank" rel="noopener" aria-label="Open Russian in the game&#x27;s Options"><img alt="Russian in the game's Options" src="assets/images/translation-menu.jpg" /></a></p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Select Русский / Russian under Interface Language in Options, then open the inventory to see the translated sample lines</p>
+<p>Next: <a href="tutorial-localization.html">Text and translations</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#game-translation">Game translation</a><ul>
+<li><a href="#1-the-games-lines">1. The game's lines</a></li>
+<li><a href="#2-the-translation">2. The translation</a></li>
+<li><a href="#3-a-new-language">3. A new language</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

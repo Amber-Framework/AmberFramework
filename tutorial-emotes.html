@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotes | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details open><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html" aria-current="page">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Creatures and characters</p><article><h1 id="emotes">Emotes</h1>
+<p>Finished project: <code>ModSource/Tutorials/EmoteDemo</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>Emote Entries adds Morning Stretch to the game's emote wheel with a custom animation and icon. The example source is <code>ModSource/Tutorials/EmoteDemo</code></p>
+<p>In <code>content/emotes.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyEmotes&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">emotes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Stretch&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wave&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;stretch.name&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">animation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Animations/AM_Stretch&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Icons/T_Emote_Stretch&quot;</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Add <code>"stretch.name": "Morning Stretch"</code> to <code>text/enus.json</code> and translate the same key in other language files</p>
+<p>The framework clones <code>Table_Emotes</code>, assigns a unique mod tag and registers its animation on the player classes. The native wheel supplies pages, shortcuts and selection. Mod emotes are available immediately without changing the player's unlock save data. Their cloned chatter event is cleared so a custom animation does not trigger an unrelated stock voice line</p>
+<h2 id="declaration-fields">Declaration fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Stable identifier within the mod. Letters, digits, <code>_</code> and <code>-</code> are accepted. Names differing only by case identify the same native row and are rejected as duplicates</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>Native emote row to clone, such as <code>Wave</code>, <code>Salute</code> or <code>Applaud</code>. Defaults to <code>Wave</code></td>
+</tr>
+<tr>
+<td><code>displayName</code></td>
+<td>Key in the mod's text files, or a native string id. Omit to retain the template name</td>
+</tr>
+<tr>
+<td><code>animation</code></td>
+<td>Animation montage asset path. A relative path resolves under <code>/Game/Mods/&lt;mod id&gt;/</code>. Omit to use each character's template animation</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Optional texture asset path. Otherwise the template icon is retained</td>
+</tr>
+<tr>
+<td><code>looping</code></td>
+<td>Optional native loop flag. Otherwise the template value is retained</td>
+</tr>
+</tbody>
+</table>
+<p>Animation assets must be <code>AnimMontage</code> objects on the player's skeleton. A raw animation sequence is wrapped in a montage during authoring</p>
+<p>The <code>looping</code> field preserves the native emote flag. The montage's section links determine whether its animation repeats</p>
+<h2 id="cook-the-icon-and-animation">Cook the icon and animation</h2>
+<p>The example's <code>SourceArt/assets.json</code> imports the icon and animation, then creates a montage:</p>
+<p>Morning Stretch is a local-space additive clip relative to the skeleton's reference pose. Its unchanged leg tracks add no movement, so the game's standing or walking pose continues underneath. In Unreal's animation editor, these options are <strong>Additive Anim Type: Local Space</strong> and <strong>Base Pose Type: Reference Pose</strong></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;destination&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyEmotes&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;icon&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/Icons/T_Emote_Stretch.png&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Icons&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_Emote_Stretch&quot;</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;animation&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/AS_Stretch.fbx&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Animations&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AS_Stretch&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;additive&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Characters/Player_Male01/SK_Male_Teen_01_Skeleton&quot;</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;montage&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Animations&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AM_Stretch&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">      </span><span class="nt">&quot;animation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Animations/AS_Stretch&quot;</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Export the FBX on the native player skeleton with its original bone names and reference pose. Include a skinned mesh for the first import so the authoring project can establish the skeleton</p>
+<p>The montage defaults to <code>Upperbody</code>, <code>Upperbody_FP</code> and <code>SwimEmote</code> slots, matching native emotes. An optional <code>slots</code> array overrides them. Cooking runs the authoring commandlet in the background to write these tracks</p>
+<p>Run the usual <a href="build.html">asset build</a>. A montage and its sequence must both be in the mod's cooked files</p>
+<p><a class="image-link" href="assets/images/emote-wheel-current.png" target="_blank" rel="noopener" aria-label="Open Morning Stretch in the native emote wheel"><img alt="Morning Stretch in the native emote wheel" src="assets/images/emote-wheel-current.png" /></a></p>
+<p><a class="image-link" href="assets/images/emote-stretch.gif" target="_blank" rel="noopener" aria-label="Open The custom stretch with the native standing pose preserved"><img alt="The custom stretch with the native standing pose preserved" src="assets/images/emote-stretch.gif" /></a></p>
+<h2 id="play-from-a-script">Play from a script</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">emotes</span><span class="p">.</span><span class="nf">play</span><span class="p">(</span><span class="s2">&quot;Stretch&quot;</span><span class="p">)</span></span>
+</code></pre></div>
+<p><code>api.emotes.list()</code> returns the calling mod's declared names in alphabetical order. <code>api.emotes.play(name)</code> submits that emote through the native player function and returns <code>false</code> without a local player pawn. Unknown names raise an error. The game applies its normal movement, interruption and emote rules</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Open the emote wheel and select Morning Stretch to play the custom animation</p>
+<p>Next: <a href="tutorial-wheel.html">Action wheels</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#emotes">Emotes</a><ul>
+<li><a href="#declaration-fields">Declaration fields</a></li>
+<li><a href="#cook-the-icon-and-animation">Cook the icon and animation</a></li>
+<li><a href="#play-from-a-script">Play from a script</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

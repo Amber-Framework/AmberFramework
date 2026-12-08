@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text and names | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html" aria-current="page">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="trouble-launcher.html">Mod manager warnings</a></li><li><a href="trouble-playing.html">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html" aria-current="page">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="text-and-names">Text and names</h1>
+<h2 id="an-item-has-no-name">An item has no name</h2>
+<ul>
+<li>The key in the manifest has to be in <code>text/enus.json</code>, spelled the same</li>
+<li>The mod has to be packed again after a language file changes</li>
+<li>The packer stops with a message when a language file is broken JSON, uses a key <code>enus.json</code> does not have, has a name that is not a game language code (<code>dede.json</code>, not <code>de.json</code>), or when <code>enus.json</code> is missing or lacks a key a dialog uses</li>
+</ul>
+<h2 id="the-text-is-english-in-another-language">The text is English in another language</h2>
+<ul>
+<li>The language file is missing or has no entry for that key. English fills the gaps</li>
+<li>Text a script passes to a label or a window as a plain string is shown as written. Pass a key, <code>{text = "key"}</code>, or use <code>api.text(key)</code> (<a href="scripting.html#text-on-a-model">Scripting</a>)</li>
+</ul></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="trouble-scripts.html">Scripts</a></div><div><span>Next</span><a href="trouble-console.html">Console and logs</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#text-and-names">Text and names</a><ul>
+<li><a href="#an-item-has-no-name">An item has no name</a></li>
+<li><a href="#the-text-is-english-in-another-language">The text is English in another language</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

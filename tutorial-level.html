@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map changes | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details open><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html" aria-current="page">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">World and travel</p><article><h1 id="map-changes">Map changes</h1>
+<p>Finished project: <code>ModSource/SnackbarMap</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>A mod can remove pieces of the game's map, hide grass and weeds, place new objects, and move or remove pickups. The example <code>ModSource/SnackbarMap</code> clears a spot by the Snackbar. A big maple leaf, a root, the weeds and the grass are gone, and a juice box, a cocktail umbrella and a toy dinosaur stand there instead. It also moves the charcoal canteen from the lawn to the rock by the Snackbar and removes one patch of slime mold</p>
+<p>The maple leaf and the weed on the right are gone, and a juice box, a cocktail umbrella and a toy dinosaur stand in the clearing:</p>
+<p><a class="image-link" href="assets/images/compare/map-pieces.jpg" target="_blank" rel="noopener" aria-label="Open The Snackbar spot without and with Snackbar Map"><img alt="The Snackbar spot without and with Snackbar Map" src="assets/images/compare/map-pieces.jpg" /></a></p>
+<p>The canteen's old spot:</p>
+<p><a class="image-link" href="assets/images/compare/level-origin.jpg" target="_blank" rel="noopener" aria-label="Open The canteen&#x27;s old spot without and with Snackbar Map"><img alt="The canteen's old spot without and with Snackbar Map" src="assets/images/compare/level-origin.jpg" /></a></p>
+<p>Its new spot:</p>
+<p><a class="image-link" href="assets/images/compare/level-target.jpg" target="_blank" rel="noopener" aria-label="Open The new spot without and with Snackbar Map"><img alt="The new spot without and with Snackbar Map" src="assets/images/compare/level-target.jpg" /></a></p>
+<p>Removing and moving needs only the manifest. New objects come in a level made in Unreal Engine (<a href="authoring.html">Authoring setup</a>)</p>
+<h2 id="1-find-the-objects">1. Find the objects</h2>
+<p>Stand at the place in the game and use the UE4SS console:</p>
+<ul>
+<li><code>cfmap</code> lists the map pieces (rocks, roots, walls) and the foliage within 10 m as ready entries. <code>cfmap 3000</code> searches 30 m</li>
+<li><code>cfnear</code> lists the pickups within 10 m</li>
+<li><code>cfwhere</code> prints your own position, for the place to put something, and the map's coordinates of it</li>
+<li><code>cfmapat 13 -55</code> prints the position for the coordinates the map shows (13° N / -55° E), about 17 m exact</li>
+</ul>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StaticMeshActor&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Root_Grp_01&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">115082</span><span class="p">,</span><span class="w"> </span><span class="mi">121212</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2977</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Weed_Tall_A&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121200</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2840</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpawnedItem&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SlimeMold&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">112936</span><span class="p">,</span><span class="w"> </span><span class="mi">120890</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3853</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+</code></pre></div>
+<p>Copy the lines you need into the manifest: lines with <code>class</code> go into <code>level</code>, lines without it into <code>foliage</code></p>
+<h2 id="2-map-pieces-and-foliage">2. Map pieces and foliage</h2>
+<p><code>ModSource/SnackbarMap/content/map.lua</code>, the map pieces part:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">spot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121200</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2840</span><span class="p">}</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SnackbarMap&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StaticMeshActor&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Root_Grp_01&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">115082</span><span class="p">,</span><span class="w"> </span><span class="mi">121212</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2977</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StaticMeshActor&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Leaf_Maple_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114234</span><span class="p">,</span><span class="w"> </span><span class="mi">120796</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2861</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">foliage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Weed_Tall_A&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">spot</span><span class="p">,</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Weed_Tall_C&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">spot</span><span class="p">,</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SM_Grass_Blade_E&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">spot</span><span class="p">,</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">900</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<ul>
+<li><code>level</code> with <code>mesh</code> removes a map piece: it is hidden and loses its collision</li>
+<li><code>foliage</code> removes every copy of one foliage mesh within <code>radius</code>, as cutting it would</li>
+</ul>
+<p>Map pieces are hidden again after each world load and are not written to the save. With the mod turned off, they are back. Removed foliage is saved with the world (see <a href="#saves">Saves</a>)</p>
+<h2 id="3-new-objects-a-level-of-the-mod">3. New objects: a level of the mod</h2>
+<p>New objects go into a level of your mod, made in Unreal Engine like any level with meshes, lights and Blueprints. The framework streams it into the world after each world load. On the host it is streamed in before the save is applied</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;/Game/Mods/SnackbarMap/Maps/L_SnackbarPicnic&quot;</span><span class="p">},</span></span>
+</code></pre></div>
+<ol>
+<li>In Unreal Editor, <strong>File &gt; New Level &gt; Empty Level</strong>, and save it as <code>/Game/Mods/&lt;YourMod&gt;/Maps/L_&lt;Name&gt;</code></li>
+<li>Drag what the level should show from the Content Browser into the viewport: your mod's meshes and Blueprints, lights, or stand-ins of game meshes (see below)</li>
+<li>In the game, stand where an object should go and run the console command <code>cfwhere</code>. The log shows your position as <code>{x, y, z}</code> in centimetres, the middle of your body, about 100 above the ground</li>
+<li>Back in the editor, select the object and type that position into <strong>Location</strong> in the Details panel, with <code>z</code> lowered to the ground. The level uses the game's world coordinates, so the object appears at that spot. Save the level</li>
+<li>List it in <code>SourceArt/assets.json</code>, so the cook includes it:</li>
+</ol>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;level&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Maps&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;L_SnackbarPicnic&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<ol start="6">
+<li><a href="build.html">Build and install</a> the mod as usual</li>
+</ol>
+<h3 id="placing-meshes-in-the-game">Placing meshes in the game</h3>
+<p>Build and enable the <strong>World Editor</strong> tool from <code>ModSource/WorldEditor</code>. Turn on <strong>Developer mode</strong> in the mod manager's <strong>Settings</strong> and load a world</p>
+<ol>
+<li>Aim at the mesh you want to copy. Press <strong>F10</strong> and choose <strong>Pick mesh from target</strong>. You can rebind <strong>Open World Editor</strong> in the game's controls</li>
+<li>Aim at a surface and open the panel again. Set <strong>Yaw offset</strong> to turn the copy, then choose <strong>Place mesh at target</strong>. The mesh's origin goes at the point you aimed at. <strong>Undo last placement</strong> removes the most recent copy</li>
+<li>Choose <strong>Export layout</strong> before leaving the game. The panel shows the JSON file in <code>%LOCALAPPDATA%\G2Launcher\Tuning</code></li>
+<li>Copy the file into your mod as <code>layouts/Picnic.json</code>. Choose <strong>Cook &amp; Pack Mod</strong>. The filename becomes the level name. To revise that level, replace the same JSON file and cook again</li>
+</ol>
+<h3 id="capturing-a-landscape-heightmap">Capturing a landscape heightmap</h3>
+<p>Aim at the landscape and open <strong>World Editor</strong> with <strong>F10</strong>. Choose <strong>Export landscape heightmap</strong>. The panel shows the saved <code>.r16</code> file in <code>%LOCALAPPDATA%\G2Launcher\Tuning</code>. You can open it in Unreal Editor's Landscape import tool or a heightmap editor</p>
+<p>The file contains one landscape component, with one unsigned 16-bit height per grid vertex. The adjacent <code>.terrain.json</code> records its width, height, grid section, world origin, rotation in degrees (pitch, yaw, roll), and scale. A mesh such as a rock has its own geometry. Aim at the ground beside it to capture the landscape underneath</p>
+<h3 id="raising-or-lowering-the-heightmap">Raising or lowering the heightmap</h3>
+<p>Aim at the spot you want to edit and choose <strong>F10 &gt; Terrain brush</strong>. Set <strong>Radius</strong> and <strong>Height change</strong> in centimetres, then choose <strong>Apply at target</strong>. A positive height raises the ground in the exported heightmap. A negative height lowers it. The height change tapers to zero at the brush radius. Each tile keeps its outer row of vertices so the edge meets the neighboring tile</p>
+<p><strong>Preview surface model</strong> shows a gridded scale model in front of you. Orange marks the edited faces. Reopen <strong>World Editor</strong> to dismiss the model and aim at another spot. <strong>Undo last stroke</strong> reverses one application on the targeted tile. Choose <strong>Export landscape heightmap</strong> to save the combined result before quitting the game</p>
+<p>The companion JSON identifies the landscape and its collision revision. Its <code>strokes</code> list records each brush center in tile grid coordinates, with <code>radius</code> and signed <code>height</code> in centimetres</p>
+<h3 id="cutting-a-cave">Cutting a cave</h3>
+<p>Aim at the start of the entrance and choose <strong>F10 &gt; Cave tool</strong>. The direction starts on the tile axis closest to where you are facing. Set the width across the passage, the length of its covered part, and the clearance at the center. <strong>Preview footprint</strong> outlines the entrance ramp in orange and the covered passage in teal. Check the outline for rocks, plants and buildings. Existing objects have their own placement and collision</p>
+<p><a class="image-link" href="assets/images/terrain-cave-footprint.jpg" target="_blank" rel="noopener" aria-label="Open Cave footprint on the ground before cutting"><img alt="Cave footprint on the ground before cutting" src="assets/images/terrain-cave-footprint.jpg" /></a></p>
+<p>Press <strong>F10</strong> while the outline is visible to return to the same entrance and settings. Choose <strong>Cut at target</strong> to add the passage to this tile's draft. <strong>Undo last cave</strong> removes the most recent cut</p>
+<p>The entrance ramp descends from the surface to a covered passage with a floor, side walls, an arched ceiling and a closed end. The panel shows the ramp length separately. One cell spans the distance between two adjacent landscape vertices. Allow space inside the tile for the ramp and the covered passage, away from existing openings and other cuts</p>
+<p>Choose <strong>Export terrain</strong> and keep the R16 and JSON together. The R16 stores the surface heights. The JSON stores the cave geometry parameters used during cooking. Height brush strokes and cave cuts can share one export</p>
+<p><a class="image-link" href="assets/images/terrain-cave.jpg" target="_blank" rel="noopener" aria-label="Open Looking up the entrance ramp from inside the cooked cave"><img alt="Looking up the entrance ramp from inside the cooked cave" src="assets/images/terrain-cave.jpg" /></a></p>
+<h3 id="using-the-edited-terrain-in-a-mod">Using the edited terrain in a mod</h3>
+<ol>
+<li>Put the exported pair in your mod's <code>terrain</code> folder. You can rename the files together, for example <code>terrain/Snackbar.r16</code> and <code>terrain/Snackbar.terrain.json</code>. Keep one pair per landscape tile</li>
+<li>Choose <strong>Cook &amp; Pack Mod</strong> in Unreal Editor. The kit uses the configured Blender installation to build the mesh, then Unreal cooks it with triangle collision. From the command line, run the mod's asset cook before packing it</li>
+<li>Enable the mod and visit the edited spot. Amber Framework applies the replacement when the matching game tile loads and uses its landscape material. Disabling the mod and loading the world brings back the original surface</li>
+</ol>
+<p>The JSON carries the existing openings in the tile and the coordinates for its material layers. If a game update changes the tile's collision revision, the framework leaves the new game tile in place. Export that tile again before rebuilding the edit</p>
+<p>Several tiles can share a Nanite mesh. Each tile you edit needs its own identifiable material section in that mesh. If the framework cannot match the sections to their tiles, it leaves the group in place and reports the affected tile in the log</p>
+<h3 id="placing-meshes-from-coordinates">Placing meshes from coordinates</h3>
+<p>For an exported layout, add <code>placements</code> to a new level entry in <code>SourceArt/assets.json</code>. The cooker creates a native level with one static mesh actor per placement. List that level's path in <code>levels</code> in your Lua manifest so the game streams it on world load</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;level&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Maps&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;L_TerrainEdits&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;placements&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SnackbarCut&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_TerrainPatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;at&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-115580.7</span><span class="p">,</span><span class="w"> </span><span class="mf">121342.2</span><span class="p">,</span><span class="w"> </span><span class="mf">-3669.7</span><span class="p">]}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>mesh</code> is relative to the mod's destination folder or a full Unreal asset path. <code>at</code> is world X, Y and Z in centimetres. Optional <code>rotation</code> is pitch, yaw and roll in degrees, and <code>scale</code> is the multiplier on each axis. Keep each <code>id</code> unique within the level. Editing its coordinates moves the same actor on the next build. Removing the entry removes that actor. Actors you add by hand are preserved. Choose a fresh level name when starting a layout so it has its own map</p>
+<p>A level that uses the game's meshes needs something at those paths in your project to place. A <code>gameMesh</code> entry puts a 1 m box there. The box is outside your mod folder, so it is never shipped, and the game shows its own mesh:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gameMesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/BS_Assets/Art/Cocktail_Umbrella/SM_Cocktail_Umbrella_01&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>With <code>"source": "&lt;fbx&gt;"</code> the stand-in gets a shape of your choice. Paths of game meshes come from <a href="tutorial-game-files.html">Game files</a></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code></td>
+<td>The level path. A plain string is the same as <code>{map = "..."}</code></td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>Moves the whole level by <code>{x, y, z}</code>. Default <code>{0, 0, 0}</code>, the positions as placed</td>
+</tr>
+<tr>
+<td><code>rotate</code></td>
+<td>Turns the whole level, <code>{pitch, yaw, roll}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-pickups">4. Pickups</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SnackbarMap&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpawnedItem&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CanteenCharcoal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">move</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">115162</span><span class="p">,</span><span class="w"> </span><span class="mi">121257</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2690</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SpawnedItem&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SlimeMold&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">near</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">112936</span><span class="p">,</span><span class="w"> </span><span class="mi">120890</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3853</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="nv">remove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Each <code>level</code> entry first selects actors, then says what to do with them:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class</code></td>
+<td><code>StaticMeshActor</code> for map pieces, <code>SpawnedItem</code> for items lying in the world, or the class path of a Blueprint</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>Pickups holding this item</td>
+</tr>
+<tr>
+<td><code>mesh</code></td>
+<td>Actors showing this static mesh</td>
+</tr>
+<tr>
+<td><code>near</code>, <code>radius</code></td>
+<td>Actors within <code>radius</code> centimetres of a position</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>One actor by its name</td>
+</tr>
+<tr>
+<td><code>move</code>, <code>rotate</code>, <code>remove</code>, <code>set</code></td>
+<td>What to do, see <a href="manifest.html#level">level</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>item</code> alone selects every placed pickup of that item. Use it alone only for unique items, such as an optical disk. For common items add <code>near</code></p>
+<h3 id="how-a-pickup-moves">How a pickup moves</h3>
+<p>Far from the player the game keeps pickups only as data, which the framework cannot move. So a moved pickup works like this:</p>
+<ul>
+<li>The original is hidden within a few seconds after the game shows it</li>
+<li>A copy with the same count is placed at <code>move</code> a few seconds after the world loads, once per saved world, and only while the original is still in the world. A pickup the player already took is not placed again</li>
+<li>The game saves the copy like any item on the ground</li>
+</ul>
+<h2 id="saves">Saves</h2>
+<ul>
+<li>Removed foliage is saved with the world, like grass a player cut. It stays gone without the mod. Map pieces and the level of the mod are applied again after each load. Objects with their own state, such as mushrooms or pickups, go in <code>world</code> with <code>actor</code> instead (<a href="tutorial-world.html#game-objects">World item placement</a>). The game saves them</li>
+<li>The game may save a removed pickup as gone. Turning the mod off later does not bring it back, and a moved pickup stays at its new place</li>
+<li>Back up a world before trying a pickup mod on it</li>
+</ul>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Visit the edited Snackbar area. Find the moved pickups and objects placed by the mod's level</p>
+<p>Next: <a href="publishing.html">Publish a mod</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#map-changes">Map changes</a><ul>
+<li><a href="#1-find-the-objects">1. Find the objects</a></li>
+<li><a href="#2-map-pieces-and-foliage">2. Map pieces and foliage</a></li>
+<li><a href="#3-new-objects-a-level-of-the-mod">3. New objects: a level of the mod</a><ul>
+<li><a href="#placing-meshes-in-the-game">Placing meshes in the game</a></li>
+<li><a href="#capturing-a-landscape-heightmap">Capturing a landscape heightmap</a></li>
+<li><a href="#raising-or-lowering-the-heightmap">Raising or lowering the heightmap</a></li>
+<li><a href="#cutting-a-cave">Cutting a cave</a></li>
+<li><a href="#using-the-edited-terrain-in-a-mod">Using the edited terrain in a mod</a></li>
+<li><a href="#placing-meshes-from-coordinates">Placing meshes from coordinates</a></li>
+</ul>
+</li>
+<li><a href="#4-pickups">4. Pickups</a><ul>
+<li><a href="#how-a-pickup-moves">How a pickup moves</a></li>
+</ul>
+</li>
+<li><a href="#saves">Saves</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

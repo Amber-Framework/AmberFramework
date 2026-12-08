@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native building fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html" aria-current="page">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-building-fields">Native building fields</h1>
+<p>Use these assignments in a <code>buildings</code> entry's <code>fields</code>, in <code>rows.fields</code>, or in <code>patches.set</code> targeting <code>BuildingsTable</code></p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;BuildingsTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Workbench&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">CozinessContribution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">bShowCozinessInfoInUI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>For a new building's model, components and placement class, see <a href="models.html#building-entry">Building entries</a> and <a href="tutorial-walls.html">Building parts</a></p>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalizedDisplayName</code></td>
+<td><code>FLocString</code></td>
+<td>Name shown for one item</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>LocalizedWildcardDisplayName</code></td>
+<td><code>FLocString</code></td>
+<td>Alternative name used by wildcard text</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>SearchableKeywords</code></td>
+<td><code>TArray&lt;FLocString&gt;</code></td>
+<td>Additional localized search terms</td>
+<td><code>{array = {{text = "example.text"}}}</code></td>
+</tr>
+<tr>
+<td><code>LocalizedDescription</code></td>
+<td><code>FLocString</code></td>
+<td>Description shown in item details</td>
+<td><code>{text = "example.description"}</code></td>
+</tr>
+<tr>
+<td><code>IconSoft</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>UI icon asset</td>
+<td><code>"/Engine/EditorResources/S_Trigger.S_Trigger"</code></td>
+</tr>
+<tr>
+<td><code>ModIconSoft</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>Mod icon used with this row</td>
+<td><code>"/Game/UI/Images/System/T_UI_PetAphid.T_UI_PetAphid"</code></td>
+</tr>
+<tr>
+<td><code>HudIcon</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>Icon used for this row in the HUD</td>
+<td><code>"/Game/UI/Images/System/RaceMarkers/Materials/MI_UI_MM_Race_Start_Marker.MI_UI_MM_Race_Start_Marker"</code></td>
+</tr>
+<tr>
+<td><code>Heat</code></td>
+<td><code>int32</code></td>
+<td>Building contribution to base heat</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>bBaseBuilding</code></td>
+<td><code>bool</code></td>
+<td>Marks the row as a base-building piece</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>WaveDamageScore</code></td>
+<td><code>float</code></td>
+<td>Score assigned to damage against this building during a wave</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData</code></td>
+<td><code>FPlacementData</code></td>
+<td>Actor variants, placement restrictions and Playgrounds settings</td>
+<td><a href="#example-placementdata">Example</a></td>
+</tr>
+<tr>
+<td><code>GridPlacementData</code></td>
+<td><code>FGridPlacementData</code></td>
+<td>Diagonal variants and repeated grid-placement settings</td>
+<td><a href="#example-gridplacementdata">Example</a></td>
+</tr>
+<tr>
+<td><code>bShowHealthInfoInUI</code></td>
+<td><code>bool</code></td>
+<td>Shows the building's health information in UI</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bShowCozinessInfoInUI</code></td>
+<td><code>bool</code></td>
+<td>Shows the building's coziness information in UI</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>CozinessContribution</code></td>
+<td><code>int32</code></td>
+<td>Base contribution to nearby coziness</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>CozinessAdditionalContribution</code></td>
+<td><code>float</code></td>
+<td>Additional contribution used by the coziness calculation</td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>bCozinessStructural</code></td>
+<td><code>bool</code></td>
+<td>Treats the piece as structural in coziness calculations</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ModelViewerMeshOverride</code></td>
+<td><code>TSoftObjectPtr&lt;UStaticMesh&gt;</code></td>
+<td>Static mesh used by the building's model viewer</td>
+<td><code>"/Game/Art/Effects/Fog/Cube.Cube"</code></td>
+</tr>
+<tr>
+<td><code>ModelViewerMaterialsOverride</code></td>
+<td><code>TArray&lt;TSoftObjectPtr&lt;UMaterialInterface&gt;&gt;</code></td>
+<td>Replacement materials for the model-viewer mesh</td>
+<td><code>{array = {"/Game/Blueprints/UGC/Materials/MI_Racing_01.MI_Racing_01"}}</code></td>
+</tr>
+<tr>
+<td><code>InspectModelOverrideSoft</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class used for the inspect model</td>
+<td><code>"/Game/Blueprints/Items/Buildings/BP_LogStorage_Inspect.BP_LogStorage_Inspect_C"</code></td>
+</tr>
+<tr>
+<td><code>bModelViewerAddOverheadSpotlight</code></td>
+<td><code>bool</code></td>
+<td>Adds overhead lighting in the model viewer</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ModelViewerYRotation</code></td>
+<td><code>float</code></td>
+<td>Model-viewer rotation around Y, in degrees</td>
+<td><code>30.0</code></td>
+</tr>
+<tr>
+<td><code>bModelViewerAutoRotate</code></td>
+<td><code>bool</code></td>
+<td>Rotates the model automatically in the viewer</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bCanCollapse</code></td>
+<td><code>bool</code></td>
+<td>Allows the building to collapse through the native support system</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PivotUpdateHistory</code></td>
+<td><code>TArray&lt;FBuildingPivotUpdate&gt;</code> (<a href="native-values.html#fbuildingpivotupdate">members</a>)</td>
+<td>Versioned pivot changes used when updating saved buildings</td>
+<td><a href="#example-pivotupdatehistory">Example</a></td>
+</tr>
+<tr>
+<td><code>PlacementType</code></td>
+<td><code>uint8</code></td>
+<td>Native placement-mode value, chosen from a compatible building template</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>DevDisplayName</code></td>
+<td><code>FString</code></td>
+<td>Development display name stored in the row</td>
+<td><code>"Example row"</code></td>
+</tr>
+<tr>
+<td><code>DevDescription</code></td>
+<td><code>FString</code></td>
+<td>Development description stored in the row</td>
+<td><code>"Example row"</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-placementdata"></a></p>
+<h3 id="example-placementdata">Example: PlacementData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PlacementData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bHasUGCInteractions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MonthToUnlockForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">UGCSubcategoryTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SubcategoryOrderPriority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bRequiresFoundersPackForUGC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">Actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorFlipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorWall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorCeiling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorWallVisualRotator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">Pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Yaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bUseAlternateSlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AlternateSlotType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Cell&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">EmbedMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPlaceAtPlayerRotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitExtraRotationAxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitRescaling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bNoYaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RandomRotateIncrement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">RotationOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">BuoyantPlacement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">TerrainConform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">enum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MatchTerrain&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">MaxSlope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverridePlacementDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">PlacementOriginOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">AttachedPlacementOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bDoOverrideAllowedWallNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">OverrideAllowedWallNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(LowerBound=(Type=Open,Value=0.0),UpperBound=(Type=Open,Value=0.0))&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">DefaultScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">SubsequentBuilding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;()&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-gridplacementdata"></a></p>
+<h3 id="example-gridplacementdata">Example: GridPlacementData</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">GridPlacementData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorDiagonal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">ActorDiagonalFlipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bOverrideZoopAxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitZoopX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitZoopY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bPermitZoopZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">bZoopAlternateRotationZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><a id="example-pivotupdatehistory"></a></p>
+<h3 id="example-pivotupdatehistory">Example: PivotUpdateHistory</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">PivotUpdateHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">BuildingVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">BuildingClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">PivotChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Translation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">10.000019</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">53.87127</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Scale3D</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="placementdata-members">PlacementData members</h2>
+<p>The field path includes <code>PlacementData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;PlacementData.bPermitForUGC&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PlacementData.bPermitForUGC</code></td>
+<td><code>bool</code></td>
+<td>Makes the item available to Playgrounds placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bHasUGCInteractions</code></td>
+<td><code>bool</code></td>
+<td>Marks the placed actor as having Playgrounds interactions</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.MonthToUnlockForUGC</code></td>
+<td><code>EPlacementDataMonthUnlock</code> (<a href="native-values.html#eplacementdatamonthunlock">values</a>)</td>
+<td>Native month-based Playgrounds unlock setting</td>
+<td><code>{enum = "None"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.UGCSubcategoryTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Category tag used by the Playgrounds catalog</td>
+<td><code>{tag = "Category.ActorPlacement.Buildings.Floors"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SubcategoryOrderPriority</code></td>
+<td><code>int32</code></td>
+<td>Catalog priority within that category, lowest first</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bRequiresFoundersPackForUGC</code></td>
+<td><code>bool</code></td>
+<td>Requires the Founders Pack for Playgrounds availability</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.Actor</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class used for ordinary placement</td>
+<td><code>"/Game/_Dev/Items/Buildings/BP_AntNest.BP_AntNest_C"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorFlipped</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the flipped placement variant</td>
+<td><code>"/Game/Blueprints/Items/Buildings/BaseBuilding/BP_RoofCorner.BP_RoofCorner_C"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorWall</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the wall placement variant</td>
+<td><code>"/Game/Blueprints/Items/Buildings/BP_Sign.BP_Sign_C"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorCeiling</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for the ceiling placement variant</td>
+<td><code>"/Game/Blueprints/Items/Buildings/BP_LabLightLED.BP_LabLightLED_C"</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.ActorWallVisualRotator</code></td>
+<td><code>FRotator</code></td>
+<td>Visual rotation of the wall placement variant</td>
+<td><code>{struct = {Pitch = 90.0, Yaw = 0.0, Roll = 0.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SlotType</code></td>
+<td><code>EBuildingSlotType</code> (<a href="native-values.html#ebuildingslottype">values</a>)</td>
+<td>Native placement slot type</td>
+<td><code>{enum = "Wall"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bUseAlternateSlotType</code></td>
+<td><code>bool</code></td>
+<td>Uses the alternate placement slot type</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.AlternateSlotType</code></td>
+<td><code>EBuildingSlotType</code> (<a href="native-values.html#ebuildingslottype">values</a>)</td>
+<td>Alternate placement slot type</td>
+<td><code>{enum = "Cell"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.EmbedMode</code></td>
+<td><code>EBuildingGroundEmbedMode</code> (<a href="native-values.html#ebuildinggroundembedmode">values</a>)</td>
+<td>Native ground-embedding mode</td>
+<td><code>{enum = "Permitted"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPlaceAtPlayerRotation</code></td>
+<td><code>bool</code></td>
+<td>Uses the player's rotation for placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPermitExtraRotationAxes</code></td>
+<td><code>bool</code></td>
+<td>Allows extra rotation axes during placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bPermitRescaling</code></td>
+<td><code>bool</code></td>
+<td>Allows resizing during placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bNoYaw</code></td>
+<td><code>bool</code></td>
+<td>Suppresses yaw rotation during placement</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.RandomRotateIncrement</code></td>
+<td><code>float</code></td>
+<td>Step size for random placement rotation</td>
+<td><code>90.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.RotationOffset</code></td>
+<td><code>float</code></td>
+<td>Additional placement rotation</td>
+<td><code>180.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.BuoyantPlacement</code></td>
+<td><code>EBuildingBuoyantPlacementMode</code> (<a href="native-values.html#ebuildingbuoyantplacementmode">values</a>)</td>
+<td>Native buoyant-placement mode</td>
+<td><code>{enum = "Any"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.TerrainConform</code></td>
+<td><code>EBuildingTerrainConformMode</code> (<a href="native-values.html#ebuildingterrainconformmode">values</a>)</td>
+<td>How the placement conforms to terrain</td>
+<td><code>{enum = "AlwaysLevel"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.MaxSlope</code></td>
+<td><code>float</code></td>
+<td>Maximum placement slope</td>
+<td><code>20.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.OverridePlacementDistance</code></td>
+<td><code>float</code></td>
+<td>Override distance used by placement</td>
+<td><code>800.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.PlacementOriginOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset of the placement origin</td>
+<td><code>{struct = {X = 0.0, Y = 0.0, Z = -113.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.AttachedPlacementOffset</code></td>
+<td><code>FVector</code></td>
+<td>Offset used for attached placement</td>
+<td><code>{struct = {X = 0.0, Y = 0.0, Z = 70.0}}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.bDoOverrideAllowedWallNormal</code></td>
+<td><code>bool</code></td>
+<td>Enables the custom allowed-wall-normal range</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.OverrideAllowedWallNormal</code></td>
+<td><code>FFloatRange</code></td>
+<td>Allowed range for wall-normal placement</td>
+<td><code>{unreal = "(LowerBound=(Type=Open,Value=0.0),UpperBound=(Type=Open,Value=0.0))"}</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.DefaultScale</code></td>
+<td><code>float</code></td>
+<td>Initial scale of the placed actor</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>PlacementData.SubsequentBuilding</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td>Building row used for subsequent placement</td>
+<td><a href="#example-placementdata-subsequentbuilding">Example</a></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-placementdata-subsequentbuilding"></a></p>
+<h3 id="example-placementdatasubsequentbuilding">Example: PlacementData.SubsequentBuilding</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;PlacementData.SubsequentBuilding&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/BuildingTables/Table_Buildings_UGC.Table_Buildings_UGC&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;UGCRaceWaypointGate&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<h2 id="gridplacementdata-members">GridPlacementData members</h2>
+<p>The field path includes <code>GridPlacementData.</code>, for example:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GridPlacementData.ActorDiagonal&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Buildings/BP_Ladder45.BP_Ladder45_C&quot;</span><span class="p">,</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GridPlacementData.ActorDiagonal</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for diagonal grid placement</td>
+<td><code>"/Game/Blueprints/Items/Buildings/BP_Ladder45.BP_Ladder45_C"</code></td>
+</tr>
+<tr>
+<td><code>GridPlacementData.ActorDiagonalFlipped</code></td>
+<td><code>TSoftClassPtr&lt;AActor&gt;</code></td>
+<td>Actor class for flipped diagonal grid placement</td>
+<td><a href="#example-gridplacementdata-actordiagonalflipped">Example</a></td>
+</tr>
+<tr>
+<td><code>GridPlacementData.bOverrideZoopAxes</code></td>
+<td><code>bool</code></td>
+<td>Uses this row's repeated-placement axis settings</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>GridPlacementData.bPermitZoopX</code></td>
+<td><code>bool</code></td>
+<td>Allows repeated placement along the X axis</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>GridPlacementData.bPermitZoopY</code></td>
+<td><code>bool</code></td>
+<td>Allows repeated placement along the Y axis</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>GridPlacementData.bPermitZoopZ</code></td>
+<td><code>bool</code></td>
+<td>Allows repeated placement along the Z axis</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>GridPlacementData.bZoopAlternateRotationZ</code></td>
+<td><code>bool</code></td>
+<td>Alternates rotation while repeating along Z</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-gridplacementdata-actordiagonalflipped"></a></p>
+<h3 id="example-gridplacementdataactordiagonalflipped">Example: GridPlacementData.ActorDiagonalFlipped</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span><span class="s2">&quot;GridPlacementData.ActorDiagonalFlipped&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Items/Buildings/BaseBuilding/BP_Awning_Crow_45_Inverted.BP_Awning_Crow_45_Inverted_C&quot;</span><span class="p">,</span></span>
+</code></pre></div></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-recipe-fields.html">Native recipe fields</a></div><div><span>Next</span><a href="native-creature-fields.html">Native creature-row fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-building-fields">Native building fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-placementdata">Example: PlacementData</a></li>
+<li><a href="#example-gridplacementdata">Example: GridPlacementData</a></li>
+<li><a href="#example-pivotupdatehistory">Example: PivotUpdateHistory</a></li>
+</ul>
+</li>
+<li><a href="#placementdata-members">PlacementData members</a><ul>
+<li><a href="#example-placementdatasubsequentbuilding">Example: PlacementData.SubsequentBuilding</a></li>
+</ul>
+</li>
+<li><a href="#gridplacementdata-members">GridPlacementData members</a><ul>
+<li><a href="#example-gridplacementdataactordiagonalflipped">Example: GridPlacementData.ActorDiagonalFlipped</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

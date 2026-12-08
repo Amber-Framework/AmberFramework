@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal dialogs | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details open><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html" aria-current="page">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Quests and conversations</p><article><h1 id="terminal-dialogs">Terminal dialogs</h1>
+<p>Finished project: <code>ModSource/RadioDialog</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>A terminal conversation opens the game's dialog window: a speaker says lines and the player picks answers. Lines that play as subtitles in the world, without a window, are in <a href="tutorial-lines.html">Character conversations</a></p>
+<p>The example <code>ModSource/RadioDialog</code> puts a talking terminal by the Snackbar. Its speaker, Amber Radio, has its own plate behind the name and its own picture on the screen, says a line and offers its answers:</p>
+<p><a class="image-link" href="assets/images/dialog-terminal-call.jpg" target="_blank" rel="noopener" aria-label="Open Talking to the Radio Dialog terminal"><img alt="Talking to the Radio Dialog terminal" src="assets/images/dialog-terminal-call.jpg" /></a></p>
+<p>Between calls the terminal shows the mod's idle picture instead of the game's dark screen:</p>
+<p><a class="image-link" href="assets/images/dialog-terminal-idle.jpg" target="_blank" rel="noopener" aria-label="Open The Radio Dialog terminal between calls"><img alt="The Radio Dialog terminal between calls" src="assets/images/dialog-terminal-idle.jpg" /></a></p>
+<p>You need Unreal Engine with the authoring project and its conversation classes (<a href="authoring.html">Authoring setup</a>), because a conversation is an asset of the game's own type</p>
+<h2 id="1-write-the-conversation">1. Write the conversation</h2>
+<p><code>dialogs/hello.json</code> in the mod folder:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;speaker&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dialog.radio&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;greet&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;nodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;greet&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dialog.greet&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ask&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;bye&quot;</span><span class="p">]},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;ask&quot;</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dialog.ask&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;next&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;info&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;info&quot;</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dialog.info&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;bye&quot;</span><span class="p">]},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;bye&quot;</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dialog.bye&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>speaker</code></td>
+<td>Who says the lines: a game speaker by name (<code>Sloane</code>, <code>Player</code>, <code>Hoops</code>, <code>Max</code>, <code>Pete</code>, <code>Willow</code>, <code>Tully</code>, <code>BURG.L</code>, <code>Subject V</code>, <code>Archives</code>) or id, or <code>{"name": "&lt;text key&gt;"}</code> for a speaker of the mod. <code>Player</code> is the teen the player plays. A line can have its own <code>speaker</code></td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>The node the conversation begins with, or a list of nodes with <code>when</code>: the conversation begins with the one whose condition holds</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td>Each node is a line of the speaker (<code>say</code>) or an answer of the player (<code>answer</code>)</td>
+</tr>
+<tr>
+<td><code>say</code>, <code>answer</code></td>
+<td>A text key of the mod's text files</td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>The answers offered after a line</td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>The line that follows an answer or a line, or a list of lines with <code>when</code>. A node without <code>answers</code> and <code>next</code> ends the conversation</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Optional. <code>{"radioQuest": 1}</code>: sets world variables of the mod when the line or answer plays, see <a href="tutorial-quests.html#3-set-the-variables">Quests</a></td>
+</tr>
+<tr>
+<td><code>topic</code></td>
+<td>Optional. A text key: the answer that opens this conversation from Sloane's questions, see <a href="#5-a-question-for-sloane">step 5</a></td>
+</tr>
+<tr>
+<td><code>call</code></td>
+<td>Optional. A world variable of the mod: the conversation is a call that rings the game's terminals, see <a href="#7-a-call-from-sloane">step 7</a></td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>Optional. The line or answer is there only while the condition holds, see <a href="#6-answers-by-condition-and-scripts-on-nodes">step 6</a></td>
+</tr>
+</tbody>
+</table>
+<p>The file name, <code>hello</code>, is the conversation's name in scripts</p>
+<h2 id="2-write-the-text">2. Write the text</h2>
+<p><code>text/enus.json</code>, next to the mod's other text:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;dialog.radio&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Amber Radio&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;dialog.greet&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hello! This line comes from a mod.&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;dialog.ask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;What can you do?&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;dialog.info&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;I can talk, and you can answer.&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;dialog.bye&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Goodbye.&quot;</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Other languages work as in <a href="tutorial-localization.html">Text and translations</a></p>
+<h2 id="3-start-it-from-a-script">3. Start it from a script</h2>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onKey</span><span class="p">(</span><span class="s2">&quot;F7&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="nf">player</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">terminal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">terminal</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">at</span><span class="p">.</span><span class="py">X</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="p">.</span><span class="py">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="p">.</span><span class="py">Z</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="s2">&quot;dialog.radio&quot;</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">talk</span><span class="p">(</span><span class="nv">terminal</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api.conversation.terminal(name, at, rotate, speaker[, look[, saved]])</code></td>
+<td>The host places the game's talking terminal, and a joined player's game gives the host's terminal its look when it arrives. For that player the function returns <code>nil</code> until then, so use <code>look.ready = function(terminal)</code> for work on the terminal itself. It stands at <code>at = {x, y, z}</code>, turned by <code>rotate = {pitch, yaw, roll}</code>, set to the conversation. <code>speaker</code> is optional: the text key of the mod speaker's name as a plain string, or a game speaker's name or id. <code>look</code> gives the terminal its own pictures (<a href="#4-give-the-terminal-its-own-look">step 4</a>). Use <code>saved</code> to keep it in the world save (<a href="#9-save-the-terminal">step 9</a>). Players talk to it with the interact key. Returns the terminal</td>
+</tr>
+<tr>
+<td><code>api.conversation.talk(terminal)</code></td>
+<td>Opens the terminal's conversation for the player, as the interact key does</td>
+</tr>
+<tr>
+<td><code>api.conversation.attach(name, actor)</code></td>
+<td>Assigns a dialogue to an actor that already has a conversation interaction</td>
+</tr>
+<tr>
+<td><code>api.conversation.start(name[, actor[, player]])</code></td>
+<td>Starts the dialogue as subtitles. <code>player</code> defaults to the local player pawn</td>
+</tr>
+<tr>
+<td><code>api.conversation.call(name)</code></td>
+<td>Rings the game's terminals. The next talk to a Ranger terminal plays the conversation, see <a href="#7-a-call-from-sloane">step 7</a></td>
+</tr>
+<tr>
+<td><code>api.conversation.calling(name)</code></td>
+<td>Whether the conversation's call still waits for an answer</td>
+</tr>
+<tr>
+<td><code>api.conversation.on(name, node, fn)</code></td>
+<td>Calls <code>fn(player)</code> on the host when the conversation reaches the node: its line plays or the player picks that answer. <code>node</code> is the node's name in the dialog file</td>
+</tr>
+<tr>
+<td><code>api.conversation.id(name)</code></td>
+<td>The conversation's id, for the game's own conversation functions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-give-the-terminal-its-own-look">4. Give the terminal its own look</h2>
+<p>Three pictures, each optional, are textures of the mod:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Where it shows</th>
+<th>Texture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate</code></td>
+<td>Behind the speaker's name in the dialog window, on every line of that speaker</td>
+<td>1024 x 128, white on transparent: the window tints it. The game's plate has the speaker's icon in a circle on the left (0 to 146 px) and the name bar from 120 to 780 px. Draw the icon dark, cut into the white</td>
+</tr>
+<tr>
+<td><code>screen</code></td>
+<td>On the terminal's screen during a call</td>
+<td>A picture, or a sheet of frames played as an animation: <code>{"Textures/T_Screen", frames = {columns, rows}, speed = 1}</code>. The game's own is 512 x 512 with 2 x 2 frames</td>
+</tr>
+<tr>
+<td><code>idle</code></td>
+<td>On the screen between calls. The game's terminal is dark then</td>
+<td>A picture, or a sheet as for <code>screen</code></td>
+</tr>
+</tbody>
+</table>
+<p>The screen shows about the middle three quarters of a picture's height, so keep text and important parts between 15% and 85% from the top</p>
+<p>List the textures in <code>SourceArt/assets.json</code>, the plate as an <code>icon</code> and the screen pictures as <code>color</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;destination&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;icon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/T_Plate.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_Plate&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;color&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/T_Screen.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_Screen&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texture&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;color&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/T_Idle.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T_Idle&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Then pass them when placing the terminal. A path that does not start with <code>/</code> is inside the mod's folder:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">terminal</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="s2">&quot;dialog.radio&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">plate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Textures/T_Plate&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">screen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Textures/T_Screen&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">frames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">idle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Textures/T_Idle&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">})</span></span>
+</code></pre></div>
+<p>A plate needs a speaker of the mod: the game's own speakers keep their plates</p>
+<h2 id="5-a-question-for-sloane">5. A question for Sloane</h2>
+<p>A conversation with a <code>topic</code> joins Sloane's questions on the game's Ranger terminals. It appears before the exit choice in her three main story conversations and before <strong>Nevermind</strong> when she asks <strong>How are things going?</strong>. Picking it opens the mod's dialogue in the same window. Radio Dialog defines its topic in <code>dialogs/sloane.json</code></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;speaker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;319DE90A-463C49A7-BB63DB9C-BF82916D&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sloane.topic&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radio&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;nodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;radio&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sloane.radio&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;who&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;thanks&quot;</span><span class="p">]},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;who&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sloane.who&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;next&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mod&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;mod&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sloane.mod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;thanks&quot;</span><span class="p">]},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;thanks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sloane.thanks&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The speaker is Sloane, so the lines keep her window. <code>sloane.topic</code> is a text key like the others ("What is the radio terminal by the Snackbar?"). No script is needed: the packer puts the answer's text into Sloane's text tables, and the framework adds the answer to her conversations when a world loads. The game's own questions and answers stay as they are</p>
+<h2 id="6-answers-by-condition-and-scripts-on-nodes">6. Answers by condition, and scripts on nodes</h2>
+<p>An answer or a line with <code>when</code> is there only while a world variable of the mod matches. In <code>dialogs/radio.json</code> the radio offers "How do I make one?" only after "What is this?", whose line sets <code>radioAskedWhat</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;how&quot;</span><span class="p">:</span><span class="w">      </span><span class="p">{</span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radio.how&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;next&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;howInfo&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;when&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;variable&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radioAskedWhat&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equals&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+<span class="code-line"><span class="nt">&quot;whatInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radio.whatInfo&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;how&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;bye&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;set&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;radioAskedWhat&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span></span>
+</code></pre></div>
+<p><a class="image-link" href="assets/images/dialog-when-before.jpg" target="_blank" rel="noopener" aria-label="Open First visit: What is this? and Goodbye."><img alt="First visit: What is this? and Goodbye." src="assets/images/dialog-when-before.jpg" /></a></p>
+<p><a class="image-link" href="assets/images/dialog-when-after.jpg" target="_blank" rel="noopener" aria-label="Open After the first answer: How do I make one?"><img alt="After the first answer: How do I make one?" src="assets/images/dialog-when-after.jpg" /></a></p>
+<p>Conditions of the game work the same way:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Holds when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"variable": "radioAskedWhat", "equals": 1}</code></td>
+<td>A world variable of the mod has the value. Also <code>notEqual</code>, <code>above</code>, <code>below</code>, <code>atLeast</code>, <code>atMost</code></td>
+</tr>
+<tr>
+<td><code>{"teen": "Pete"}</code></td>
+<td>The player talking plays Pete. <code>Hoops</code>, <code>Max</code>, <code>Pete</code> or <code>Willow</code></td>
+</tr>
+<tr>
+<td><code>{"inParty": "Pete"}</code></td>
+<td>Someone in the game plays Pete</td>
+</tr>
+<tr>
+<td><code>{"alone": true}</code></td>
+<td>The player plays alone. <code>false</code> when others are in the game</td>
+</tr>
+</tbody>
+</table>
+<p><code>"not": true</code> turns a condition around. A list of conditions holds when all of them hold</p>
+<p>The radio greets each teen by name. <code>start</code> lists one greeting per teen, and the conversation begins with the one whose condition holds:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;helloMax&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;helloWillow&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;helloPete&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;helloHoops&quot;</span><span class="p">],</span></span>
+<span class="code-line"><span class="nt">&quot;nodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;helloMax&quot;</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radio.helloMax&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;when&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;teen&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Max&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;what&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;how&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;bye&quot;</span><span class="p">]},</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;helloWillow&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radio.helloWillow&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;when&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;teen&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Willow&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;what&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;how&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;bye&quot;</span><span class="p">]},</span></span>
+</code></pre></div>
+<p>Exactly one line of such a list should hold at any time. Every player plays one of the four teens, so the four greetings cover everyone</p>
+<p><a class="image-link" href="assets/images/dialog-teen.jpg" target="_blank" rel="noopener" aria-label="Open The radio greets Pete by name"><img alt="The radio greets Pete by name" src="assets/images/dialog-teen.jpg" /></a></p>
+<p>A script can act when a conversation reaches a node. <code>content/scripts/radio.lua</code> gives 50 Raw Science the first time a player says goodbye to the radio:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">on</span><span class="p">(</span><span class="s2">&quot;radio&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;bye&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">variables</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;radioGift&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="py">science</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="py">variables</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;radioGift&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span></span>
+<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
+</code></pre></div>
+<p>The function runs on the host when the line plays or the player picks the answer. A world variable keeps it from giving the gift again after loading</p>
+<h2 id="7-a-call-from-sloane">7. A call from Sloane</h2>
+<p>When the story of a mod needs the player to talk to Sloane, the mod can call, as the game does: the Ranger terminals ring, and talking to any of them plays the mod's conversation in Sloane's window</p>
+<p>The dialog file names a world variable of the mod in <code>call</code>. Radio Dialog has <code>dialogs/signal.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;speaker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sloane&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;call&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;radioCall&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;signal&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;nodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;signal&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;say&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;call.signal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ok&quot;</span><span class="p">]},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="w">     </span><span class="p">{</span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;call.ok&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>radioCall</code> goes into <code>variables.json</code> like the mod's other variables, with <code>0</code>. A script starts the call. Radio Dialog calls after its gift:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">call</span><span class="p">(</span><span class="s2">&quot;signal&quot;</span><span class="p">)</span></span>
+</code></pre></div>
+<p><a class="image-link" href="assets/images/dialog-call-ringing.jpg" target="_blank" rel="noopener" aria-label="Open A Ranger terminal ringing for the call"><img alt="A Ranger terminal ringing for the call" src="assets/images/dialog-call-ringing.jpg" /></a></p>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The call starts</td>
+<td>The variable becomes 1 (2 while a call of the game rings too) and the game's terminals ring</td>
+</tr>
+<tr>
+<td>A player talks to a Ranger terminal</td>
+<td>The call plays in Sloane's window instead of her usual conversation. The variable goes back to 0 and the ringing stops, unless another call still waits. The next talk is her usual conversation again</td>
+</tr>
+<tr>
+<td>The world is saved and loaded</td>
+<td>A call that was not answered rings again</td>
+</tr>
+</tbody>
+</table>
+<p><a class="image-link" href="assets/images/dialog-call.jpg" target="_blank" rel="noopener" aria-label="Open The call on the terminal"><img alt="The call on the terminal" src="assets/images/dialog-call.jpg" /></a></p>
+<p>Calls start on the host. On other players' games <code>call</code> returns <code>false</code> and does nothing. The call's conversation is a normal dialog of the mod: <code>when</code>, <code>set</code> and <code>api.conversation.on</code> work in it</p>
+<h2 id="8-use-an-actors-interaction">8. Use an actor's interaction</h2>
+<p>Assign the dialogue after the lab speaker or the actor with a native <code>ConversationComponent</code> is in the world</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">dialogue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">attach</span><span class="p">(</span><span class="s2">&quot;arrival&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">speaker</span><span class="p">)</span></span>
+</code></pre></div>
+<p>Lab speakers play lines as subtitles. For a dialogue with answers, assign it to a terminal or NPC that opens the conversation window. Call <code>dialogue.remove()</code> to restore the previous dialogue. World travel or removal of the actor releases the attachment</p>
+<p>For a scripted interaction, call <code>api.conversation.start("arrival", actor, player)</code> from the use callback. Pass the player pawn supplied to the callback</p>
+<h2 id="9-save-the-terminal">9. Save the terminal</h2>
+<p>Radio Dialog cooks its terminal as a <a href="create-a-mod.html#blueprint">Blueprint child</a> of <code>BP_CommArray_simple_C</code>. The asset entry in <code>SourceArt/assets.json</code> uses <code>/Script/Maine.InteractiveConversationSpeaker</code> as <code>nativeParent</code></p>
+<p>Pass the placement id and the mod's terminal class as the sixth argument. Call it from <code>api.onWorld</code> so the restored actor gets its dialogue and pictures</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">conversation</span><span class="p">.</span><span class="nf">terminal</span><span class="p">(</span><span class="s2">&quot;radio&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114200</span><span class="p">,</span><span class="w"> </span><span class="mi">121100</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2809</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="s2">&quot;radio.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">look</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SnackbarRadio&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Terminals/BP_RadioTerminal.BP_RadioTerminal_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">})</span></span>
+</code></pre></div>
+<p>Use a separate id for each terminal. Keep its id and class path stable across updates. The save keeps the terminal's position and rotation, so <code>at</code> and <code>rotate</code> are used when placing it for the first time</p>
+<p>Grounded 2 skips the saved terminal when the mod that supplies its class is absent</p>
+<h2 id="what-to-know">What to know</h2>
+<ul>
+<li>Without a <code>screen</code> the call shows Sloane's portrait. A speaker of the mod shows its own name on every line, however the conversation starts</li>
+<li>The window has its own look for a few of the game's speakers, such as the Archive Distributor (<code>31A4F1CC-B2DE43B3-9639FEFE-2FFFF42B</code>)</li>
+<li>The conversation runs on the player's own game. In <a href="multiplayer.html">Multiplayer</a> every player needs the mod</li>
+</ul>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Talk to the radio near the Snackbar and choose its answers. Say goodbye, then answer the ringing Ranger terminal to hear the follow-up call</p>
+<p>Next: <a href="tutorial-lines.html">Character conversations</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#terminal-dialogs">Terminal dialogs</a><ul>
+<li><a href="#1-write-the-conversation">1. Write the conversation</a></li>
+<li><a href="#2-write-the-text">2. Write the text</a></li>
+<li><a href="#3-start-it-from-a-script">3. Start it from a script</a></li>
+<li><a href="#4-give-the-terminal-its-own-look">4. Give the terminal its own look</a></li>
+<li><a href="#5-a-question-for-sloane">5. A question for Sloane</a></li>
+<li><a href="#6-answers-by-condition-and-scripts-on-nodes">6. Answers by condition, and scripts on nodes</a></li>
+<li><a href="#7-a-call-from-sloane">7. A call from Sloane</a></li>
+<li><a href="#8-use-an-actors-interaction">8. Use an actor's interaction</a></li>
+<li><a href="#9-save-the-terminal">9. Save the terminal</a></li>
+<li><a href="#what-to-know">What to know</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

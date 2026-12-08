@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First setup | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html" aria-current="page">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Play topics"><details open><summary>Playing with mods</summary><ul><li><a href="players.html">Playing with mods</a></li><li><a href="play-setup.html" aria-current="page">First setup</a></li><li><a href="play-manager.html">Mod manager</a></li><li><a href="play-in-game.html">Mods screen in the game</a></li><li><a href="play-together.html">Playing together</a></li><li><a href="play-removing.html">Removing mods</a></li></ul></details></nav></details><main><p class="section-name">Playing with mods</p><article><h1 id="first-setup">First setup</h1>
+<p>Everything a player needs comes in one archive, <code>Grounded2-Mods-Player.zip</code>:</p>
+<table>
+<thead>
+<tr>
+<th>In the archive</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Grounded2ModManager-Setup.exe</code></td>
+<td>Installs the mod manager and its shortcuts</td>
+</tr>
+<tr>
+<td><code>Example mods.zip</code></td>
+<td>The example mods, if you want to try them</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Close the game and run <code>Grounded2ModManager-Setup.exe</code></li>
+<li>Open <strong>Grounded 2 Mod Manager</strong> from the Start menu or its desktop shortcut. It finds the game by itself</li>
+<li>On its first start the mod manager adds UE4SS, the tool the framework runs on, to the game folder, and installs Amber Framework and the in-game Mods screen. A message lists what it added</li>
+<li>To try the example mods, drag <code>Example mods.zip</code> onto the mod manager window</li>
+</ol>
+<p>If the game already has UE4SS, the mod manager leaves it as it is. The framework is built for the UE4SS that comes with the mod manager. With another version, the mod manager does not install the framework and says why</p>
+<p>Run a newer installer to update the manager. Close the manager and finish any game session before updating</p>
+<p>Remove <strong>Grounded 2 Mod Manager</strong> through Windows <strong>Settings &gt; Apps</strong>. Updates and removal keep your settings, profiles and installed mods</p>
+<p>To remove the game's mod loader too, delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from <code>Augusta\Binaries\Win64</code> in the game folder</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="players.html">Playing with mods</a></div><div><span>Next</span><a href="play-manager.html">Mod manager</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#first-setup">First setup</a></li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

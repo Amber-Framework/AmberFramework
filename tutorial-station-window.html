@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authored station windows | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details open><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html" aria-current="page">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Buildings and stations</p><article><h1 id="authored-station-windows">Authored station windows</h1>
+<p>Finished project: <code>ModSource/Tutorials/CustomStation</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>Custom Station Window adds a Lighting Station with four light presets, a brightness slider and a power switch. Its window uses the game's Ominent background, buttons, color swatches and slider. The layout and control events are editable Widget Blueprint assets</p>
+<p><a class="image-link" href="assets/images/station-window.png" target="_blank" rel="noopener" aria-label="Open The authored Lighting Station window"><img alt="The authored Lighting Station window" src="assets/images/station-window.png" /></a></p>
+<h2 id="1-the-window">1. The window</h2>
+<p>Create a Widget Blueprint with <strong>Interaction Widget</strong> as its parent. The example is <code>UI/WBP_Station</code></p>
+<p>An Interaction Widget belongs to the building that opened it. <strong>Get Interactable Actor</strong> returns that building, and <strong>Handle Initialize</strong> receives it when the native interaction opens the window. Use that actor to read or change the selected station</p>
+<p>Open <code>WBP_Station</code> in the Widget Blueprint Editor. The title Text Block is named <code>HeaderText</code>, which lets the framework's <code>title</code> option find it. The Designer contains these game widgets:</p>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Game asset</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NativeBackground</code></td>
+<td><code>UI/UI_PopupBG_Station</code></td>
+<td>Full-screen station frame</td>
+</tr>
+<tr>
+<td><code>Warm</code>, <code>Daylight</code>, <code>Cool</code>, <code>Firefly</code></td>
+<td><code>UI/Buttons/UI_NormalButton</code></td>
+<td>Light presets</td>
+</tr>
+<tr>
+<td><code>SwatchWarm</code>, <code>SwatchDaylight</code>, <code>SwatchCool</code>, <code>SwatchFirefly</code></td>
+<td><code>UI/Buttons/UI_ColorSwatchButton</code></td>
+<td>Preset colors</td>
+</tr>
+<tr>
+<td><code>Brightness</code></td>
+<td><code>UI/Options/UI_LabeledSlider</code></td>
+<td>Light intensity</td>
+</tr>
+<tr>
+<td><code>Power</code></td>
+<td><code>UI/Buttons/UI_NormalButton</code></td>
+<td>Power</td>
+</tr>
+<tr>
+<td><code>Close</code></td>
+<td><code>UI/Buttons/UI_BottomButton</code></td>
+<td>Closing and Cancel shortcut</td>
+</tr>
+</tbody>
+</table>
+<p>Asset paths in this table start at <code>/Game/</code>. In the Graph, each preset follows this chain:</p>
+<ol>
+<li><strong>On Normal Button Clicked</strong></li>
+<li><strong>Get Interactable Actor</strong></li>
+<li><strong>Find Component by Tag</strong>, with <strong>Point Light Component</strong> selected and tag <code>StationLight</code></li>
+<li><strong>Cast to Point Light Component</strong></li>
+<li><strong>Set Light Color</strong>, with the button's color</li>
+<li><strong>Refresh Lighting</strong>, which updates the displayed state through the script</li>
+</ol>
+<p>The slider's <strong>On Value Changed Event</strong> multiplies its value by <code>25000</code> and calls <strong>Set Intensity</strong> on the same light. Power calls <strong>Toggle Visibility</strong>. Both then call <strong>Refresh Lighting</strong></p>
+<p>The Close button calls <strong>Close Window</strong>, inherited from <strong>Window Widget</strong>. Its <strong>Input Name</strong> is <code>UICancel</code>, which supplies the key hint. The <strong>Handle Key Event Chord</strong> override uses <strong>Does Chord Match Action Mapping</strong> with <code>UICancel</code> to recognize the player's Cancel binding. A match calls <strong>Close Window</strong> and returns <code>true</code> to mark the input handled</p>
+<p>The game owns window opening, input mode, cursor and closing. The window's Class Defaults expose those settings, including <strong>Input Mode</strong>, <strong>Hides HUD</strong> and <strong>Cache on Close</strong></p>
+<h2 id="2-the-station">2. The station</h2>
+<p>Open <code>Buildings/BP_Station</code>, a child of the game's workbench Blueprint. Its <strong>Station Light</strong> component is a movable Point Light with the component tag <code>StationLight</code></p>
+<p>Select <strong>Widget Interaction Component</strong>. Its <strong>Widget Class</strong> points to <code>WBP_Station</code>. A use interaction opens that class and passes the building to it. Each station instance supplies its own target actor</p>
+<p>The building's <strong>Building Data</strong> row is <code>CustomStation_Station</code>. The declaration in <code>content/station.lua</code> creates that row:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">buildings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Station&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Workbench&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;station.name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;station.description&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{[</span><span class="s2">&quot;PlacementData.Actor&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/CustomStation/Buildings/BP_Station.BP_Station_C&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div>
+<p><code>template</code> copies the workbench's building values. <code>PlacementData.Actor</code> selects the authored class placed in the world. See <a href="manifest.html#buildings">Buildings</a> for the remaining declaration keys</p>
+<h2 id="3-source-assets">3. Source assets</h2>
+<p>Both Blueprints are supplied under <code>Unreal/Content/Mods/CustomStation</code>. The asset list preserves them during cooking:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;asset&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;UI&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;WBP_Station&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;asset&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Buildings&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BP_Station&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>The <code>gameAsset</code> entries provide authoring stand-ins for the native workbench, controls, background and fonts. The game supplies those assets when the mod loads. See <a href="models.html#asset-entry-fields">Asset entries</a></p>
+<p>For script-built windows and controls, see <a href="tutorial-panels.html">Inventory panels</a>. For extra buttons in an existing building window, see <a href="tutorial-window-button.html">Building window buttons</a></p>
+<h2 id="4-lua-callbacks">4. Lua callbacks</h2>
+<p><code>api.onWindow</code> receives authored Interaction Widget windows after their building target has been initialized. <code>window.find</code> returns a named widget from the layout. The example fills labels from <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">onWindow</span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CustomStation_Station&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;window.title&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">onOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">window</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">        </span><span class="nv">window</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span><span class="s2">&quot;Description&quot;</span><span class="p">):</span><span class="nf">SetText</span><span class="p">(</span><span class="nf">FText</span><span class="p">(</span><span class="nv">api</span><span class="p">.</span><span class="nf">text</span><span class="p">(</span><span class="s2">&quot;window.description&quot;</span><span class="p">)))</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">,</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>building</code> selects the building row. <code>onOpen</code> receives the initialized window and its <code>window.building</code> handle. <code>onClose</code> receives the building handle when the native window closes. See <a href="scripting.html#buttons-in-building-windows">Building windows</a> for the callback fields</p>
+<p>The script also reads the target light to set the slider, power text and current-preset label. The active preset's text is highlighted. Its <code>RegisterHook</code> on <strong>Refresh Lighting</strong> repeats that update after a Blueprint control changes the light</p>
+<p>For initial keyboard focus, the script calls <strong>Set User Focus</strong> on Warm's <code>Button_NormalInner</code>. This is the focusable Button inside the game's <code>UI_NormalButton</code> widget. The example's recursive <code>find</code> helper searches inside nested User Widgets as well as panel children</p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Build a Lighting Station, choose a preset, adjust brightness and turn the light off and on. Close the window and use the station again</p>
+<p>Next: <a href="tutorial-player.html">Player mesh replacement</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#authored-station-windows">Authored station windows</a><ul>
+<li><a href="#1-the-window">1. The window</a></li>
+<li><a href="#2-the-station">2. The station</a></li>
+<li><a href="#3-source-assets">3. Source assets</a></li>
+<li><a href="#4-lua-callbacks">4. Lua callbacks</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

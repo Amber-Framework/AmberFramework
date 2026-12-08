@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native mutation fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html" aria-current="page">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-mutation-fields">Native mutation fields</h1>
+<p>Use these assignments in <code>rows.fields</code> or <code>patches.set</code> targeting <code>PerksTable</code>. The <a href="manifest.html#mutations">mutation helper</a> provides shorter declarations for progression counters, tiers and rewards</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PerksTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Perk&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KillFists&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">LocalizedDisplayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.text&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">GlobalVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example_counter&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">Stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Each <code>Tiers</code> entry contains a <code>Condition</code> and a <code>Reward</code>. Its condition's <code>Value</code> is the counter threshold. The reward names status-effect and crafting-recipe rows. See <a href="tutorial-mutation.html">Mutation progression</a> for a complete three-tier example</p>
+<p>Each example is one independent assignment inside <code>fields</code>. Copy only the fields you need. Examples use native table values and the text and variable definitions below. <code>"None"</code> clears an optional asset reference</p>
+<p>The tables list native types so you can compare them with the <a href="game-data.html">game data export</a>. <a href="native-values.html">Native values</a> explains their Lua forms, enum choices and array members</p>
+<p>For examples containing <code>{text = "example.text"}</code> or <code>{text = "example.description"}</code>, add these keys to <code>text/enus.json</code>:</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;example.text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;example.description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example description&quot;</span><span class="p">}</span></span>
+</code></pre></div>
+<p>For <code>{variable = "example_counter"}</code>, add <code>{"example_counter": 0}</code> to <code>variables.json</code></p>
+<p>Setting a whole <code>struct</code> or <code>array</code> replaces that value. Omitted structure members take their native defaults. Use a dotted field path to change one member while keeping the rest of the copied template. To change an array member, supply the complete array</p>
+<h2 id="row-fields">Row fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native type</th>
+<th>Meaning</th>
+<th>Lua example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalizedDisplayName</code></td>
+<td><code>FLocString</code></td>
+<td>Name shown for one item</td>
+<td><code>{text = "example.text"}</code></td>
+</tr>
+<tr>
+<td><code>LocalizedDescription</code></td>
+<td><code>FLocString</code></td>
+<td>Description shown in item details</td>
+<td><code>{text = "example.description"}</code></td>
+</tr>
+<tr>
+<td><code>IconSoft</code></td>
+<td><code>TSoftObjectPtr&lt;UObject&gt;</code></td>
+<td>UI icon asset</td>
+<td><code>"/Game/UI/Images/Perks/T_Mut_Golden.T_Mut_Golden"</code></td>
+</tr>
+<tr>
+<td><code>Stat</code></td>
+<td><code>UPlayerStatConfig*</code></td>
+<td>Player-stat asset used as the mutation's progression counter</td>
+<td><code>"/Game/Design/Perks/Stats/Misc/Stat_Coziness.Stat_Coziness"</code></td>
+</tr>
+<tr>
+<td><code>GlobalVariable</code></td>
+<td><code>FGlobalVariableReference</code></td>
+<td>World variable used as the mutation's progression counter</td>
+<td><code>{variable = "example_counter"}</code></td>
+</tr>
+<tr>
+<td><code>Tiers</code></td>
+<td><code>TArray&lt;FPerkTier&gt;</code> (<a href="native-values.html#fperktier">members</a>)</td>
+<td>Progression thresholds and rewards for each mutation tier</td>
+<td><a href="#example-tiers">Example</a></td>
+</tr>
+<tr>
+<td><code>CategoryTag</code></td>
+<td><code>FGameplayTag</code></td>
+<td>Category tag used by the native mutation screen</td>
+<td><code>{tag = "Mutations.Ants"}</code></td>
+</tr>
+<tr>
+<td><code>bAlwaysUnlocked</code></td>
+<td><code>bool</code></td>
+<td>Makes the mutation available without a stat or variable prerequisite</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>bIsPassive</code></td>
+<td><code>bool</code></td>
+<td>Applies the unlocked mutation without occupying an equipped mutation slot</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>PerkTarget</code></td>
+<td><code>EPerkTarget</code> (<a href="native-values.html#eperktarget">values</a>)</td>
+<td>Applies the perk to the controlled character, teen, buggy or both teen and buggy</td>
+<td><code>{enum = "Teen"}</code></td>
+</tr>
+<tr>
+<td><code>ApplyToCharactersWithAnyOfTheseTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Character tags eligible to receive the mutation's effects</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Stats.Player\")))"}</code></td>
+</tr>
+<tr>
+<td><code>DontApplyToCharactersWithAnyOfTheseTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td>Character tags excluded from the mutation's effects</td>
+<td><code>{unreal = "(GameplayTags=((TagName=\"Stats.Creatures.Buggie\")))"}</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="example-tiers"></a></p>
+<h3 id="example-tiers">Example: Tiers</h3>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">Tiers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Condition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">LocalizedConditionName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.text&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">LocalizedConditionDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example.description&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="nv">Reward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">StatusEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                            </span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                                    </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PerkBarbarian&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nv">Recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}},</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">},</span></span>
+</code></pre></div></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-effect-fields.html">Native status-effect fields</a></div><div><span>Next</span><a href="native-quest-fields.html">Native quest fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-mutation-fields">Native mutation fields</a><ul>
+<li><a href="#row-fields">Row fields</a><ul>
+<li><a href="#example-tiers">Example: Tiers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

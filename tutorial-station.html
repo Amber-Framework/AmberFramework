@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station recipes | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html" aria-current="page">Develop</a><a href="mods.html">Mods</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Develop topics"><details open><summary>Getting started</summary><ul><li><a href="develop.html">Developer guides</a></li><li><a href="tutorial-first-mod.html">First mod</a></li><li><a href="create-a-mod.html">Mod folder and mod.json</a></li><li><a href="build.html">Build and install</a></li><li><a href="publishing.html">Publish a mod</a></li></ul></details><details><summary>Items and equipment</summary><ul><li><a href="tutorial-item.html">Items and recipes</a></li><li><a href="tutorial-model.html">Weapon models</a></li><li><a href="tutorial-food.html">Food and drink</a></li><li><a href="tutorial-consumable.html">Bandages</a></li><li><a href="tutorial-effects.html">Status effects</a></li><li><a href="tutorial-ammo.html">Bow ammunition</a></li><li><a href="tutorial-tool.html">Off-hand lights</a></li><li><a href="tutorial-trinket.html">Trinkets</a></li><li><a href="tutorial-enhancement.html">Enhancements</a></li><li><a href="tutorial-mutation.html">Mutations</a></li><li><a href="tutorial-outfit.html">Outfits</a></li><li><a href="tutorial-transmog.html">Cosmetic slots</a></li></ul></details><details open><summary>Buildings and stations</summary><ul><li><a href="tutorial-own-station.html">Custom crafting stations</a></li><li><a href="tutorial-station.html" aria-current="page">Station recipes</a></li><li><a href="tutorial-building.html">Scripted buildings</a></li><li><a href="tutorial-animation.html">Animated models</a></li><li><a href="tutorial-storage.html">Storage chests</a></li><li><a href="tutorial-chest.html">Chest replacements</a></li><li><a href="tutorial-bed.html">Beds</a></li><li><a href="tutorial-decor.html">Decorations</a></li><li><a href="tutorial-walls.html">Walls, floors and doors</a></li><li><a href="tutorial-signs.html">Sign pictures</a></li><li><a href="tutorial-window-button.html">Building window buttons</a></li><li><a href="tutorial-station-window.html">Authored station windows</a></li></ul></details><details><summary>Creatures and characters</summary><ul><li><a href="tutorial-creatures.html">Custom creatures</a></li><li><a href="tutorial-looks.html">Creature appearance variants</a></li><li><a href="tutorial-spawns.html">Creature spawn replacements</a></li><li><a href="tutorial-lever.html">Creature habitat controls</a></li><li><a href="tutorial-mount.html">Custom mounts</a></li><li><a href="tutorial-player.html">Player mesh replacement</a></li><li><a href="tutorial-presets.html">Appearance settings</a></li><li><a href="tutorial-emotes.html">Emotes</a></li><li><a href="tutorial-reactions.html">Character reactions</a></li></ul></details><details><summary>Quests and conversations</summary><ul><li><a href="tutorial-quests.html">Quests</a></li><li><a href="tutorial-dialogs.html">Terminal dialogs</a></li><li><a href="tutorial-lines.html">Character conversations</a></li><li><a href="tutorial-notes.html">Notes and audio logs</a></li><li><a href="tutorial-bounty.html">Ranger challenges</a></li><li><a href="tutorial-shop.html">Ranger terminal recipes</a></li></ul></details><details><summary>World and travel</summary><ul><li><a href="tutorial-world.html">World item placement</a></li><li><a href="tutorial-level.html">Map changes</a></li><li><a href="tutorial-places.html">Map locations</a></li><li><a href="tutorial-markers.html">Trail marker icons</a></li><li><a href="tutorial-teleport.html">Fixed fast-travel stations</a></li><li><a href="tutorial-teleport-building.html">Buildable fast-travel stations</a></li><li><a href="tutorial-spawn.html">Scripted object spawning</a></li><li><a href="tutorial-events.html">Calendar events</a></li></ul></details><details><summary>Menus and controls</summary><ul><li><a href="tutorial-key.html">Rebindable controls</a></li><li><a href="tutorial-wheel.html">Action wheels</a></li><li><a href="tutorial-panels.html">Inventory panels</a></li><li><a href="tutorial-chat.html">Chat messages</a></li><li><a href="tutorial-data.html">Data menu</a></li><li><a href="tutorial-color-theme.html">SCA.B color themes</a></li></ul></details><details><summary>Assets and localization</summary><ul><li><a href="authoring.html">Authoring setup</a></li><li><a href="editor-plugin.html">Editor plugin</a></li><li><a href="tutorial-game-files.html">Game files</a></li><li><a href="tutorial-replacement.html">Asset replacements</a></li><li><a href="tutorial-vfx.html">Visual effects</a></li><li><a href="tutorial-sounds.html">Sound and music</a></li><li><a href="tutorial-localization.html">Text and translations</a></li><li><a href="tutorial-translation.html">Game translation</a></li></ul></details><details><summary>Example projects</summary><ul><li><a href="tutorials.html">Mod Examples</a></li><li><a href="advanced.html">Advanced Modding</a></li></ul></details></nav></details><main><p class="section-name">Buildings and stations</p><article><h1 id="station-recipes">Station recipes</h1>
+<p>Finished project: <code>ModSource/Tutorials/SteelSmelting</code> in the <a href="files.html#AmberFramework-ModderKit.zip">Modder Kit</a></p>
+<p>Every recipe belongs to a station, such as the Workbench, the Oven, the Jerky Rack or the Cookery. This page adds a recipe to the Oven. The mod built here, Steel Smelting, makes the Oven turn 2 Crushed Quartz and 1 Clay into 2 Steel Ingots in one game hour. The ingot comes from <code>SteelGear</code></p>
+<p>The finished mod is in <code>ModSource/Tutorials/SteelSmelting</code>. Steel Gear already has the same recipe, so with both mods installed the Oven lists it twice</p>
+<p>Read <a href="tutorial-item.html">Items and recipes</a> first. No Unreal Engine is needed</p>
+<h2 id="the-recipe">The recipe</h2>
+<p><code>content/smelting.lua</code>:</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SteelSmelting&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FireBrick&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SteelGear_Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">station</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Forge&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">hours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">         </span><span class="nv">unlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">ingredients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CrushedQuartz&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Clay&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">}}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template</code></td>
+<td>A vanilla recipe made at the same station. <code>FireBrick</code> is an Oven recipe, so the copy keeps the Oven's crafting tab</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>The item it makes: a game item or another mod's item, by full row name. For an item of your own mod use <code>crafts</code> with the short name</td>
+</tr>
+<tr>
+<td><code>station</code></td>
+<td>Which station makes it. See the table below</td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td>Production time in game hours</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>How many items one craft makes</td>
+</tr>
+<tr>
+<td><code>unlocked</code></td>
+<td>Known from the start. Without it, sell the recipe at the Ranger terminal (<a href="tutorial-shop.html">Ranger terminal recipes</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>mod.json</code> lists <code>SteelGear</code> as a dependency, because the recipe makes its ingot</p>
+<h2 id="stations">Stations</h2>
+<p><code>station</code> is the station tag without the <code>CraftingBuilding.</code> prefix. A full tag such as <code>ItemProcessing.Refining</code> is used as written</p>
+<table>
+<thead>
+<tr>
+<th><code>station</code></th>
+<th>Buildings</th>
+<th>Example vanilla recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Workbench</code></td>
+<td>Workbench, Lab Workbench, Marine Workbench</td>
+<td>Canteen</td>
+</tr>
+<tr>
+<td><code>Forge</code></td>
+<td>Oven</td>
+<td>Fire Brick</td>
+</tr>
+<tr>
+<td><code>Kiln</code></td>
+<td>Kiln</td>
+<td>Glass</td>
+</tr>
+<tr>
+<td><code>DryingRack</code></td>
+<td>Jerky Rack</td>
+<td>Fabric</td>
+</tr>
+<tr>
+<td><code>CookingStation</code></td>
+<td>Cookery, Pressure Cooker</td>
+<td>Gnatchos</td>
+</tr>
+<tr>
+<td><code>RoastingSpit</code></td>
+<td>Roasting Spit, EverChar Roasting Spit</td>
+<td>Cooked Aphid Meat</td>
+</tr>
+<tr>
+<td><code>Mixer</code></td>
+<td>Smoothie Station, Centipede Cauldron</td>
+<td>Fiber Smoothie</td>
+</tr>
+<tr>
+<td><code>Glue</code></td>
+<td>Glue Masher</td>
+<td>Spicy Glue</td>
+</tr>
+<tr>
+<td><code>PaintMixer</code></td>
+<td>Splotch Mixer</td>
+<td>Blue Paintball</td>
+</tr>
+<tr>
+<td><code>Quern</code></td>
+<td>Quern</td>
+<td>Crushed Quartz</td>
+</tr>
+<tr>
+<td><code>Hatchery</code></td>
+<td>Hatchery</td>
+<td>Ant egg hatching</td>
+</tr>
+<tr>
+<td><code>BuggyBuffing</code></td>
+<td>Buffin' Barrel</td>
+<td>Buggy evolutions</td>
+</tr>
+<tr>
+<td><code>WorkbenchSubjectV</code></td>
+<td>Forbidden Workbench</td>
+<td>Accessories</td>
+</tr>
+<tr>
+<td><code>ItemProcessing.Refining</code></td>
+<td>Grinder</td>
+<td>Raw fiber</td>
+</tr>
+<tr>
+<td><code>ItemProcessing.Spinning</code></td>
+<td>Spinning Wheel</td>
+<td>Woven Web</td>
+</tr>
+</tbody>
+</table>
+<p>Use a template from the same station, so the recipe keeps a crafting tab that station shows</p>
+<p><a class="image-link" href="assets/images/oven-recipe.jpg" target="_blank" rel="noopener" aria-label="Open The Steel Ingot recipe in the Oven"><img alt="The Steel Ingot recipe in the Oven" src="assets/images/oven-recipe.jpg" /></a></p>
+<h2 id="check">Check</h2>
+<p><a href="build.html">Build and install</a> the mod. Open an Oven and find the Steel Ingot recipe in Misc. Insert the ingredients and collect two ingots after one game hour</p>
+<p>Next: <a href="tutorial-own-station.html">Custom crafting stations</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#station-recipes">Station recipes</a><ul>
+<li><a href="#the-recipe">The recipe</a></li>
+<li><a href="#stations">Stations</a></li>
+<li><a href="#check">Check</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>
