@@ -1,0 +1,355 @@
+---
+permalink: /scripting.html
+title: Scripting
+parent: Reference
+nav_order: 4
+---
+<!-- {% raw %} -->
+
+# Scripting
+
+Files in `content/scripts/*.lua` are the mod's code. They load in file name order when the game starts and have the whole [UE4SS Lua API](https://docs.ue4ss.com/lua-api.html): finding objects, calling game functions, hooks, key binds. Each one returns a function that receives the `api` table with Amber's helpers and the mod's settings:
+
+```lua
+return function(api, settings)
+    api.log("loaded")
+end
+```
+
+The function runs once, early, before the world exists. Register callbacks there (`onBuilding`, `onKey`, `onSettings`, `after`) and touch the world only inside them. All callbacks run on the game thread
+
+`settings` is the mod's settings table. Its values change when the player edits them in the [Mods screen](../players/play-in-game.md)
+
+Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: `ModSource/SlotMachine/content/scripts/slot_machine.lua`
+
+## Contents
+
+- [api reference](#api-reference)
+- [Buildings](#buildings)
+- [Creatures](#creatures)
+- [Text on a model](#text-on-a-model)
+- [Keys](#keys)
+- [Windows](#windows)
+- [Interactive panels and inventory buttons](#interactive-panels-and-inventory-buttons)
+- [Chat messages](#chat-messages)
+- [Emotes](#emotes)
+- [Character reactions](#character-reactions)
+- [Action wheels](#action-wheels)
+- [World variables](#world-variables)
+- [Trust and errors](#trust-and-errors)
+
+## api reference
+
+| Function | Returns | Meaning |
+| --- | --- | --- |
+| `api.log(text)` | | Writes `[CF] <mod>: text` to the UE4SS log |
+| `api.onBuilding(row, fn)` | | Calls `fn(building)` for every building of that row, see [Buildings](#buildings) |
+| `api.onCreature(row, fn)` | | Calls `fn(creature)` for every creature of that row near the players, see [Creatures](#creatures) |
+| `api.onKey(name, fn)` | | Calls `fn()` when the key is pressed, see [Keys](#keys) |
+| `api.onContentReady(fn)` | | Calls `fn()` after this mod's table declarations and asset preloading succeed, and again if that content is rebuilt. Register native data here, then use `onWorld` for restored actors |
+| `api.onWorld(fn)` | | Calls `fn()` once each time a world is loaded |
+| `api.loadClass(path[, keep])` | class or `nil` | Loads a Blueprint class such as `/Game/UI/Buttons/UI_IconSelectorButton.UI_IconSelectorButton_C` and returns the class the game keeps using. Load a class this way before `RegisterHook` on its functions. The engine can unload a class nobody uses and load it again later, which drops hooks on the old one, so check `class:GetAddress()` and hook again when it changes. `keep = true` holds the class for the whole session, for a class whose defaults the mod changes |
+| `api.text(key, args)` | string | The mod's text for a key of its [language files](../examples/tutorial-localization.md), in the player's language. `{name}` in the text is replaced by `args.name` |
+| `api.onLanguage(fn)` | | Calls `fn()` when the player switches the game's language |
+| `api.onSettings(fn)` | | Calls `fn(key, value)` when the player changes a setting in the game or presses a `button` setting |
+| `api.after(ms, fn)` | | Calls `fn()` once after `ms` milliseconds. Cannot be cancelled |
+| `api.random(n)` | 1 to n | Whole random number |
+| `api.player()` | `{X, Y, Z}` | Player position in cm |
+| `api.playSound(path, volume, pitch)` | | Plays a sound asset of a mod or the game for this player, at the same volume wherever they stand. `volume` and `pitch` default to 1. Example: [Chest replacements](../examples/tutorial-chest.md) |
+| `api.playSoundAt(path, at, volume, pitch)` | | Plays a sound asset at `at = {X, Y, Z}`, fading with distance as far as the asset's `falloffDistance`. Example: `ModSource/SlotMachine/content/scripts/slot_machine.lua` |
+| `api.view()` | `{origin, forward}` | Camera position and direction |
+| `api.vfx.play(effect, at, {rotate, scale, everyone})` | handle | Plays an effect at `at = {x, y, z}` in this player's game: a Niagara system, an old particle system or a game effect asset of the mod (`VFX/NS_Sparkles`) or the game (full path). With `everyone = true` on the host it plays in every player's game. Tutorial: [Visual effects](../examples/tutorial-vfx.md) |
+| `api.vfx.attach(effect, target, {socket, at, rotate, scale})` | handle | An effect that moves with `target`: `nil` for this player, a creature, a building or an actor. `socket` is a bone or socket of its mesh, such as the player's `r_hand_JNT`. `at` and `rotate` are relative to it |
+| `api.sound.play(sound, at, {volume, pitch, distance, everyone})` | handle | Plays a sound of the mod (`Audio/SFX_Chirp`) or the game at `at = {x, y, z}`, heard as far as `distance` cm, or flat for this player without `at`. With `everyone = true` on the host it plays in every player's game. Tutorial: [Sound and music](../examples/tutorial-sounds.md) |
+| `api.sound.attach(sound, target, {socket, volume, pitch, distance})` | handle | A sound that moves with `target`: `nil` for this player, a creature, a building or an actor, at a `socket` of its mesh |
+| `api.music.play(sound, {fadeIn, fadeOut, everyone})` | | Plays a sound as this player's music instead of the area's |
+| `api.music.stop({everyone})` | | Brings the area's music back |
+| `api.events.active(name)` | boolean | Whether an event of the mod or a game holiday such as `Halloween` is on. Tutorial: [Calendar events](../examples/tutorial-events.md) |
+| `api.events.on(name, {start, stop})` | | Calls `start()` when the event begins, also when a world loads during it, and `stop()` when it ends |
+| `api.facing(normal, up)` | `{Pitch, Yaw, Roll}` | Rotation whose forward is `normal`, for labels lying on a surface. `up` defaults to `{X = 0, Y = 0, Z = 1}` |
+| `api.science.get()` | number | Raw Science of the party |
+| `api.science.add(n)` | `true` | Adds Raw Science |
+| `api.science.remove(n)` | boolean | Removes it. Returns `false` and changes nothing if the party has less |
+| `api.giveKeyItem(row)` | | Gives a note or audio log to the party. Tutorial: [Notes and audio logs](../examples/tutorial-notes.md) |
+| `api.drop(item, count, at, velocity)` | `true` | Spawns `count` (1 to 999) of an item row at `at = {X, Y, Z}`. With `velocity = {X, Y, Z}` in cm/s the items are thrown |
+| `api.spawn(class, at, rotate)` | actor | Places an actor of a Blueprint class of a mod or the game at `at = {X, Y, Z}`, turned by `rotate = {Pitch, Yaw, Roll}`. It exists in this player's game only and is gone after a reload unless the game saves its class. Tutorial: [Scripted object spawning](../advanced/tutorial-spawn.md) |
+| `api.attach(actor, parent, {at, rotate, scale, socket})` | boolean | Fixes an actor to `parent` (an actor or a creature, `nil` for this player) so it moves with it. `at` and `rotate` are relative to the parent, `socket` is a socket of the parent's mesh |
+| `api.destroy(actor)` | | Removes an actor from the world |
+| `api.aimedBone(building, names, reach, tolerance)` | name or `nil` | The bone from `names` closest to where the player looks, within `reach` cm and `tolerance` cm of the view line |
+| `api.tag(actor, name)` | `true` | Adds an actor tag, such as the one a [quest](../advanced/tutorial-quests.md#4-the-marker) marker points at |
+| `api.marker(at, {icon, color})` | handle with `remove()` | A marker at `at = {x, y, z}` over the world and on the map, with a Trail Marker's icon and color. `icon` is a name from the mod's [markers](manifest.md#markers) or a game icon number. `color` is a hex from the mod's colors or a game color number. Place it again in `api.onWorld`: it lasts until the world is left |
+| `api.places.discover(name)` | boolean | Finds a [place](../examples/tutorial-places.md) of this mod, on the host. `false` if it was found already |
+| `api.places.found(name)` | boolean | Whether the party found it. Needs the world |
+| `api.places.onFound(name, fn)` | | Calls `fn()` on the host when the party finds it |
+| `api.dialog(spec)` | | The game's confirmation window, see [Windows](#windows) |
+| `api.windowButton(spec)` | | A button in the bottom bar of a chest, station or workbench window, see [Buttons in building windows](#buttons-in-building-windows) |
+| `api.onWindow(spec)` | | The look of a building's window and a function when it opens, see [Buttons in building windows](#buttons-in-building-windows) |
+| `api.itemRow(item)` | row name | The `AllItemsTable` row of an item object, such as an entry of an inventory's `GetItems()` |
+| `api.mods()` | list | The mods of this session: id, name, version, author, description, settings |
+| `api.modManager()` | object or `nil` | The mods of this session and their settings, which the Mods Menu mod changes. `nil` when the mod manager gave no mod list |
+| `api.placement()` | object or `nil` | The held item placement tool for authors, when Developer mode is on in the mod manager |
+| `api.authoring.outputDirectory` | string | Folder for files exported by authoring tools. Check `api.authoring` before accessing it. It is available in Developer mode |
+| `api.net` | | Messages between players, see [Multiplayer](../advanced/multiplayer.md#messages-between-players) |
+| `api.conversation` | | Dialogs of the mod: talking terminals, subtitles, trigger boxes and calls from Sloane, see [Terminal dialogs](../advanced/tutorial-dialogs.md#3-start-it-from-a-script) and [Character conversations](../advanced/tutorial-lines.md) |
+| `api.variables` | | Values the game saves with the world, see [World variables](#world-variables) |
+| `api.effects` | | Gives, takes and counts status effects and runs a function when the game adds or removes one, see [Status effects](../examples/tutorial-effects.md#4-from-a-script) |
+
+A sound's handle has `stop(fade)`, which can fade it out over seconds, `active()` and `volume(v)`. An effect's handle has `stop()`, which ends it after its last particles, `active()`, and `set(name, value)` for a user parameter of a Niagara system, with the values of the manifest's [vfx](manifest.md#vfx) `parameters`
+
+`player`, `view`, `science` and `drop` need the world. Calling them in the main menu fails. In multiplayer, call `science` and `drop` on the host. Everything else the game offers is reached with UE4SS directly. `ModSource/AmberModMenu` builds its whole screen that way
+
+## Buildings
+
+```lua
+api.onBuilding("MyMod_SlotMachine", function(building)
+    building.turn("b_lever", "x", 60)
+    building.shift("b_button_plus", "y", -2)
+end)
+```
+
+`onBuilding` takes the full row name with the mod prefix. It runs once for every building of that row that appears, including ones loaded from a save. It only runs for buildings whose row has a [model](models.md)
+
+| Function | Meaning |
+| --- | --- |
+| `building.valid()` | `false` once the building is gone |
+| `building.key()` | Unique id of this building for the session |
+| `building.location()` | Building position `{X, Y, Z}` |
+| `building.bone(name)` | World position of a bone |
+| `building.boneAxes(name)` | World directions of the bone's axes `{x, y, z}` |
+| `building.turn(name, axis, degrees)` | Rotates a bone from its rest pose. `"x"` rolls, `"y"` pitches, `"z"` yaws. Absolute, not added |
+| `building.shift(name, axis, cm)` | Moves a bone from its rest position along its own axis. Absolute |
+| `building.part(name, mesh, {offset, rotation})` | One more static mesh on the building, by its object path. Calling it again with the same name moves it |
+| `building.label(name, text, options)` | Text on the model, see below |
+| `building.isOpen()` | Whether a building with the game's open and close part is open: a door open, a switch on |
+| `building.onOpenChanged(fn)` | Calls `fn(open, player)` each time it opens or closes, from the game's own event |
+| `building.tag(name)` | Adds an actor tag to the building, for a [quest](../advanced/tutorial-quests.md#4-the-marker) marker |
+| `building.actor` | The building's actor, for the game's own functions on it |
+
+`turn` and `shift` need the model to have `"poseable": true` in `SourceArt/assets.json`
+
+### Buildings a player uses
+
+A building with a model of the mod has no use of its own. `api.usable` gives it the game's prompt, the way the game's own buildings show "Activate" or "Open":
+
+```lua
+local bell = api.usable("MyMod_Bell", {
+    text = {text = "bell.ring"},
+    icon = "hand",
+    use = function(building, player) api.playSoundAt("/Game/Mods/MyMod/Sounds/Bell.Bell", building.location()) end,
+})
+```
+
+| Key | Meaning |
+| --- | --- |
+| `text` | The prompt: plain text, or `{text = key}` from the mod's text files, which follows the player's language |
+| `icon` | `hand` (default), `talk`, `repair` or `dot`: the game's icon by the cursor |
+| `use` | `fn(building, player)`, called on the host when a player presses the use key on a finished building of the row |
+| `hold` | Optional `{text, use}`: a second prompt for the use key held, the way a chest shows "Hot Deposit". Its `use` is called like the first one |
+
+The returned handle changes the prompts: `bell.setText({text = "bell.rung"})`, and `setHoldText` for the held one. The other keys on a building prompt belong to the game: F moves it, X recycles it. Example: `ModSource/SlotMachine/content/scripts/slot_machine.lua` spins with E and changes the bet with E held. A building of a game class that has a use of its own, such as a switch, keeps the game's: see [Creature habitat controls](../advanced/tutorial-lever.md)
+
+## Creatures
+
+```lua
+api.onCreature("GiantAphid_Aphid", function(creature)
+    creature.onDamaged(function(amount)
+        api.drop("Honeydew", 1, creature.location())
+    end)
+end)
+```
+
+`onCreature` takes a row of `Table_CharacterData`, a game creature such as `Ant_Soldier_Black` or a mod's own with its prefix. Far from the players a creature is only a record, and the game makes the full creature when a player comes near. The function runs each time that happens, and once for every living creature already near when a world loads
+
+| Function | Meaning |
+| --- | --- |
+| `creature.valid()` | `false` once the full creature is gone, dead or far again |
+| `creature.key()` | Unique id of this full creature for the session |
+| `creature.row()` | Its row in `Table_CharacterData` |
+| `creature.location()` | Position `{X, Y, Z}` |
+| `creature.health()` | Current and maximum health, two numbers |
+| `creature.dead()` | `true` once it died |
+| `creature.behavior()` | What its AI does now, for example `"Wander"`, `"Flee"`, `"Combat"` or `"Idle"` |
+| `creature.moveTo(at, radius)` | Its AI walks to `at = {X, Y, Z}` and stops within `radius` cm, 50 by default. Returns `false` when no path leads there. The behavior tree gives it the next goal afterwards |
+| `creature.kill()` | Kills it, as if its health ran out |
+| `creature.onDamaged(fn)` | Calls `fn(amount)` each time it takes damage |
+| `creature.onDeath(fn)` | Calls `fn()` when it dies |
+| `creature.actor()` | The creature's actor, for the UE4SS API |
+
+A creature's AI runs on the host, so in multiplayer `onDamaged` and `moveTo` work in the host's scripts. Behavior settings and own behavior trees are in [Custom creatures](../advanced/tutorial-creatures.md#5-behavior-and-loot)
+
+## Text on a model
+
+```lua
+building.label("screen", "BET 10", {
+    bone = "b_body",
+    offset = {X = 0, Y = 0.2, Z = 0.5},
+    rotation = {Pitch = 28, Yaw = -90, Roll = 180},
+    size = 9,
+    color = {1, 0.85, 0.3},
+    font = "title",
+})
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `bone` | required | Bone the text follows |
+| `offset` | `{0, 0, 0}` | Position in the bone's space, in model units |
+| `rotation` | `{0, 0, 0}` | Angle in the bone's space, in degrees |
+| `size` | 12 | Height of one line in world units |
+| `color` | white | `{r, g, b}` or `{r, g, b, a}`, 0 to 1 |
+| `font` | `"title"` | `"title"` (headings such as item names), `"body"` (descriptions) or a loaded font asset path |
+
+Calling `label` again with the same name changes the text
+
+The text can be a key of the mod's language files instead, with values for its `{name}` parts. Such a label is drawn again in the new language when the player switches it:
+
+```lua
+building.label("screen", {text = "slot.bet", args = {bet = 10}}, {bone = "b_body", size = 9})
+```
+
+With `"slot.bet": "BET {bet}"` in `text/enus.json` and `"EINSATZ {bet}"` in `text/dede.json`, the screen shows BET 10 or EINSATZ 10
+
+Placed in the world instead of on a bone:
+
+```lua
+building.label("sign", "TEXT", position, rotation, size, color, {font = "body"})
+```
+
+## Keys
+
+`api.onAction` adds a key the player can bind in the game's Options, under Keyboard. Tutorial: [Rebindable controls](../examples/tutorial-key.md)
+
+```lua
+api.onAction{name = "Mark", label = {text = "action.mark"}, key = "K", onPress = function() ... end}
+```
+
+`api.onKey` listens to one fixed key, which the player cannot change:
+
+```lua
+api.onKey("E", function()
+    local bone = api.aimedBone(building, {"b_lever", "b_button_plus"}, 400, 45)
+    if bone == "b_lever" then ... end
+end)
+```
+
+Key names are UE4SS names: `A` to `Z`, `ZERO` to `NINE` (not `"1"`), `F1` to `F24`, `SPACE`, `RETURN`, `ESCAPE`, `TAB`, `LEFT_ARROW`, `UP_ARROW`, `RIGHT_ARROW`, `DOWN_ARROW`, `LEFT_MOUSE_BUTTON`, `RIGHT_MOUSE_BUTTON`, `MIDDLE_MOUSE_BUTTON` and others. Modifier keys cannot be combined. A key fires in menus too, so check what the player is looking at first
+
+## Windows
+
+```lua
+api.dialog{
+    title = "SLOT MACHINE",
+    body = "Long text scrolls.",
+    accept = "Play", cancel = "Back",
+    onAccept = function() ... end,
+    onCancel = function() ... end,
+}
+```
+
+The game's own confirmation window with your title, text and button labels. Without `cancel` it has one button. `title` and `body` are required. Each of them can also be a key, `{text = "key", args = {...}}`
+
+### Buttons in building windows
+
+```lua
+api.windowButton{
+    building = {"Storage", "StorageBig"},
+    label = {text = "button.store"},
+    onPress = function(building)
+        local storage = building.actor:GetComponentByClass(StaticFindObject("/Script/Maine.InventoryComponent"))
+        api.log(building.row .. " holds " .. storage:GetTotalItemCount() .. " items")
+    end,
+}
+```
+
+The button is the game's own bottom-bar button, placed before **Close** in the window of the buildings you name: chests, production stations such as the Oven, and crafting stations such as the workbench. `building` is a `BuildingsTable` row, a list of rows or `"*"` for every building. Rows of mods take the mod prefix, as `BaseBuildings_Chest`. `label` is text or a key. `key` is an Unreal key name such as `"G"` or `"F5"`: the button shows it, the key presses it while the window is open, and **Options** lists it under the UI controls, where the player can bind another key. The game keeps that key in its own settings by the label's text key, so keep the key of a released button's label. Choose a key the window does not use already. `onPress` gets the building, as in [Buildings](#buildings), with `building.row` set. Tutorial: [Building window buttons](../advanced/tutorial-window-button.md)
+
+```lua
+api.onWindow{
+    building = "MyMod_Chest",
+    title = {text = "chest.name"},
+    onOpen = function(window)
+        window.hide("HotDepositBox")
+        window.find("UI_ItemDescriptionBox"):SetRenderOpacity(0.5)
+    end,
+}
+```
+
+`onWindow` takes the same keys as a manifest's [windows](manifest.md#windows) entry, with `title` as text or a key. `onOpen` runs after the game has initialized the window and assigned its building. `onClose` runs when it closes and gets the building. `window.widget` is the window, `window.find(name)` one of its widgets, `window.hide(name)` leaves one out, `window.title(text)` sets the header and `window.building` is the building. These callbacks also support [authored station windows](../advanced/tutorial-station-window.md) based on `InteractionWidget`
+
+## Interactive panels and inventory buttons
+
+`api.ui.inventoryButton{id, label, key, gamepad, onPress}` adds a button to the inventory footer. `key` and `gamepad` are optional Unreal key names. The button id is stable within its mod; translated labels use `{text = "key"}`. Shortcuts work only on the inventory page and are registered in the game's rebindable controls list.
+
+`api.ui.open{id, title, controls, onClose}` opens a panel on the native window stack. Control types are `text`, `button`, `toggle`, `choice` and `slider`. Controls have unique ids within their panel. The returned handle offers `get(id)`, `set(id, value)`, `close()` and `isOpen()`. Callbacks are isolated per mod, and closing or world travel disposes live references. See [Inventory panels](../advanced/tutorial-panels.md) for the full format and example.
+
+## Chat messages
+
+`api.chat.post(message, {author = "Guide", color = "64DCFF"})` posts to the local player's native chat log. Message and author can be plain strings or localized text keys. Author defaults to the mod id; an empty author omits the prefix. Colors accept `RRGGBB` or `AARRGGBB`. Returns `false` without an available player HUD. See [Chat messages](../examples/tutorial-chat.md) for the example and complete behavior.
+
+## Action wheels
+
+`api.ui.wheel{id, title, items, onSelect, onClose}` opens a native wheel for arbitrary mod actions. Items have stable ids, localized labels, optional descriptions/icons and an enabled flag. Eight entries fit each page. The returned handle supports `close()`, `isOpen()` and `setEnabled(id, boolean)`. Returns `nil` without a local player pawn. See [Action wheels](../advanced/tutorial-wheel.md) for the complete format and example.
+
+## Emotes
+
+`api.emotes.list()` returns this mod's declared emote names. `api.emotes.play(name)` submits one through the native player function; it returns `false` without a local pawn and rejects unknown names. Declare entries in the manifest's [emotes](manifest.md#emotes) section. See [Emotes](../advanced/tutorial-emotes.md) for native wheel integration and custom animation authoring.
+
+## Character reactions
+
+`api.conversation.react(name, actor, options)` registers a native sight reaction using a mod conversation. It accepts optional range, angle, percentage chance, combat/wave permissions and a world-variable condition. Its handle supports `remove()` and `isActive()`. Existing components are restored on removal; added components are disposed with the actor. See [Character reactions](../advanced/tutorial-reactions.md).
+
+## Actor conversations
+
+`api.conversation.attach(name, actor)` assigns a mod's dialogue to a lab speaker or an actor with a native `ConversationComponent`. The actor's interaction plays it. The returned handle has `isActive()` and `remove()`. Removal restores the previous dialogue and start node
+
+`api.conversation.start(name, actor, player)` plays a mod dialogue as subtitles from a script. Omit `player` to use the local pawn. If the actor is omitted, the player supplies the world context. See [Dialogs](../advanced/tutorial-dialogs.md#8-use-an-actors-interaction)
+
+## Cosmetic slots
+
+Declare available looks in the manifest's [cosmetics](manifest.md#cosmetics) catalog, then select them from a script:
+
+```lua
+api.cosmetics.select("head", "Cap")
+api.cosmetics.select("feet", "Boots")
+api.cosmetics.select("head", nil) -- clear this mod's head selection
+local current = api.cosmetics.selected("feet")
+local names = api.cosmetics.list("feet")
+```
+
+- `select(slot, name)` selects a declared appearance for the local player's character. `nil` clears this mod's selection in that slot. Returns `false` outside an active world. Invalid names or mismatched slots raise an error during play.
+- `selected(slot)` returns this mod's selected appearance name, or `nil`.
+- `list(slot)` returns this mod's declared names for a slot, sorted alphabetically.
+
+Selections are stored per character in the world's save. Guests request changes from the host, which validates the catalog entry and derives character identity from the sending controller. Joining players receive the current selections. Cosmetic components follow the player animation and are hidden from the local first-person view.
+
+The API changes visuals. It does not create or equip inventory items, grant armor bonuses, or define how a player acquires a look. A mod can call it from settings, a building button, a conversation or another gameplay event. See [Cosmetic slots](../examples/tutorial-transmog.md).
+
+## World variables
+
+A mod can keep its own values in the player's world, for example whether a lever was pulled. The game saves them with the world, like its own quest state. Declare them in `variables.json` in the mod folder:
+
+```json
+{
+  "leverPulled": false,
+  "visits": 0,
+  "stage": {"default": 0, "type": "Uint8"}
+}
+```
+
+A value is the default (`true`/`false` or a whole number), or `{"default": ..., "type": ...}` with one of the game's types: `Bool`, `Uint8`, `Uint16`, `Uint32`, `GameState`. Without a type a variable is `Uint32`, also for `true` and `false`. `python Tools/cook_assets.py ModSource/<id>` builds them with the mod's other assets, so Unreal Engine is needed ([Authoring setup](authoring.md))
+
+| Function | Returns | Meaning |
+| --- | --- | --- |
+| `api.variables.get(name)` | number | The value in this world. `true` and `false` read as 1 and 0 |
+| `api.variables.set(name, value)` | | Sets `true`, `false` or a whole number from 0 to 2147483647 |
+| `api.variables.id(name)` | GUID | The variable's id, for the game's own functions that take one |
+
+In multiplayer the host's world is the one that is saved, so `set` on a player's game is sent to the host
+
+## Trust and errors
+
+Scripts are code with the same access as any UE4SS mod
+
+- An error while a script loads is logged as `<mod>: script failed: <error>`. The mod's data still applies and other mods are not affected
+- An error inside a callback is logged as `<mod>: building handler failed` (or key, timer, settings, dialog, window button) and the callback keeps working for the next event
+<!-- {% endraw %} -->
