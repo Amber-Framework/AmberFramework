@@ -8,17 +8,14 @@ nav_order: 1
 
 # First setup
 
-Everything a player needs comes in one archive, `Grounded2-Mods-Player.zip`:
+Choose the [installer](https://amber-framework.github.io/AmberFramework/files.html#Grounded2ModManager-Setup.exe) or the [launcher ZIP](https://amber-framework.github.io/AmberFramework/files.html#Grounded2ModManager.zip)
 
-| In the archive | Contents |
-| --- | --- |
-| `Grounded2ModManager-Setup.exe` | Installs the mod manager and its shortcuts |
-| `Example mods.zip` | The example mods, if you want to try them |
+- With the installer, close Grounded 2, run `Grounded2ModManager-Setup.exe`, and open **Grounded 2 Mod Manager** from the Start menu or desktop shortcut
+- With the launcher ZIP, extract the folder and run `Grounded2ModManager.exe`
 
-1. Close the game and run `Grounded2ModManager-Setup.exe`
-2. Open **Grounded 2 Mod Manager** from the Start menu or its desktop shortcut. It finds the game by itself
-3. On its first start the mod manager adds UE4SS, the tool the framework runs on, to the game folder, and installs Amber Framework and the in-game Mods screen. A message lists what it added
-4. To try the example mods, drag `Example mods.zip` onto the mod manager window
+On first start the mod manager finds the game and sets up UE4SS, Amber Framework, and the in-game Mods screen
+
+To try the examples, download the [Example Pack](https://amber-framework.github.io/AmberFramework/files.html#AmberFramework-ExamplePack.zip) and drag its ZIP into the mod manager
 
 If the game already has UE4SS, the mod manager leaves it as it is. The framework is built for the UE4SS that comes with the mod manager. With another version, the mod manager does not install the framework and says why
 
