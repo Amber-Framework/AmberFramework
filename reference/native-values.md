@@ -8,7 +8,7 @@ nav_order: 2.9
 
 # Native values
 
-The native [item](native-item-fields.md), [recipe](native-recipe-fields.md), [quest](native-quest-fields.md), [status-effect](native-effect-fields.md), [building](native-building-fields.md), [creature-row](native-creature-fields.md) and [mutation](native-mutation-fields.md) catalogs use these value forms
+The native [attack](native-attack-fields.md), [item](native-item-fields.md), [recipe](native-recipe-fields.md), [quest](native-quest-fields.md), [status-effect](native-effect-fields.md), [building](native-building-fields.md), [creature-row](native-creature-fields.md) and [mutation](native-mutation-fields.md) catalogs use these value forms
 
 | Native type | Lua form |
 | --- | --- |

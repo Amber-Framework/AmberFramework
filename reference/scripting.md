@@ -27,6 +27,7 @@ Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: 
 - [api reference](#api-reference)
 - [Buildings](#buildings)
 - [Creatures](#creatures)
+- [Scanner and pickup banners](#scanner-and-pickup-banners)
 - [Text on a model](#text-on-a-model)
 - [Keys](#keys)
 - [Windows](#windows)
@@ -60,6 +61,8 @@ Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: 
 | `api.view()` | `{origin, forward}` | Camera position and direction |
 | `api.vfx.play(effect, at, {rotate, scale, everyone})` | handle | Plays an effect at `at = {x, y, z}` in this player's game: a Niagara system, an old particle system or a game effect asset of the mod (`VFX/NS_Sparkles`) or the game (full path). With `everyone = true` on the host it plays in every player's game. Tutorial: [Visual effects](../examples/tutorial-vfx.md) |
 | `api.vfx.attach(effect, target, {socket, at, rotate, scale})` | handle | An effect that moves with `target`: `nil` for this player, a creature, a building or an actor. `socket` is a bone or socket of its mesh, such as the player's `r_hand_JNT`. `at` and `rotate` are relative to it |
+| `api.scanner.track{at, kind, icon, pickup}` | signal | Adds a target to the SCA.B scanner. Use `actor` instead of `at` for moving targets |
+| `api.ui.pickup{text, title, icon, style, amount, sound}` | | Queues a local [pickup banner](#scanner-and-pickup-banners) |
 | `api.sound.play(sound, at, {volume, pitch, distance, everyone})` | handle | Plays a sound of the mod (`Audio/SFX_Chirp`) or the game at `at = {x, y, z}`, heard as far as `distance` cm, or flat for this player without `at`. With `everyone = true` on the host it plays in every player's game. Tutorial: [Sound and music](../examples/tutorial-sounds.md) |
 | `api.sound.attach(sound, target, {socket, volume, pitch, distance})` | handle | A sound that moves with `target`: `nil` for this player, a creature, a building or an actor, at a `socket` of its mesh |
 | `api.music.play(sound, {fadeIn, fadeOut, everyone})` | | Plays a sound as this player's music instead of the area's |
@@ -177,6 +180,61 @@ end)
 
 A creature's AI runs on the host, so in multiplayer `onDamaged` and `moveTo` work in the host's scripts. Behavior settings and own behavior trees are in [Custom creatures](../advanced/tutorial-creatures.md#5-behavior-and-loot)
 
+## Scanner and pickup banners
+
+![Scarab on the SCA.B proximity detector](../assets/images/amber-scanner.png)
+
+This example tracks a stash until the player opens it. Replace `MyMod_Stash` with your own building row. The building needs an open and close component
+
+```lua
+return function(api)
+    local icon = "/Game/Blueprints/Items/Icons/ICO_CrystalScarab_Part"
+    local cue = "/Game/Audio/Sfx/User_Interface/HUD_Global/Scab/ui_radar_detect_molar_Cue"
+
+    api.onBuilding("MyMod_Stash", function(stash)
+        if stash.isOpen() then return end
+        local signal = api.scanner.track{
+            actor = stash.actor,
+            kind = "molar",
+            icon = icon,
+            pickup = {title = "Amber Framework", text = "Prismatic Scale", icon = icon, sound = cue},
+        }
+        stash.onOpenChanged(function(open)
+            if open then signal.collect() end
+        end)
+    end)
+end
+```
+
+![Amber Framework announcing a Prismatic Scale](../assets/images/amber-scale.png)
+
+`kind` selects a detector the player has unlocked. The default `"science"` follows Raw Science. `"molar"` and `"party"` use the personal and party collectible channels. The game chooses the nearest eligible target and adjusts the signal strength as you move
+
+For a fixed target, use `at = {x, y, z}` in centimeters. For a creature, use `actor = creature.actor()`. A top-level `sound` sets the transmitter's audio cue. The sound inside `pickup` plays when you collect it
+
+Call `signal.collect()` from your pickup handler after granting the reward. It stops the signal, queues the banner and returns true once. `signal.remove()` stops tracking silently. Both leave an existing actor in the world. To keep a collectible gone after reloading, save the collected flag in a [world variable](#world-variables) and check it before registering the signal again
+
+A pickup can also show a count without a scanner target
+
+```lua
+api.ui.pickup{
+    style = "science", amount = 5, text = "Amber Shards",
+    icon = "/Game/Blueprints/Items/Icons/ICO_CrystalScarab_Part",
+    sound = "Audio/SFX_Chirp",
+}
+```
+
+![Five Amber Shards in a science banner](../assets/images/amber-shards.png)
+
+The default `"molar"` banner shows a heading above the item name. The `"science"` banner shows a large number beside the name. Both accept literal text or a language key such as `text = {text = "scale.name"}`. The banner displays the amount you supply. Your script handles the inventory or currency change
+
+For sound alone, a full game path plays an existing sound asset. A relative path starts in your mod's folder
+
+```lua
+api.sound.play("/Game/Audio/Sfx/User_Interface/HUD_Global/Scab/ui_radar_detect_molar_Cue")
+api.sound.play("Audio/SFX_Chirp")
+```
+
 ## Text on a model
 
 ```lua
@@ -278,25 +336,25 @@ api.onWindow{
 
 ## Interactive panels and inventory buttons
 
-`api.ui.inventoryButton{id, label, key, gamepad, onPress}` adds a button to the inventory footer. `key` and `gamepad` are optional Unreal key names. The button id is stable within its mod; translated labels use `{text = "key"}`. Shortcuts work only on the inventory page and are registered in the game's rebindable controls list.
+`api.ui.inventoryButton{id, label, key, gamepad, onPress}` adds a button to the inventory footer. `key` and `gamepad` are optional Unreal key names. The button id is stable within its mod; translated labels use `{text = "key"}`. Shortcuts work only on the inventory page and are registered in the game's rebindable controls list
 
-`api.ui.open{id, title, controls, onClose}` opens a panel on the native window stack. Control types are `text`, `button`, `toggle`, `choice` and `slider`. Controls have unique ids within their panel. The returned handle offers `get(id)`, `set(id, value)`, `close()` and `isOpen()`. Callbacks are isolated per mod, and closing or world travel disposes live references. See [Inventory panels](../advanced/tutorial-panels.md) for the full format and example.
+`api.ui.open{id, title, controls, onClose}` opens a panel on the native window stack. Control types are `text`, `button`, `toggle`, `choice` and `slider`. Controls have unique ids within their panel. The returned handle offers `get(id)`, `set(id, value)`, `close()` and `isOpen()`. Callbacks are isolated per mod, and closing or world travel disposes live references. See [Inventory panels](../advanced/tutorial-panels.md) for the full format and example
 
 ## Chat messages
 
-`api.chat.post(message, {author = "Guide", color = "64DCFF"})` posts to the local player's native chat log. Message and author can be plain strings or localized text keys. Author defaults to the mod id; an empty author omits the prefix. Colors accept `RRGGBB` or `AARRGGBB`. Returns `false` without an available player HUD. See [Chat messages](../examples/tutorial-chat.md) for the example and complete behavior.
+`api.chat.post(message, {author = "Guide", color = "64DCFF"})` posts to the local player's native chat log. Message and author can be plain strings or localized text keys. Author defaults to the mod id; an empty author omits the prefix. Colors accept `RRGGBB` or `AARRGGBB`. Returns `false` without an available player HUD. See [Chat messages](../examples/tutorial-chat.md) for the example and complete behavior
 
 ## Action wheels
 
-`api.ui.wheel{id, title, items, onSelect, onClose}` opens a native wheel for arbitrary mod actions. Items have stable ids, localized labels, optional descriptions/icons and an enabled flag. Eight entries fit each page. The returned handle supports `close()`, `isOpen()` and `setEnabled(id, boolean)`. Returns `nil` without a local player pawn. See [Action wheels](../advanced/tutorial-wheel.md) for the complete format and example.
+`api.ui.wheel{id, title, items, onSelect, onClose}` opens a native wheel for arbitrary mod actions. Items have stable ids, localized labels, optional descriptions/icons and an enabled flag. Eight entries fit each page. The returned handle supports `close()`, `isOpen()` and `setEnabled(id, boolean)`. Returns `nil` without a local player pawn. See [Action wheels](../advanced/tutorial-wheel.md) for the complete format and example
 
 ## Emotes
 
-`api.emotes.list()` returns this mod's declared emote names. `api.emotes.play(name)` submits one through the native player function; it returns `false` without a local pawn and rejects unknown names. Declare entries in the manifest's [emotes](manifest.md#emotes) section. See [Emotes](../advanced/tutorial-emotes.md) for native wheel integration and custom animation authoring.
+`api.emotes.list()` returns this mod's declared emote names. `api.emotes.play(name)` submits one through the native player function; it returns `false` without a local pawn and rejects unknown names. Declare entries in the manifest's [emotes](manifest.md#emotes) section. See [Emotes](../advanced/tutorial-emotes.md) for native wheel integration and custom animation authoring
 
 ## Character reactions
 
-`api.conversation.react(name, actor, options)` registers a native sight reaction using a mod conversation. It accepts optional range, angle, percentage chance, combat/wave permissions and a world-variable condition. Its handle supports `remove()` and `isActive()`. Existing components are restored on removal; added components are disposed with the actor. See [Character reactions](../advanced/tutorial-reactions.md).
+`api.conversation.react(name, actor, options)` registers a native sight reaction using a mod conversation. It accepts optional range, angle, percentage chance, combat/wave permissions and a world-variable condition. Its handle supports `remove()` and `isActive()`. Existing components are restored on removal; added components are disposed with the actor. See [Character reactions](../advanced/tutorial-reactions.md)
 
 ## Actor conversations
 
@@ -316,13 +374,13 @@ local current = api.cosmetics.selected("feet")
 local names = api.cosmetics.list("feet")
 ```
 
-- `select(slot, name)` selects a declared appearance for the local player's character. `nil` clears this mod's selection in that slot. Returns `false` outside an active world. Invalid names or mismatched slots raise an error during play.
-- `selected(slot)` returns this mod's selected appearance name, or `nil`.
-- `list(slot)` returns this mod's declared names for a slot, sorted alphabetically.
+- `select(slot, name)` selects a declared appearance for the local player's character. `nil` clears this mod's selection in that slot. Returns `false` outside an active world. Invalid names or mismatched slots raise an error during play
+- `selected(slot)` returns this mod's selected appearance name, or `nil`
+- `list(slot)` returns this mod's declared names for a slot, sorted alphabetically
 
-Selections are stored per character in the world's save. Guests request changes from the host, which validates the catalog entry and derives character identity from the sending controller. Joining players receive the current selections. Cosmetic components follow the player animation and are hidden from the local first-person view.
+Selections are stored per character in the world's save. Guests request changes from the host, which validates the catalog entry and derives character identity from the sending controller. Joining players receive the current selections. Cosmetic components follow the player animation and are hidden from the local first-person view
 
-The API changes visuals. It does not create or equip inventory items, grant armor bonuses, or define how a player acquires a look. A mod can call it from settings, a building button, a conversation or another gameplay event. See [Cosmetic slots](../examples/tutorial-transmog.md).
+The API changes visuals. It does not create or equip inventory items, grant armor bonuses, or define how a player acquires a look. A mod can call it from settings, a building button, a conversation or another gameplay event. See [Cosmetic slots](../examples/tutorial-transmog.md)
 
 ## World variables
 

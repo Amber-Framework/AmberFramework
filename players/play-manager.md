@@ -14,7 +14,7 @@ Mods are installed and launched with **Grounded 2 Mod Manager** (`Grounded2ModMa
 
 ## Installing mods
 
-1. Open **Grounded 2 Mod Manager** from the Start menu or its desktop shortcut
+1. Open **Grounded 2 Mod Manager** from the Start menu, desktop shortcut or portable folder
 2. Drag a mod folder or a `.zip`, `.rar` or `.7z` archive onto the window
 3. Find the mod under **Installed Mods** and set its switch to **ON**
 
@@ -23,6 +23,13 @@ One archive can install several mods. Installing a mod you already have updates 
 Click a mod to see its picture, description, author, links and settings on the right. **Remove mod** shows the folder it will delete and the folders of any dependent mods you can remove with it
 
 The field above the list searches mod names, authors, descriptions, categories and tags. Next to it you can show the mods of one category or of one author, and sort the list by load order, name, author or install date. Custom in the category list shows the mods with a category of their own. Sorting only changes what you see. The load order stays as it is
+
+### Mods already in the game folder
+
+If the manager finds mods in `Augusta/Content/Paks`, **Manage existing mods** lists them before anything moves. **Open Paks folder** lets you check the files
+
+- **Move to manager** moves the listed mods into your active profile. Each `.pak` stays with its matching `.utoc`, `.ucas`, signature and extra data partitions. You can then change the load order or turn a mod off. LogicMods keep their loader paths during play
+- **Keep in game folder** leaves the files in place. Changing profiles or turning off managed mods has no effect on those files
 
 ## Mod status
 
@@ -45,13 +52,13 @@ Select **Play Modded** to start with the mods you turned on. Select **Play Vanil
 
 If a mod has a problem, **Play Modded** first lists the problems in one window. **Play anyway** skips mods with blocking dependency problems
 
-Mods are added when the game starts and removed when it closes. Only UE4SS and Amber Framework stay in the game folder, from the [first setup](play-setup.md). If the PC or the mod manager crashed during a game, everything is cleaned up the next time the mod manager starts
+Mods are added when the game starts and removed when it closes. UE4SS and Amber Framework stay in the game folder after [first setup](play-setup.md), along with any mods you chose to keep there. If the PC or the mod manager crashed during a game, everything is cleaned up the next time the mod manager starts
 
 With mods active, the version line in the game's main menu ends with "Modded: Amber Framework, N mods"
 
 ### Launch from a shortcut
 
-In **Settings**, find **Play with mods** and press **Create desktop shortcut**. **Grounded 2 with Mods** starts the game with the enabled mods and saved load order, without showing the manager window. Changes made in the manager apply to the next launch through the same shortcut
+Open **Settings**, select **Create desktop shortcut** or press **D**, then confirm with **Create**. **Grounded 2 with Mods** starts the game with the enabled mods and saved load order, without showing the manager window. Changes made in the manager apply to the next launch through the same shortcut
 
 You can also add an argument to a shortcut or run the manager from a command line:
 
@@ -68,13 +75,15 @@ If an enabled mod has a missing dependency or an error, direct launch shows the 
 
 ## Profiles
 
-1. Open **Profiles** and choose **New profile**
+1. Open **Profiles** and choose **New**
 2. Enter a name. Leave **Copy current mods** on to copy the active library, load order and settings
-3. Select the profile and choose **Use profile**
+3. Choose **Create**, then **Switch** to use the new profile
+
+The name beside **Profiles** shows which profile is active. In the **Active profile** list, the same name has **(current)** beside it. To delete a profile, switch to another one first. **Delete** removes the selected profile and its copies of the mods after you confirm
 
 Each profile has its own mods folder, so it can keep different mod versions, settings and load order. The desktop shortcut uses the active profile
 
-Select a profile and choose **Export** to save it as a ZIP with its mods and settings. Open the ZIP through **Import** or drop it onto the manager to add it to **Profiles**. Choose **Use profile** to play with it
+Select a profile and choose **Export** to save it as a ZIP with its mods and settings. Open the ZIP through **Import** or drop it onto the manager to add it to **Profiles**. Choose **Switch** to play with it
 
 ## Load order
 
@@ -96,11 +105,11 @@ A mod's settings are under its description on the right, grouped the way its aut
 
 Developer mode is for making mods. It adds the **Developer** tab and Item Placement in the game's pause menu. Playing with mods does not need it
 
-**When closing** controls the window's Close button. With **Minimize to tray**, select the manager icon in the Windows notification area to open the window again. Right-click the icon and choose **Exit** to quit
+**Behavior on close** controls the window's Close button. With **Minimize to tray**, select the manager icon in the Windows notification area to open the window again. Right-click the icon and choose **Exit** to quit
 
-Turn on **Open after game closes** to show the manager when the next game session ends. This also applies to the desktop shortcut
+Turn on **Reopen launcher when the game closes** to show the manager when the next game session ends. This also applies to the desktop shortcut
 
-**Reset to defaults** fills in the default folders and options. Choose **Save** to apply them
+Choose **Reset to defaults** or press **R** and confirm to fill in the default folders and options. Choose **Save** to apply them
 
 ## Developer tab
 

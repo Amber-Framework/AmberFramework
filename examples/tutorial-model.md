@@ -12,6 +12,8 @@ Finished project: `ModSource/Tutorials/FrostBlade` in the [Modder Kit](https://a
 
 This tutorial makes a sword with its own 3D model. It is based on the Crimson Saber, so it attacks, crafts and saves like the saber, while the game shows your model in the hand, on the ground and in the crafting menu. The finished Frost Blade is in `ModSource/Tutorials/FrostBlade`
 
+The AK-74 in `ModSource/ArsenalWeapons` consumes regular **Splinter Shot**. Its projectile deals spicy damage. If the ammo count stays at zero, check whether you crafted an elemental variant instead. The rifle takes only the plain rounds
+
 Another finished example is the Fire Dagger in `ModSource/ArsenalWeapons`:
 
 ![Fire Dagger in first and third person](../assets/images/fire-dagger.jpg)
@@ -57,6 +59,8 @@ Import the textures into `/Game/Mods/FrostBlade/Textures`:
 ## 4. Material and classes
 
 The model needs a material and the blade's own classes. Both are described in `ModSource/FrostBlade/SourceArt/assets.json`, and **Cook & Pack** builds them:
+
+The [asset entry fields](../reference/models.md#asset-entry-fields) explain the import settings used below
 
 ```json
 {

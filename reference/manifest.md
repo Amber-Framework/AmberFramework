@@ -19,7 +19,7 @@ Row and field names come from the game. Look them up in the [game data export](g
 - [assets](#assets)
 - [Common rules for new rows](#common-rules-for-new-rows)
 - [items](#items), [recipes](#recipes), [buildings](#buildings), [rows](#rows), [imports](#imports)
-- [skins](#skins), [outfits](#outfits), [playerLooks](#playerlooks), [cosmetics](#cosmetics), [colorThemes](#colorthemes), [shop](#shop), [buildSections](#buildsections), [craftSections](#craftsections), [enhancements](#enhancements), [mutations](#mutations), [spawns](#spawns), [places](#places), [storage](#storage), [windows](#windows), [signs](#signs), [markers](#markers), [dataMenu](#datamenu), [world](#world), [teleports](#teleports), [level](#level), [foliage](#foliage), [levels](#levels), [classes and creatures](#classes), [quests](#quests), [speakers](#speakers), [vfx](#vfx), [sounds](#sounds), [music](#music), [ambience](#ambience), [replaceSounds](#replacesounds), [looks](#looks), [events](#events)
+- [skins](#skins), [outfits](#outfits), [playerLooks](#playerlooks), [cosmetics](#cosmetics), [colorThemes](#colorthemes), [shop](#shop), [buildSections](#buildsections), [craftSections](#craftsections), [enhancements](#enhancements), [stats](#stats), [mutations](#mutations), [deathMessages](#deathmessages), [spawns](#spawns), [places](#places), [storage](#storage), [windows](#windows), [signs](#signs), [markers](#markers), [dataMenu](#datamenu), [world](#world), [teleports](#teleports), [level](#level), [foliage](#foliage), [levels](#levels), [classes and creatures](#classes), [quests](#quests), [speakers](#speakers), [vfx](#vfx), [sounds](#sounds), [music](#music), [ambience](#ambience), [replaceSounds](#replacesounds), [looks](#looks), [events](#events)
 - [patches](#patches), [order](#order) and [values](#values)
 - [Rules between mods](#rules-between-mods)
 - [loot](#loot)
@@ -28,7 +28,7 @@ Row and field names come from the game. Look them up in the [game data export](g
 
 ## emotes
 
-Adds entries to the native emote wheel. Each entry has a stable `name`, an optional native `template` row (default `Wave`), `displayName` text key, `animation` montage path, `icon` texture path and `looping` flag. Relative asset paths resolve under `/Game/Mods/<mod id>/`. Without an animation override, each character retains its template's animation. New entries receive unique mod tags and are available without modifying unlock save data.
+Adds entries to the native emote wheel. Each entry has a stable `name`, an optional native `template` row (default `Wave`), `displayName` text key, `animation` montage path, `icon` texture path and `looping` flag. Relative asset paths resolve under `/Game/Mods/<mod id>/`. Without an animation override, each character retains its template's animation. New entries receive unique mod tags and are available without modifying unlock save data
 
 ```lua
 emotes = {
@@ -37,7 +37,7 @@ emotes = {
 }
 ```
 
-The animation must be an `AnimMontage` on the native player skeleton. See [Emotes](../advanced/tutorial-emotes.md) for the full field list, the animation cooking format and the script API.
+The animation must be an `AnimMontage` on the native player skeleton. See [Emotes](../advanced/tutorial-emotes.md) for the full field list, the animation cooking format and the script API
 
 ## Shape of a manifest
 
@@ -135,6 +135,7 @@ items = {
 | `ammo` | Ammunition of a ranged weapon: `{{item = "SplinterShot", attack = {table = attackTable, row = "MyMod_Shot"}}}`. `item` is a full row name |
 | `ammoFor` | Makes the item ammunition of existing weapons: `{like = "Arrow", attack = {table = attackTable, row = "MyMod_Shot"}}` adds it to every weapon that takes the game's Arrow, a mod's own bow with Arrow included. `weapons = {"Bow"}` names weapons by row name instead or as well. The weapon's own ammo stays |
 | `model` | Name of the item's entry in `SourceArt/assets.json`. The item then uses its own classes, see [Models](models.md) |
+| `eggGuards` | Creature tags for the danger and proximity effects of a hauled egg. An empty list clears the inherited effects. See [Custom Mount](../advanced/tutorial-mount.md#4-the-egg) |
 | `inspectModel` | Name of an item model entry with `inspect` enabled, for its separate preview actor ([Inspect actors](models.md#inspect-actors)) |
 | `helmetOverlay` | Texture object path for the native helmet HUD overlay ([Helmet overlays](item-fields.md#helmet-overlays)) |
 
@@ -329,15 +330,15 @@ playerLooks = {{
 | `mesh` | Alternative to `body`/`head`: one combined mesh with the game's body/head material-slot layout |
 | `template` | With `mesh`, the native character whose material masks split body and head. Defaults to a fixed `character` target and must be explicit with `character = "Any"` |
 
-Paths may be relative to `/Game/Mods/<mod id>/` or full asset paths. All meshes must use the native player skeleton, `/Game/_Augusta/Art/Characters/Player_Male01/SK_Male_Teen_01_Skeleton`. A different skeleton is rejected before changing the character. The framework does not retarget rigs at runtime.
+Paths may be relative to `/Game/Mods/<mod id>/` or full asset paths. All meshes must use the native player skeleton, `/Game/_Augusta/Art/Characters/Player_Male01/SK_Male_Teen_01_Skeleton`. A different skeleton is rejected before changing the character. The framework does not retarget rigs at runtime
 
-The first matching entry in the last enabled mod wins for the local player's character. A choice with no matching entry restores the original meshes, materials and hair. The selected profile is reapplied when a world loads. First-person arms and equipment keep their own components. Appearance selections are sent through the host to other players.
+The first matching entry in the last enabled mod wins for the local player's character. A choice with no matching entry restores the original meshes, materials and hair. The selected profile is reapplied when a world loads. First-person arms and equipment keep their own components. Appearance selections are sent through the host to other players
 
-Tutorial: [Replace a player character](../advanced/tutorial-player.md).
+Tutorial: [Replace a player character](../advanced/tutorial-player.md)
 
 ## cosmetics
 
-A catalog of skeletal appearances selected by a mod's script through [api.cosmetics](scripting.md#cosmetic-slots). The framework creates visual components following the player's animated bones; equipped items and their stats stay in the game's equipment system.
+A catalog of skeletal appearances selected by a mod's script through [api.cosmetics](scripting.md#cosmetic-slots). The framework creates visual components following the player's animated bones; equipped items and their stats stay in the game's equipment system
 
 ```lua
 cosmetics = {
@@ -358,9 +359,9 @@ cosmetics = {
 | `parts` | Alternative to `mesh`/`femaleMesh`: one to eight tables with those mesh fields |
 | `hide` | Native visuals to hide: `head`, `chest`, `arms`, `legs`, `hair`, `headSkin`, `bodySkin`. Omitted means no native visuals are hidden |
 
-Paths may be relative to `/Game/Mods/<mod id>/` or full asset paths. The meshes carry their own materials. Slot declarations alone do not force an appearance: the mod chooses one through the API. Selections persist per character and world. The last enabled mod with a selected appearance wins for a shared slot.
+Paths may be relative to `/Game/Mods/<mod id>/` or full asset paths. The meshes carry their own materials. Slot declarations alone do not force an appearance: the mod chooses one through the API. Selections persist per character and world. The last enabled mod with a selected appearance wins for a shared slot
 
-Changing the catalog requires a restart. Selecting an already declared appearance applies live. A toggle, wardrobe interface, station, clothing assets and unlock rules belong in the mod. Example: [Transmog](../examples/tutorial-transmog.md).
+Changing the catalog requires a restart. Selecting an already declared appearance applies live. A toggle, wardrobe interface, station, clothing assets and unlock rules belong in the mod. Example: [Transmog](../examples/tutorial-transmog.md)
 
 ## colorThemes
 
@@ -487,6 +488,107 @@ enhancements = {
 | `icon` | Picture of its choice at the station. Default: Mighty's |
 | `slotImage` | Picture behind the weapon's slot. Default: Mighty's |
 
+## deathMessages
+
+Each entry creates a row in `/Game/Blueprints/Attacks/Table_DeathMessages.Table_DeathMessages`. In a mod called `SickleTest`, the short name `Sickle` becomes `SickleTest_Sickle`
+
+```lua
+local attacks = "/Game/Blueprints/Attacks/AllAttacks.AllAttacks"
+local message = {handle = {
+    table = "/Game/Blueprints/Attacks/Table_DeathMessages.Table_DeathMessages",
+    row = "SickleTest_Sickle",
+}}
+return {
+    deathMessages = {
+        {name = "Sickle", template = "PvP", death = {"cut.death"}, downed = {"cut.downed"}},
+    },
+    rows = {
+        {table = attacks, template = "SwordAntRed", name = "Cut", fields = {
+            DeathNotification = message,
+            ["DamageData.DeathNotification"] = message,
+        }},
+    },
+    patches = {
+        {table = attacks, row = {"AntWorker", "AntLunge", "AntWorkerBite"}, set = {
+            DeathNotification = message,
+            ["DamageData.DeathNotification"] = message,
+        }},
+    },
+}
+```
+
+`death` and `downed` take lists of keys from the mod's [language files](../examples/tutorial-localization.md). For example, in `text/enus.json`
+
+```json
+{
+    "cut.death": "Killed by Amber Framework. How is that even possible?",
+    "cut.downed": "Amber Framework knocked you down. Again?"
+}
+```
+
+The red worker ant uses several attacks. The patch covers all three so the same message appears whichever hit kills you. The new attack `SickleTest_Cut` uses the same message
+
+![The death screen reads Killed by Amber Framework. How is that even possible?](../assets/images/amber-death.png)
+
+The template defaults to `PvP`. It supplies the icon and any omitted downed messages. To replace the icon, set `icon` to a texture object path. Charged hits have separate fields under `ChargedDamageData` and `PerfectChargedDamageData`. See [Native attack fields](native-attack-fields.md)
+
+## stats
+
+A sickle can count kills independently from an axe. The clone keeps the axe counter's creature filters and replaces its attack filter. The attack must carry the same tag in `Tags`
+
+```lua
+local axe = "/Game/Design/Perks/Stats/Kills/Items/Stat_Kills_Axe.Stat_Kills_Axe"
+return {
+    gameplayTags = {"Stats.Attacks.Sickle"},
+    patches = {
+        {table = "/Game/Blueprints/Attacks/AllAttacks.AllAttacks", row = "SwordAntRed", set = {
+            Tags = {struct = {GameplayTags = {array = {
+                {tag = "Stats.Attacks.Sword"},
+                {tag = "Stats.Attacks.RedAntWeapon"},
+                {tag = "Stats.Attacks.Sickle"},
+            }}}},
+        }},
+    },
+    stats = {
+        {name = "Sickle", template = axe, scope = "player", attackTags = {"Stats.Attacks.Sickle"}},
+    },
+    mutations = {
+        {name = "Master", tab = "Combat", before = "KillFists",
+         text = "master.name", description = "master.desc", counter = {stat = "Sickle"},
+         tiers = {{at = 1, text = "master.tier", description = "master.goal", effects = {"LuckAllPerk"}}}},
+    },
+}
+```
+
+The first swing of the Red Ant Sword now counts toward Sickle Master and keeps its original sword and red ant weapon tags. For a custom sickle, put the same `Tags` value in the fields of each attack that should count, including combo finishers. Keep any other tags you still need in the array
+
+In `text/enus.json`, give the mutation a name and a goal the player can check
+
+```json
+{
+    "master.name": "Sickle Master",
+    "master.desc": "Defeat a creature with a sickle",
+    "master.tier": "Sickle Master",
+    "master.goal": "One sickle kill"
+}
+```
+
+Land the killing blow on a red worker ant with the first swing, then open Mutations and select Sickle Master under Fighting Styles
+
+![Sickle Master unlocked with the Loot Luck effect](../assets/images/sickle-master.png)
+
+`scope = "player"` registers a counter on each player state. `scope = "world"` registers one on the game state. The name identifies the counter in saves, so keep it stable between releases
+
+To change the original axe counter instead, this entry lets sickle kills count toward it too
+
+```lua
+stats = {
+    {patch = axe, attackTags = {"Stats.Attacks.Axe", "Stats.Attacks.Sickle"}},
+}
+```
+
+Both forms accept `fields` for native properties of the stat, such as `fields = {DisplayString = {text = "counter.title"}}`. The fields depend on the template's class. To add the sickle tag to a custom attack, its `rows.fields` can include `Tags = {struct = {GameplayTags = {array = {{tag = "Stats.Attacks.Sickle"}}}}}`. Include any other tags the attack needs in the same array
+
 ## mutations
 
 Mutations on the game's Mutations screen, each with tiers the game unlocks from a counter. Tutorial: [Mutations](../examples/tutorial-mutation.md)
@@ -508,8 +610,10 @@ mutations = {
 | `text`, `description` | Its name and description on the screen |
 | `icon` | Its picture, a texture of the mod. Default: Royal Termissary's |
 | `tab` | The group on the screen. `Abilities` (shown as Combat Abilities), `Exploration` (default) or `Survival`: the player turns it on. `Combat`: passive, it works on the player from its first tier, and not while the player rides a buggy. `Ants`, `Ladybugs`, `Spiders` or `ToeBiter`: passive, it works on that kind of buggy while the player rides it |
-| `counter` | `{variable = name}`, a [world variable](scripting.md#world-variables) of the mod, or `{stat = path}`, one of the game's counters such as `/Game/Design/Perks/Stats/Discoveries/Stat_Discover_AllPOI.Stat_Discover_AllPOI` |
+| `counter` | `{variable = name}`, a [world variable](scripting.md#world-variables) of the mod, `{stat = "Sickle"}` for a [custom stat](#stats), or `{stat = path}`, one of the game's counters such as `/Game/Design/Perks/Stats/Discoveries/Stat_Discover_AllPOI.Stat_Discover_AllPOI` |
 | `tiers` | Each tier: `at`, the counter value that unlocks it, higher than the tier before; `text`, its line in the list; `description`, the goal shown until it is reached; `effects`, full rows of `Table_StatusEffects` it gives |
+
+`before` or `after` takes another mutation's full row name in the same tab. The equivalent [order](#order) entry for the example above is `{table = "PerksTable", row = "SickleTest_Master", before = "KillFists"}`
 
 A mutation that is on gives the effects of its highest tier. A buggy's mutation counts by a world variable of the mod: the game counts its own buggy mutations for each buggy, so the framework raises a mod's from the variable, for every player
 

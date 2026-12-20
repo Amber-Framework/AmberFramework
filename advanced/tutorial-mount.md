@@ -10,7 +10,7 @@ nav_order: 54.5
 
 Finished project: `ModSource/Tutorials/CustomMount` in the [Modder Kit](https://amber-framework.github.io/AmberFramework/files.html#AmberFramework-ModderKit.zip)
 
-Custom Mount adds a rideable chest with a hinged lid. Incubate a Red Soldier Ant Egg at a Hatchery with two plant fibers, then hatch the chest and equip an Ant Saddle. Its bite and recruitment ability use the game's buggy controls. The Buffin' Barrel evolves it with two acorn shells, raising its health to 400. Riding it unlocks two tiers of Rider Vigor
+Custom Mount adds a rideable chest with a hinged lid. Craft a Gilded Mimic Egg from one Acorn Shell and two Sap. Incubate it at a Hatchery with two Plant Fiber, then hatch the chest and equip an Ant Saddle. Its bite and recruitment ability use the game's buggy controls. The Buffin' Barrel evolves it with two acorn shells, raising its health to 400. Riding it unlocks two tiers of Rider Vigor
 
 ![The Chest Mount with its saddle and rider](../assets/images/custom-mount.png)
 
@@ -86,32 +86,50 @@ Open `Hatching/DA_Hatch`, a **Hatching Data Asset**:
 | `Ratio` | 1 |
 | `bHatchTamed` | True |
 
-The ready-to-hatch item copies `AntHatch` and assigns that asset to `HatchData`. Its `inspectModel` uses the chest preview actor. The recipe also copies `AntHatch`, which places production in the Hatchery:
+The egg you carry and the mount you hatch use separate item rows. The Hatchery shows the input icon beside the ingredients and the output icon in the recipe list. Assign `eggIcon` to both rows to show the gold shell in both places
 
 ```lua
+local eggIcon = {unreal = '"/Game/Blueprints/Items/Icons/ICO_Easter_Egg_Node_E.ICO_Easter_Egg_Node_E"'}
 local root = "/Game/Mods/CustomMount/"
-
-items = {
-    {name = "Egg", template = "AntHatch", displayName = "mount.name", description = "egg.description",
-        inspectModel = "MountPreview", fields = {HatchData = root .. "Hatching/DA_Hatch.DA_Hatch"}},
-},
-recipes = {
-    {name = "Hatch", template = "AntHatch", crafts = "Egg", unlocked = true,
-        ingredients = {{item = "Taming_EggAnt", count = 1}, {item = "FiberRaw", count = 2}}, hours = 0.1},
-},
+return {
+    items = {
+        {name = "GildedEgg", template = "Taming_EggAnt", displayName = "egg.name", description = "egg.carry",
+            model = "GildedEgg", inspectModel = "GildedEgg",
+            eggGuards = {"Stats.Creatures.Ant.Worker.Black", "Stats.Creatures.Ladybug.Normal"},
+            fields = {Icon = eggIcon, ["HaulingData.OverrideHaulingIcon"] = eggIcon}},
+        {name = "Egg", template = "AntHatch", displayName = "mount.name", description = "egg.description", inspectModel = "MountPreview",
+            fields = {Icon = eggIcon, HatchData = root .. "Hatching/DA_Hatch.DA_Hatch", ["InspectData.ModelScale"] = 0.8}},
+    },
+    recipes = {
+        {name = "GildedEgg", template = "Torch", crafts = "GildedEgg", unlocked = true,
+            ingredients = {{item = "AcornShell", count = 1}, {item = "Sap", count = 2}}},
+        {name = "Hatch", template = "AntHatch", crafts = "Egg", unlocked = true,
+            ingredients = {{item = "CustomMount_GildedEgg", count = 1}, {item = "FiberRaw", count = 2}}, hours = 0.1},
+    },
+}
 ```
 
-`crafts` names the ready-to-hatch item, `unlocked` makes the recipe known and `hours` sets its production time in game hours. The wild egg is held in the main hand when incubation starts. See [Recipes](../reference/manifest.md#recipes) for the remaining keys
+The first recipe makes the egg by hand. Pick it up from the ground and bring it to the Hatchery. Select **Chest Mount** and start incubation. With `hours = 0.1`, the egg takes six in-game minutes to hatch
+
+The `GildedEgg` entry in `SourceArt/assets.json` uses the game's ant egg mesh with the gold Easter egg material. It provides the world, equipped and inspection actors. The finished item uses `MountPreview` so the recipe shows the creature inside
+
+### Which creatures guard the egg?
+
+`eggGuards` takes creature gameplay tags. This egg lists black worker ants and ladybugs. To include red worker ants, add `"Stats.Creatures.Ant.Worker.Brown"` to the list. To remove the inherited guards entirely, use `eggGuards = {}`. Omitting the field keeps the template's behavior
 
 ![Chest Mount selected in the Hatchery](../assets/images/custom-mount-hatchery.png)
 
 ## 5. Storage and evolution
 
-The Ant Nest stores the mount. The registration script adds its character row to the nest's `AllowedSpecies` array. The Buffin' Barrel entry in `DA_BuggyBuffing.Buggies` names two classes: the base chest and `BP_CustomMount_Evolved`. The second tier references the evolution recipe `CustomMount_Evolve`
+Build a **Chest Mount Nest** with the same materials as the Ant Nest. It uses the Ant Nest model with wooden walls, gold trim and a chest sign
+
+In `SourceArt/assets.json`, the `ChestNest` building inherits from `NestAntRed`. The materials list changes the trim and walls. The `Plane` component uses `MI_ChestNestSign` for the sign. In `content/mount.lua`, `AllowedSpecies` on `BP_ChestNest` lists only `CustomMount_Chest`. The standard Ant Nest keeps its own species list
+
+The Buffin' Barrel entry in `DA_BuggyBuffing.Buggies` names two classes: the base chest and `BP_CustomMount_Evolved`. The second tier references the evolution recipe `CustomMount_Evolve`
 
 Both classes share `CustomMount_Chest` as their character row. The evolved class supplies the larger model and 400 wild and tamed health. Its asset declaration keeps that class loaded and registers its far record
 
-The script registers these entries through `api.onContentReady`, then updates restored nest instances through `api.onWorld`. `api.onBuilding` handles newly placed nests. These callbacks are described in [Scripting](../reference/scripting.md)
+The script registers the saddle and evolution entries through `api.onContentReady` and `api.onWorld`. These callbacks are described in [Scripting](../reference/scripting.md)
 
 ## 6. Riding progress
 
@@ -121,7 +139,7 @@ The map-load and world-ready callbacks bracket automatic saved mounting. That ke
 
 ## Check
 
-[Build and install](../reference/build.md) the mod. Hold a Red Soldier Ant Egg and incubate Chest Mount at a Hatchery. Hatch it, equip an Ant Saddle and ride it. Evolve it at a Buffin' Barrel, then save and load the world
+[Build and install](../reference/build.md) the mod. Pick up a Gilded Mimic Egg and incubate Chest Mount at a Hatchery. Hatch it, equip an Ant Saddle and ride it. Store it in a Chest Mount Nest, save and reload the world, then summon it. Evolve it at a Buffin' Barrel
 
 Next: [Terminal dialogs](tutorial-dialogs.md)
 <!-- {% endraw %} -->

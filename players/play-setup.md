@@ -8,21 +8,30 @@ nav_order: 1
 
 # First setup
 
-Choose the [installer](https://amber-framework.github.io/AmberFramework/files.html#Grounded2ModManager-Setup.exe) or the [launcher ZIP](https://amber-framework.github.io/AmberFramework/files.html#Grounded2ModManager.zip)
+Close Grounded 2 and choose one download
 
-- With the installer, close Grounded 2, run `Grounded2ModManager-Setup.exe`, and open **Grounded 2 Mod Manager** from the Start menu or desktop shortcut
-- With the launcher ZIP, extract the folder and run `Grounded2ModManager.exe`
+- **[Installer](https://amber-framework.github.io/AmberFramework/files.html#Grounded2ModManager-Setup.exe)**. Run `Grounded2ModManager-Setup.exe`, then open **Grounded 2 Mod Manager** from the Start menu or the desktop shortcut
+- **[Portable ZIP](https://amber-framework.github.io/AmberFramework/files.html#Grounded2ModManager.zip)**. Extract the whole archive into an empty folder and run `Grounded2ModManager.exe` from there
 
-On first start the mod manager finds the game and sets up UE4SS, Amber Framework, and the in-game Mods screen
+## First launch
 
-To try the examples, download the [Example Pack](https://amber-framework.github.io/AmberFramework/files.html#AmberFramework-ExamplePack.zip) and drag its ZIP into the mod manager
+The manager looks for Grounded 2. If it cannot find the game, open **Settings** and select the folder that contains `Augusta` under **Game folder**
 
-If the game already has UE4SS, the mod manager leaves it as it is. The framework is built for the UE4SS that comes with the mod manager. With another version, the mod manager does not install the framework and says why
+Amber Framework and the examples need UE4SS. The manager installs the bundled loader, Amber Framework and the in-game Mods menu on first launch. If you already have UE4SS, the manager leaves it in place. If the versions are incompatible, back up your loader and its mods before switching to the bundled version
 
-Run a newer installer to update the manager. Close the manager and finish any game session before updating
+To try the [Example Pack](https://amber-framework.github.io/AmberFramework/files.html#AmberFramework-ExamplePack.zip), drag the ZIP onto the manager window. Choose the mods you want under **Installed Mods**, then select **Play Modded**
 
-Remove **Grounded 2 Mod Manager** through Windows **Settings > Apps**. Updates and removal keep your settings, profiles and installed mods
+## Updating
 
-To remove the game's mod loader too, delete `dwmapi.dll` and the `ue4ss` folder from `Augusta\Binaries\Win64` in the game folder
+Close the game and the manager first
+
+- If you used the installer, run the new installer. It finds the previous folder and replaces the program files
+- If you use the portable version, extract the new ZIP into an empty folder. Both versions use the same settings, profiles and mods for your Windows account
+
+## Removing the manager
+
+For an installed copy, open Windows **Settings > Apps** and uninstall **Grounded 2 Mod Manager**. For a portable copy, remove the extracted program folder. Keep any mods you placed there yourself
+
+Uninstalling the manager leaves your profiles, mods and the game's UE4SS installation in place
 
 <!-- {% endraw %} -->

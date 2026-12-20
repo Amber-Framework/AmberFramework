@@ -23,6 +23,7 @@ Pages that describe one part of the framework in full. Use them when you know wh
 | [Native status-effect fields](native-effect-fields.md) | Effect types, duration, damage filters, flags, presentation and actors |
 | [Native building fields](native-building-fields.md) | Placement, grid variants, coziness, previews and saved pivot updates |
 | [Native creature-row fields](native-creature-fields.md) | Names, placement, taming, pets, mounting and summon settings |
+| [Native attack fields](native-attack-fields.md) | Damage, stamina, hit rules, projectiles, animations and death messages |
 | [Native mutation fields](native-mutation-fields.md) | Progression counters, tier conditions, rewards and character filters |
 | [Native values](native-values.md) | Structure members, enum choices and value syntax |
 | [Models](models.md) | Static and skeletal models, materials, placement, the Item Placement screen |

@@ -74,6 +74,8 @@ mutations = {
 
 [All the keys of a mutation](../reference/manifest.md#mutations) are in the manifest reference
 
+For a weapon that tracks its own kills, [clone a stat](../reference/manifest.md#stats) and use its name in `counter.stat`. To place Lucky Streak ahead of another mutation in its tab, set `before` to that mutation's full row name
+
 For direct changes to `PerksTable`, see [Native mutation fields](../reference/native-mutation-fields.md), including tier conditions, recipe rewards and character filters
 
 ## 4. The icon

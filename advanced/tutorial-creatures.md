@@ -60,6 +60,8 @@ return {
 
 The `creature` entry of `SourceArt/assets.json` makes the class `Creatures/BP_GiantAphid_Aphid` and its AI class `Creatures/BP_GiantAphid_AphidAI`. The mod's id in the name keeps them apart from the game's `BP_Aphid` and from other mods' classes
 
+The [asset entry fields](../reference/models.md#asset-entry-fields) explain the import settings used below
+
 ```json
 {"type": "creature", "name": "Aphid", "template": "Aphid", "skeletal": "Meshes/SK_GiantAphid", "scale": 2,
  "materials": {"M_MagicHat": "Materials/MI_GiantAphid_Hat", "M_CoolGlasses": "Materials/MI_GiantAphid_Glasses"}}
@@ -112,6 +114,12 @@ The supplied FBX is ready for import. `SourceArt/assets.json` assigns the native
 ### Own skeleton and animations
 
 The **Custom Creature Rig** example is in `ModSource/Tutorials/ChestMimic`. Its skeleton has a root, a body and a hinged lid. Open `Animation/ABP_ChestMimic` in Unreal to see how the creature moves. Its parent, **Character Anim Instance**, supplies **Is Moving**. A **Blend Poses by Bool** node uses that value to switch between `AS_Idle` and `AS_Hop`. The **DefaultSlot** node before **Output Pose** lets the bite montage take over
+
+The Mimic inherits two drops from the Larva. In `content/mimic.lua`, its `loot` rules remove Larva Spike and Acid Gland and add two Acorn Shells and two Sap. Changing the drops alone would still leave larva parts on the ground
+
+When a player harvests the chest, the game runs the effect named in `DeathDestroyEffect`. The Mimic has its own `DA_MimicLoot` and a child of the game's `BP_VFX_DeadInsect_Loot`. The script in `content/scripts/harvest.lua` assigns the base to `InsectBodyBP` and the lid, latch and four fangs to `InsectParts`. Each part inherits physics from `BP_InsectPart`. The script enables continuous collision detection for the small pieces and gives the lid a stronger push than the base. Edit the part Blueprints in Unreal, or change their offsets and materials in `SourceArt/debris.json` and rebuild from source
+
+The bite uses `SoundFX` for the lid opening and `HitSFX` for the wooden knock on contact. The creature's `sounds` table handles flinching and death
 
 ![The Chest Mimic opening its hinged lid during the bite animation](../assets/images/chest-mimic.jpg)
 
@@ -247,7 +255,7 @@ creatures = {
 
 ## Check
 
-[Build and install](../reference/build.md) the mod. Visit the habitat east of the Snackbar. Giant Aphids use the new model, name and health values. With Custom Creature Rig enabled, strike the Chest Mimic. It hops toward the player and lunges as its lid snaps shut
+[Build and install](../reference/build.md) the mod. Visit the habitat east of the Snackbar. Giant Aphids use the new model, name and health values. With Custom Creature Rig enabled, strike the Chest Mimic. It hops toward the player and lunges as its lid snaps shut. Harvest it for two Acorn Shells and two Sap
 
 Next: [Custom mounts](tutorial-mount.md)
 <!-- {% endraw %} -->
