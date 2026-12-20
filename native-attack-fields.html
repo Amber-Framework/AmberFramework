@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native attack fields | Amber Framework</title><link rel="stylesheet" href="docs.css">
+<script src="search-data.js" defer></script><script src="search.js" defer></script><script src="interactions.js" defer></script></head>
+<body><header class="header"><div class="bar">
+<a class="brand" href="index.html"><img src="assets/amber-icon.png" alt="">Amber Framework</a>
+<nav class="top-nav" aria-label="Sections"><a href="players.html">Play</a><a href="develop.html">Develop</a><a href="mods.html">Mods</a><a href="reference.html" aria-current="page">Reference</a><a href="troubleshooting.html">Help</a></nav>
+<div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details open><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-attack-fields.html" aria-current="page">Native attack fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Game data fields</p><article><h1 id="native-attack-fields">Native attack fields</h1>
+<p>A Red Ant Sword swing has separate damage records for ordinary, charged and perfectly timed hits. This patch changes the ordinary hit and its stamina cost while leaving the charged hits alone</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">attacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/AllAttacks.AllAttacks&quot;</span></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">attacks</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SwordAntRed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">[</span><span class="s2">&quot;DamageData.Damage&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">StaminaCost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>For a separate attack, use the same assignments in <code>rows.fields</code> and point the weapon's combo at the new row. See <a href="manifest.html#deathmessages">custom death messages</a> and <a href="manifest.html#stats">kill counters</a></p>
+<p>The examples below are independent assignments. The last column names a game row that uses the sample value. A dash marks a shorter example. An array replaces the entire list. A dotted field changes one member of a structure</p>
+<h2 id="damage-and-charging">Damage and charging</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DamageData</code></td>
+<td><code>FDamageData</code></td>
+<td><code>["DamageData.Damage"] = 30</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>DamageDataSecondary</code></td>
+<td><code>TArray&lt;FDamageData&gt;</code></td>
+<td><code>["DamageDataSecondary"] = {array = {{struct = {Damage = 10}}}}</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>ChargedDamageData</code></td>
+<td><code>FDamageData</code></td>
+<td><code>["ChargedDamageData.Damage"] = 30</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>PerfectChargedDamageData</code></td>
+<td><code>FDamageData</code></td>
+<td><code>["PerfectChargedDamageData.Damage"] = 30</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>PerfectChargedWindow</code></td>
+<td><code>float</code></td>
+<td><code>["PerfectChargedWindow"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bCancelable</code></td>
+<td><code>bool</code></td>
+<td><code>["bCancelable"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bRestartReloadIfInterrupted</code></td>
+<td><code>bool</code></td>
+<td><code>["bRestartReloadIfInterrupted"] = true</code></td>
+<td><code>HarpoonArrowUnderwater</code></td>
+</tr>
+<tr>
+<td><code>bCanBeTriggeredWhileBlocking</code></td>
+<td><code>bool</code></td>
+<td><code>["bCanBeTriggeredWhileBlocking"] = false</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ChargeTime</code></td>
+<td><code>float</code></td>
+<td><code>["ChargeTime"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bChargeHoldChainsAttack</code></td>
+<td><code>bool</code></td>
+<td><code>["bChargeHoldChainsAttack"] = true</code></td>
+<td><code>BuildModeRepair</code></td>
+</tr>
+<tr>
+<td><code>bShowChargeCrosshair</code></td>
+<td><code>bool</code></td>
+<td><code>["bShowChargeCrosshair"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bCanStartAttackWithoutStaminaRequirements</code></td>
+<td><code>bool</code></td>
+<td><code>["bCanStartAttackWithoutStaminaRequirements"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bCanChargeWithoutStaminaRequirements</code></td>
+<td><code>bool</code></td>
+<td><code>["bCanChargeWithoutStaminaRequirements"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reach-and-targeting">Reach and targeting</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Range</code></td>
+<td><code>float</code></td>
+<td><code>["Range"] = 0.0</code></td>
+<td><code>LeechMelee</code></td>
+</tr>
+<tr>
+<td><code>ChargedRange</code></td>
+<td><code>float</code></td>
+<td><code>["ChargedRange"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>OverrideTraceRadius</code></td>
+<td><code>float</code></td>
+<td><code>["OverrideTraceRadius"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>OverrideCrossTraceRadius</code></td>
+<td><code>TOptional&lt;float&gt;</code></td>
+<td><code>["OverrideCrossTraceRadius"] = {unreal = [=[()]=]}</code></td>
+<td><code>SwordAntRed</code></td>
+</tr>
+<tr>
+<td><code>ConeAngle</code></td>
+<td><code>float</code></td>
+<td><code>["ConeAngle"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ConeBaseDirectionAngle</code></td>
+<td><code>float</code></td>
+<td><code>["ConeBaseDirectionAngle"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ConeBaseDirectionSymetry</code></td>
+<td><code>bool</code></td>
+<td><code>["ConeBaseDirectionSymetry"] = true</code></td>
+<td><code>MantisGreatCleave</code></td>
+</tr>
+<tr>
+<td><code>bIgnoreVisibilityCheck</code></td>
+<td><code>bool</code></td>
+<td><code>["bIgnoreVisibilityCheck"] = true</code></td>
+<td><code>ArcRMKIIPillar</code></td>
+</tr>
+<tr>
+<td><code>bWantsMotionWarping</code></td>
+<td><code>bool</code></td>
+<td><code>["bWantsMotionWarping"] = true</code></td>
+<td><code>DaggersWeaverFangDashStrike</code></td>
+</tr>
+<tr>
+<td><code>AttackWarpMaxDistance</code></td>
+<td><code>float</code></td>
+<td><code>["AttackWarpMaxDistance"] = 600.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>AttackWarpSphereRadius</code></td>
+<td><code>float</code></td>
+<td><code>["AttackWarpSphereRadius"] = 600.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>AttackWarpAllowedAngle</code></td>
+<td><code>float</code></td>
+<td><code>["AttackWarpAllowedAngle"] = 90.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="timing-noise-and-hit-rules">Timing, noise and hit rules</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Duration</code></td>
+<td><code>float</code></td>
+<td><code>["Duration"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bInfiniteDuration</code></td>
+<td><code>bool</code></td>
+<td><code>["bInfiniteDuration"] = true</code></td>
+<td><code>SpiderAugustaWeb_Mounted_SpeedBoostAttack</code></td>
+</tr>
+<tr>
+<td><code>SoundIntensity</code></td>
+<td><code>float</code></td>
+<td><code>["SoundIntensity"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>SoundRange</code></td>
+<td><code>float</code></td>
+<td><code>["SoundRange"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>HitResolutionType</code></td>
+<td><code>EAttackHitType</code></td>
+<td><code>["HitResolutionType"] = {unreal = [=[AOE]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bCanAOEHitBurrowedTargets</code></td>
+<td><code>bool</code></td>
+<td><code>["bCanAOEHitBurrowedTargets"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bIsHostile</code></td>
+<td><code>uint8</code></td>
+<td><code>["bIsHostile"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bIgnoreFriendliesEvenIfIsHostileFalse</code></td>
+<td><code>uint8</code></td>
+<td><code>["bIgnoreFriendliesEvenIfIsHostileFalse"] = true</code></td>
+<td><code>OmniToolChopping_Tier1</code></td>
+</tr>
+<tr>
+<td><code>bAlwaysHitFriendlies</code></td>
+<td><code>uint8</code></td>
+<td><code>["bAlwaysHitFriendlies"] = true</code></td>
+<td><code>LadybugBuggy_Turret_WaterSizzleReduction</code></td>
+</tr>
+<tr>
+<td><code>AlwaysHitTargetsWithTags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td><code>["AlwaysHitTargetsWithTags"] = {unreal = [=[()]=]}</code></td>
+<td><code>SwordAntRed</code></td>
+</tr>
+<tr>
+<td><code>bFriendlyFire</code></td>
+<td><code>uint8</code></td>
+<td><code>["bFriendlyFire"] = true</code></td>
+<td><code>AntBlackLunge</code></td>
+</tr>
+<tr>
+<td><code>bIgnoreOwner</code></td>
+<td><code>uint8</code></td>
+<td><code>["bIgnoreOwner"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bIgnoreParentActor</code></td>
+<td><code>uint8</code></td>
+<td><code>["bIgnoreParentActor"] = true</code></td>
+<td><code>LadybugBuggy_Turret_WaterRound_AntiFlyer</code></td>
+</tr>
+<tr>
+<td><code>bDropHauledItems</code></td>
+<td><code>uint8</code></td>
+<td><code>["bDropHauledItems"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>FireAttackOnFullCharge</code></td>
+<td><code>uint8</code></td>
+<td><code>["FireAttackOnFullCharge"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bCancelChargeAttackIfReleasingBeforeFullyCharged</code></td>
+<td><code>uint8</code></td>
+<td><code>["bCancelChargeAttackIfReleasingBeforeFullyCharged"] = false</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bEndAttackOnHit</code></td>
+<td><code>uint8</code></td>
+<td><code>["bEndAttackOnHit"] = true</code></td>
+<td><code>BeeStingCharged</code></td>
+</tr>
+<tr>
+<td><code>TagsNotEndingAttackOnHit</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td><code>["TagsNotEndingAttackOnHit"] = {struct = {GameplayTags = {array = {{tag = "Stats.Creatures.Gnat"}}}}}</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>bHitFrameLoops</code></td>
+<td><code>uint8</code></td>
+<td><code>["bHitFrameLoops"] = true</code></td>
+<td><code>FIreworksLauncherAttack</code></td>
+</tr>
+<tr>
+<td><code>bIsJumpAttack</code></td>
+<td><code>uint8</code></td>
+<td><code>["bIsJumpAttack"] = true</code></td>
+<td><code>CricketAttackLeapOfFaith</code></td>
+</tr>
+<tr>
+<td><code>bChargeHitOnlyOnCharacter</code></td>
+<td><code>uint8</code></td>
+<td><code>["bChargeHitOnlyOnCharacter"] = true</code></td>
+<td><code>SpiderAugustaWeb_Mounted_SpeedBoostAttack</code></td>
+</tr>
+<tr>
+<td><code>bSelfDestruct</code></td>
+<td><code>uint8</code></td>
+<td><code>["bSelfDestruct"] = true</code></td>
+<td><code>BombUnderwater</code></td>
+</tr>
+<tr>
+<td><code>bDestroyTarget</code></td>
+<td><code>uint8</code></td>
+<td><code>["bDestroyTarget"] = true</code></td>
+<td><code>KoiEat</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-and-stamina">AI and stamina</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIParams</code></td>
+<td><code>FAttackAIParams</code></td>
+<td><code>["AIParams.MaxDist"] = 350</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>StaminaCost</code></td>
+<td><code>int32</code></td>
+<td><code>["StaminaCost"] = 0</code></td>
+<td><code>AntRedShieldDamage</code></td>
+</tr>
+<tr>
+<td><code>ChargedStaminaCost</code></td>
+<td><code>int32</code></td>
+<td><code>["ChargedStaminaCost"] = 0</code></td>
+<td><code>AntRedSoldierAugustaSpecialAbility_Mounted</code></td>
+</tr>
+<tr>
+<td><code>bConsumeStaminaOnHitFrame</code></td>
+<td><code>uint8</code></td>
+<td><code>["bConsumeStaminaOnHitFrame"] = true</code></td>
+<td><code>AntClub</code></td>
+</tr>
+<tr>
+<td><code>bSkipSoundOnNoDamage</code></td>
+<td><code>bool</code></td>
+<td><code>["bSkipSoundOnNoDamage"] = true</code></td>
+<td><code>SpiderAugustaWeb_Mounted_SpeedBoostAttack</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="projectiles-and-summons">Projectiles and summons</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProjectilePhysicsCheckMaximumDistance</code></td>
+<td><code>float</code></td>
+<td><code>["ProjectilePhysicsCheckMaximumDistance"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectilePhysicsCheckCollisionChannel</code></td>
+<td><code>TEnumAsByte&lt;ECollisionChannel&gt;</code></td>
+<td><code>["ProjectilePhysicsCheckCollisionChannel"] = {unreal = [=[ECC_GameTraceChannel6]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectileHomingTargetMaximumDistance</code></td>
+<td><code>float</code></td>
+<td><code>["ProjectileHomingTargetMaximumDistance"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectileHomingTargetRadius</code></td>
+<td><code>float</code></td>
+<td><code>["ProjectileHomingTargetRadius"] = 30.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectileHomingAccelerationMagnitude</code></td>
+<td><code>float</code></td>
+<td><code>["ProjectileHomingAccelerationMagnitude"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectileClass</code></td>
+<td><code>TSoftClassPtr&lt;AProjectile&gt;</code></td>
+<td><code>["ProjectileClass"] = "/Game/Blueprints/Creatures/Mantis/BP_MantisGroundSlash.BP_MantisGroundSlash_C"</code></td>
+<td><code>MantisComboSlash</code></td>
+</tr>
+<tr>
+<td><code>ChargedProjectileClass</code></td>
+<td><code>TSoftClassPtr&lt;AProjectile&gt;</code></td>
+<td><code>["ChargedProjectileClass"] = "/Game/Blueprints/Attacks/Projectiles/Tools/BP_Projectile_SpicyStaff_Charged.BP_Projectile_SpicyStaff_Charged_C"</code></td>
+<td><code>StaffMage2</code></td>
+</tr>
+<tr>
+<td><code>PerfectChargedProjectileClass</code></td>
+<td><code>TSoftClassPtr&lt;AProjectile&gt;</code></td>
+<td><code>["PerfectChargedProjectileClass"] = "/Game/_Augusta/Blueprints/Attacks/Projectiles/BP_BowProjectilePerfectCharge.BP_BowProjectilePerfectCharge_C"</code></td>
+<td><code>BowArrow</code></td>
+</tr>
+<tr>
+<td><code>NumProjectiles</code></td>
+<td><code>int32</code></td>
+<td><code>["NumProjectiles"] = 1</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ChargedNumProjectiles</code></td>
+<td><code>int32</code></td>
+<td><code>["ChargedNumProjectiles"] = 0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>PerfectChargedNumProjectiles</code></td>
+<td><code>int32</code></td>
+<td><code>["PerfectChargedNumProjectiles"] = 0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectilePatternOffsets</code></td>
+<td><code>TArray&lt;FProjectilePatternEntry&gt;</code></td>
+<td><code>["ProjectilePatternOffsets"] = {array = {{struct = {Rotation = {struct = {Yaw = 10}}}}}}</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>ChargedProjectilePatternOffsets</code></td>
+<td><code>TArray&lt;FProjectilePatternEntry&gt;</code></td>
+<td><code>["ChargedProjectilePatternOffsets"] = {array = {{struct = {Rotation = {struct = {Yaw = 10}}}}}}</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>PerfectChargedProjectilePatternOffsets</code></td>
+<td><code>TArray&lt;FProjectilePatternEntry&gt;</code></td>
+<td><code>["PerfectChargedProjectilePatternOffsets"] = {array = {{struct = {Rotation = {struct = {Yaw = 10}}}}}}</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>SummonClass</code></td>
+<td><code>TSoftClassPtr&lt;ASurvivalCharacter&gt;</code></td>
+<td><code>["SummonClass"] = "/Game/Blueprints/Creatures/Mant/Mechanics/BP_Mant_Summon.BP_Mant_Summon_C"</code></td>
+<td><code>PlayerSummonMant</code></td>
+</tr>
+<tr>
+<td><code>MaxActiveSummons</code></td>
+<td><code>int32</code></td>
+<td><code>["MaxActiveSummons"] = 3</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>Hazards</code></td>
+<td><code>TArray&lt;FAttackHazardParams&gt;</code></td>
+<td><code>["Hazards"] = {unreal = [=[((HazardClass="/Game/Blueprints/Attacks/Hazards/BP_Hazard_Moth.BP_Hazard_Moth_C"))]=]}</code></td>
+<td><code>MothScaleShake</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="aim-and-origin">Aim and origin</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bUseAimOriginAndDirection</code></td>
+<td><code>bool</code></td>
+<td><code>["bUseAimOriginAndDirection"] = true</code></td>
+<td><code>OmniToolChopping_Tier1</code></td>
+</tr>
+<tr>
+<td><code>bIsOwnerAimingWhilePerforming</code></td>
+<td><code>bool</code></td>
+<td><code>["bIsOwnerAimingWhilePerforming"] = false</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bRangedAttack</code></td>
+<td><code>bool</code></td>
+<td><code>["bRangedAttack"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bUseSocketAsOriginEvenIfRanged</code></td>
+<td><code>bool</code></td>
+<td><code>["bUseSocketAsOriginEvenIfRanged"] = true</code></td>
+<td><code>BasketballShoot</code></td>
+</tr>
+<tr>
+<td><code>bBurrowAttack</code></td>
+<td><code>bool</code></td>
+<td><code>["bBurrowAttack"] = true</code></td>
+<td><code>AntlionRoamerBurrowStrike</code></td>
+</tr>
+<tr>
+<td><code>bBurrowOnEndAttack</code></td>
+<td><code>bool</code></td>
+<td><code>["bBurrowOnEndAttack"] = false</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bUnBurrowOnEndAttack</code></td>
+<td><code>bool</code></td>
+<td><code>["bUnBurrowOnEndAttack"] = false</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bForceSwapFoliageOnHit</code></td>
+<td><code>bool</code></td>
+<td><code>["bForceSwapFoliageOnHit"] = true</code></td>
+<td><code>LadybugBuggy_Turret_WaterRound_AntiFlyer</code></td>
+</tr>
+<tr>
+<td><code>ProjectileAttackTime</code></td>
+<td><code>float</code></td>
+<td><code>["ProjectileAttackTime"] = 0.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>OriginSocket</code></td>
+<td><code>FName</code></td>
+<td><code>["OriginSocket"] = "Head_M"</code></td>
+<td><code>CockroachQueen_Slam</code></td>
+</tr>
+<tr>
+<td><code>ThirdPersonAttackOriginOffset</code></td>
+<td><code>FVector</code></td>
+<td><code>["ThirdPersonAttackOriginOffset"] = {unreal = [=[(X=0.000000,Y=0.000000,Z=0.000000)]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>FirstPersonAttackOriginOffset</code></td>
+<td><code>FVector</code></td>
+<td><code>["FirstPersonAttackOriginOffset"] = {unreal = [=[(X=0.000000,Y=0.000000,Z=0.000000)]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>LaunchOrientationOffset</code></td>
+<td><code>FRotator</code></td>
+<td><code>["LaunchOrientationOffset"] = {unreal = [=[(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ThirdPersonLaunchOrientationOffset</code></td>
+<td><code>FRotator</code></td>
+<td><code>["ThirdPersonLaunchOrientationOffset"] = {unreal = [=[(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>FirstPersonLaunchOrientationOffset</code></td>
+<td><code>FRotator</code></td>
+<td><code>["FirstPersonLaunchOrientationOffset"] = {unreal = [=[(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>LaunchOrientationDeviation</code></td>
+<td><code>FRotator</code></td>
+<td><code>["LaunchOrientationDeviation"] = {unreal = [=[(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bUseLegacyOffset</code></td>
+<td><code>bool</code></td>
+<td><code>["bUseLegacyOffset"] = true</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="throws-and-movement">Throws and movement</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ItemToCreateSpawnAndThrowOnHitFrame</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td><code>["ItemToCreateSpawnAndThrowOnHitFrame"] = {unreal = [=[(DataTable="/Script/Engine.CompositeDataTable'/Game/Blueprints/Items/Table_AllItems.Table_AllItems'")]=]}</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bThrowAttack</code></td>
+<td><code>bool</code></td>
+<td><code>["bThrowAttack"] = true</code></td>
+<td><code>BasketballShoot</code></td>
+</tr>
+<tr>
+<td><code>MinThrowIntensity</code></td>
+<td><code>float</code></td>
+<td><code>["MinThrowIntensity"] = 1.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>MaxThrowIntensity</code></td>
+<td><code>float</code></td>
+<td><code>["MaxThrowIntensity"] = 2.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>bSummonBossMobsPhase</code></td>
+<td><code>bool</code></td>
+<td><code>["bSummonBossMobsPhase"] = true</code></td>
+<td><code>MantSummonSwarm</code></td>
+</tr>
+<tr>
+<td><code>bCanBeInterruptedByPoiseBreak</code></td>
+<td><code>bool</code></td>
+<td><code>["bCanBeInterruptedByPoiseBreak"] = true</code></td>
+<td><code>AntBlackSoldierAugustaPowerAttack</code></td>
+</tr>
+<tr>
+<td><code>MaxGroundSpeedOverrideWhenCharging</code></td>
+<td><code>EMaxGroundSpeedOverride</code></td>
+<td><code>["MaxGroundSpeedOverrideWhenCharging"] = {unreal = [=[Walk]=]}</code></td>
+<td><code>AntClub</code></td>
+</tr>
+<tr>
+<td><code>MaxGroundSpeedMultiplierWhenPerforming</code></td>
+<td><code>float</code></td>
+<td><code>["MaxGroundSpeedMultiplierWhenPerforming"] = 1.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>CombatActionClass</code></td>
+<td><code>TSubclassOf&lt;UCombatAction&gt;</code></td>
+<td><code>["CombatActionClass"] = {unreal = [=[/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Attacks/CombatActions/CA_BlockDefensive.CA_BlockDefensive_C']=]}</code></td>
+<td><code>BlockDefensive</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="animation-and-death-messages">Animation and death messages</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SectionTagPlayRateContainer</code></td>
+<td><code>TArray&lt;FSectionTagPlayRate&gt;</code></td>
+<td><code>["SectionTagPlayRateContainer"] = {unreal = [=[((SectionTag=(TagName="AnimationSection.Anticipation")))]=]}</code></td>
+<td><code>ScorpionNorthernAdultBurrowStrike</code></td>
+</tr>
+<tr>
+<td><code>AttackAnim</code></td>
+<td><code>UAttackAnimEffect*</code></td>
+<td><code>["AttackAnim"] = {unreal = [=[/Script/Maine.AttackAnimEffect'/Game/Blueprints/Attacks/AttackAnims/AttackAnim_1H_01.AttackAnim_1H_01']=]}</code></td>
+<td><code>MorningStarSalt</code></td>
+</tr>
+<tr>
+<td><code>WeaponAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td><code>["WeaponAnim"] = "/Game/Art/Items/Weapons/Bow02/Animation/AM_Bow_Attack.AM_Bow_Attack"</code></td>
+<td><code>ArrowHealing</code></td>
+</tr>
+<tr>
+<td><code>DeflectAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td><code>["DeflectAnim"] = "/Game/Art/Creatures/Mantis01/Animation/AM_Mantis_Attack_L_Cleave_Deflect_01.AM_Mantis_Attack_L_Cleave_Deflect_01"</code></td>
+<td><code>MantisCleaveLeft</code></td>
+</tr>
+<tr>
+<td><code>HitAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td><code>["HitAnim"] = "/Game/_Augusta/Art/Creatures/Spider/Animations/Mounted/AM_Spider_MountedSpeedBoostAttack_Hit.AM_Spider_MountedSpeedBoostAttack_Hit"</code></td>
+<td><code>SpiderAugustaWeb_Mounted_SpeedBoostAttack</code></td>
+</tr>
+<tr>
+<td><code>MissAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td><code>["MissAnim"] = "None"</code></td>
+<td><code>SwordAntRed</code></td>
+</tr>
+<tr>
+<td><code>HitWithoutStaminaAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td><code>["HitWithoutStaminaAnim"] = "/Game/_Augusta/Art/Creatures/Spider/Animations/Mounted/AM_Spider_MountedSpeedBoostAttack_Miss.AM_Spider_MountedSpeedBoostAttack_Miss"</code></td>
+<td><code>SpiderAugustaWeb_Mounted_SpeedBoostAttack</code></td>
+</tr>
+<tr>
+<td><code>HitWithoutStoppingAnim</code></td>
+<td><code>TSoftObjectPtr&lt;UAnimMontage&gt;</code></td>
+<td><code>["HitWithoutStoppingAnim"] = "/Game/_Augusta/Art/Creatures/Spider/Animations/Mounted/AM_Spider_MountedSpeedBoostAttack_HitWithoutStopping.AM_Spider_MountedSpeedBoostAttack_HitWithoutStopping"</code></td>
+<td><code>SpiderAugustaWeb_Mounted_SpeedBoostAttack</code></td>
+</tr>
+<tr>
+<td><code>DeathNotification</code></td>
+<td><code>FDataTableRowHandle</code></td>
+<td><code>["DeathNotification"] = {unreal = [=[(DataTable="/Script/Engine.DataTable'/Game/Blueprints/Attacks/Table_DeathMessages.Table_DeathMessages'",RowName="Bee")]=]}</code></td>
+<td><code>BeeArmorSetHazard</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="effects-and-sound">Effects and sound</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+<th>Lua assignment</th>
+<th>Example row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td><code>["StartVFX"] = "/Game/Art/Effects/Blueprints/DataAssets/DA_VFX_WolfJumpStart.DA_VFX_WolfJumpStart"</code></td>
+<td><code>SpiderJumpAttack</code></td>
+</tr>
+<tr>
+<td><code>ChargingVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td><code>["ChargingVFX"] = "/Game/Art/Effects/Blueprints/DataAssets/DA_VFX_StaffSpicy_Charge.DA_VFX_StaffSpicy_Charge"</code></td>
+<td><code>StaffMage2</code></td>
+</tr>
+<tr>
+<td><code>ChargedVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td><code>["ChargedVFX"] = "/Game/_Dev/Art/Effects/DataAssets/DA_VFX_ChargedAttack.DA_VFX_ChargedAttack"</code></td>
+<td><code>AntClub</code></td>
+</tr>
+<tr>
+<td><code>LaunchVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td><code>["LaunchVFX"] = "/Game/Art/Effects/Particle/Items/Katana/DA_VFX_Coaltana_Hit.DA_VFX_Coaltana_Hit"</code></td>
+<td><code>KatanaSpicy</code></td>
+</tr>
+<tr>
+<td><code>AttackVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td><code>["AttackVFX"] = "/Game/Art/Effects/Blueprints/DataAssets/DA_VFX_BeePollen.DA_VFX_BeePollen"</code></td>
+<td><code>BeePollenCloud</code></td>
+</tr>
+<tr>
+<td><code>AttackChargedVFX</code></td>
+<td><code>TSoftObjectPtr&lt;UVisualEffect&gt;</code></td>
+<td><code>["AttackChargedVFX"] = "/Game/Art/Effects/Blueprints/DataAssets/DA_VFX_StaffSpicy_ChargedAOE.DA_VFX_StaffSpicy_ChargedAOE"</code></td>
+<td><code>StaffMage2</code></td>
+</tr>
+<tr>
+<td><code>SoundFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["SoundFX"] = "/Game/Audio/Sfx/Item/Weapon/Dagger/wpn_dagger_ambush.wpn_dagger_ambush"</code></td>
+<td><code>DefaultAmbushTriggered</code></td>
+</tr>
+<tr>
+<td><code>CriticalHitSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["CriticalHitSFX"] = "None"</code></td>
+<td><code>SwordAntRed</code></td>
+</tr>
+<tr>
+<td><code>HitSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["HitSFX"] = "/Game/Audio/Sfx/Item/_Shared/Element/Shocking_Dismissal_Perk_Hit_Cue.Shocking_Dismissal_Perk_Hit_Cue"</code></td>
+<td><code>ShellShockArmorAttack</code></td>
+</tr>
+<tr>
+<td><code>ChargingSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["ChargingSFX"] = "/Game/Audio/Sfx/Item/Weapon/Staff/Staff_Mint_Charge_Cue.Staff_Mint_Charge_Cue"</code></td>
+<td><code>WandMint</code></td>
+</tr>
+<tr>
+<td><code>ChargedSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["ChargedSFX"] = "/Game/Audio/Sfx/Item/Weapon/_Shared/sfx_wep_power_charging_Bow_ready.sfx_wep_power_charging_Bow_ready"</code></td>
+<td><code>ArrowHealing</code></td>
+</tr>
+<tr>
+<td><code>LaunchSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["LaunchSFX"] = "/Game/Audio/Sfx/Item/Weapon/Bow/S_Wpn_Bow_Fire_Cue.S_Wpn_Bow_Fire_Cue"</code></td>
+<td><code>BowTier2AttackDisplay</code></td>
+</tr>
+<tr>
+<td><code>LaunchChargedSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["LaunchChargedSFX"] = "/Game/Audio/Sfx/Object/Player_Structure/Turret/sfx_turret_projectile_burny_impact_Cue.sfx_turret_projectile_burny_impact_Cue"</code></td>
+<td><code>SplinterCannonShotSpicy</code></td>
+</tr>
+<tr>
+<td><code>LaunchPerfectChargedSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["LaunchPerfectChargedSFX"] = "/Game/Audio/Sfx/Item/Weapon/Bow/wpn_bow_perfect_charge.wpn_bow_perfect_charge"</code></td>
+<td><code>ArrowHealing</code></td>
+</tr>
+<tr>
+<td><code>LaunchSFX_Pitch_AmmoCountStart</code></td>
+<td><code>uint8</code></td>
+<td><code>["LaunchSFX_Pitch_AmmoCountStart"] = 0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>LaunchSFX_Pitch_MaxMultiplier</code></td>
+<td><code>float</code></td>
+<td><code>["LaunchSFX_Pitch_MaxMultiplier"] = 1.0</code></td>
+<td><code>AcidSplash</code></td>
+</tr>
+<tr>
+<td><code>ProjectileFlightLoopSFX</code></td>
+<td><code>TSoftObjectPtr&lt;USoundBase&gt;</code></td>
+<td><code>["ProjectileFlightLoopSFX"] = "/Game/Audio/Sfx/Item/Ammo/sfx_projectile_staff_lp_cue.sfx_projectile_staff_lp_cue"</code></td>
+<td><code>StaffCentipedeVenom1</code></td>
+</tr>
+<tr>
+<td><code>HitEffect</code></td>
+<td><code>TSoftObjectPtr&lt;USurfaceEffectData&gt;</code></td>
+<td><code>["HitEffect"] = "/Game/Audio/_Settings/DataAssets/SurfaceEffects/da_surface_impact_blunt.da_surface_impact_blunt"</code></td>
+<td><code>AntClub</code></td>
+</tr>
+<tr>
+<td><code>bActivateWeaponEffects</code></td>
+<td><code>bool</code></td>
+<td><code>["bActivateWeaponEffects"] = true</code></td>
+<td><code>RomanCandleAttack</code></td>
+</tr>
+<tr>
+<td><code>ChargingForceFeedbackEffect</code></td>
+<td><code>TSoftObjectPtr&lt;UForceFeedbackEffect&gt;</code></td>
+<td><code>["ChargingForceFeedbackEffect"] = "/Game/_Dev/Feedback/ForceFeedback/FF_Range_Bows.FF_Range_Bows"</code></td>
+<td><code>ArrowHealing</code></td>
+</tr>
+<tr>
+<td><code>Tags</code></td>
+<td><code>FGameplayTagContainer</code></td>
+<td><code>["Tags"] = {unreal = [=[(GameplayTags=((TagName="Stats.Attacks.Bow")))]=]}</code></td>
+<td><code>BowArrow</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="damagedata-members">DamageData members</h2>
+<p>The same fields exist under <code>ChargedDamageData</code> and <code>PerfectChargedDamageData</code>. Secondary hits use an array of damage records</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DamageData.Damage</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>DamageData.DamageType</code></td>
+<td><code>TSubclassOf&lt;USurvivalDamageType&gt;</code></td>
+</tr>
+<tr>
+<td><code>DamageData.DamageEventType</code></td>
+<td><code>EDamageEventType</code></td>
+</tr>
+<tr>
+<td><code>DamageData.ForcedHitReaction</code></td>
+<td><code>EHitReactionType</code></td>
+</tr>
+<tr>
+<td><code>DamageData.HitStun</code></td>
+<td><code>int32</code></td>
+</tr>
+<tr>
+<td><code>DamageData.PoiseDamage</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>DamageData.Pushback</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>DamageData.DeathNotification</code></td>
+<td><code>FDataTableRowHandle</code></td>
+</tr>
+<tr>
+<td><code>DamageData.StatusEffects</code></td>
+<td><code>TArray&lt;FDataTableRowHandle&gt;</code></td>
+</tr>
+<tr>
+<td><code>DamageData.StatusEffectApplyType</code></td>
+<td><code>EAttackStatusEffectApplyType</code></td>
+</tr>
+<tr>
+<td><code>DamageData.StatusEffectTypeApplySelf</code></td>
+<td><code>EStatusEffectType</code></td>
+</tr>
+<tr>
+<td><code>DamageData.Hazards</code></td>
+<td><code>TArray&lt;FAttackHazardParams&gt;</code></td>
+</tr>
+<tr>
+<td><code>DamageData.DamageRecord</code></td>
+<td><code>TWeakObjectPtr&lt;UDamageRecord&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="aiparams-members">AIParams members</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unreal type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIParams.MinDist</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.MaxDist</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.PreferredMaxDist</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.MaxAboveDistance</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.PreferredDistPostLunge</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.PreferredHeight</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.RequiredSideClearance</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.bLockRotation</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>AIParams.bAttackDirectionForward</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>AIParams.bAttackDirectionUseOriginSocketForward</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>AIParams.AttackDirectionMaxPitch</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.AttackDirectionMinPitch</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.AttackDirectionYaw</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>AIParams.bRequiresFacing</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>AIParams.bRequiresMoveToTarget</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>AIParams.bRequiresToken</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="native-creature-fields.html">Native creature-row fields</a></div><div><span>Next</span><a href="native-effect-fields.html">Native status-effect fields</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#native-attack-fields">Native attack fields</a><ul>
+<li><a href="#damage-and-charging">Damage and charging</a></li>
+<li><a href="#reach-and-targeting">Reach and targeting</a></li>
+<li><a href="#timing-noise-and-hit-rules">Timing, noise and hit rules</a></li>
+<li><a href="#ai-and-stamina">AI and stamina</a></li>
+<li><a href="#projectiles-and-summons">Projectiles and summons</a></li>
+<li><a href="#aim-and-origin">Aim and origin</a></li>
+<li><a href="#throws-and-movement">Throws and movement</a></li>
+<li><a href="#animation-and-death-messages">Animation and death messages</a></li>
+<li><a href="#effects-and-sound">Effects and sound</a></li>
+<li><a href="#damagedata-members">DamageData members</a></li>
+<li><a href="#aiparams-members">AIParams members</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details></aside></div>
+<dialog id="image-viewer" aria-label="Image preview">
+<div class="viewer-controls"><a id="image-original" target="_blank" rel="noopener">Open original</a>
+<form method="dialog"><button type="submit">Close</button></form></div>
+<figure><img id="image-full" alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+<footer class="site-footer">Amber Framework by Sidiusz <a href="credits.html">Credits</a></footer>
+</body></html>

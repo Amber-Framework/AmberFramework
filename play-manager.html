@@ -13,13 +13,19 @@
 <p><a class="image-link" href="assets/images/mod-manager.png" target="_blank" rel="noopener" aria-label="Open Grounded 2 Mod Manager"><img alt="Grounded 2 Mod Manager" src="assets/images/mod-manager.png" /></a></p>
 <h2 id="installing-mods">Installing mods</h2>
 <ol>
-<li>Open <strong>Grounded 2 Mod Manager</strong> from the Start menu or its desktop shortcut</li>
+<li>Open <strong>Grounded 2 Mod Manager</strong> from the Start menu, desktop shortcut or portable folder</li>
 <li>Drag a mod folder or a <code>.zip</code>, <code>.rar</code> or <code>.7z</code> archive onto the window</li>
 <li>Find the mod under <strong>Installed Mods</strong> and set its switch to <strong>ON</strong></li>
 </ol>
 <p>One archive can install several mods. Installing a mod you already have updates it and keeps your settings</p>
 <p>Click a mod to see its picture, description, author, links and settings on the right. <strong>Remove mod</strong> shows the folder it will delete and the folders of any dependent mods you can remove with it</p>
 <p>The field above the list searches mod names, authors, descriptions, categories and tags. Next to it you can show the mods of one category or of one author, and sort the list by load order, name, author or install date. Custom in the category list shows the mods with a category of their own. Sorting only changes what you see. The load order stays as it is</p>
+<h3 id="mods-already-in-the-game-folder">Mods already in the game folder</h3>
+<p>If the manager finds mods in <code>Augusta/Content/Paks</code>, <strong>Manage existing mods</strong> lists them before anything moves. <strong>Open Paks folder</strong> lets you check the files</p>
+<ul>
+<li><strong>Move to manager</strong> moves the listed mods into your active profile. Each <code>.pak</code> stays with its matching <code>.utoc</code>, <code>.ucas</code>, signature and extra data partitions. You can then change the load order or turn a mod off. LogicMods keep their loader paths during play</li>
+<li><strong>Keep in game folder</strong> leaves the files in place. Changing profiles or turning off managed mods has no effect on those files</li>
+</ul>
 <h2 id="mod-status">Mod status</h2>
 <p><a class="image-link" href="assets/images/mod-manager-states.png" target="_blank" rel="noopener" aria-label="Open Mod states"><img alt="Mod states" src="assets/images/mod-manager-states.png" /></a></p>
 <table>
@@ -53,10 +59,10 @@
 <h2 id="playing">Playing</h2>
 <p>Select <strong>Play Modded</strong> to start with the mods you turned on. Select <strong>Play Vanilla</strong> to start without mods</p>
 <p>If a mod has a problem, <strong>Play Modded</strong> first lists the problems in one window. <strong>Play anyway</strong> skips mods with blocking dependency problems</p>
-<p>Mods are added when the game starts and removed when it closes. Only UE4SS and Amber Framework stay in the game folder, from the <a href="play-setup.html">first setup</a>. If the PC or the mod manager crashed during a game, everything is cleaned up the next time the mod manager starts</p>
+<p>Mods are added when the game starts and removed when it closes. UE4SS and Amber Framework stay in the game folder after <a href="play-setup.html">first setup</a>, along with any mods you chose to keep there. If the PC or the mod manager crashed during a game, everything is cleaned up the next time the mod manager starts</p>
 <p>With mods active, the version line in the game's main menu ends with "Modded: Amber Framework, N mods"</p>
 <h3 id="launch-from-a-shortcut">Launch from a shortcut</h3>
-<p>In <strong>Settings</strong>, find <strong>Play with mods</strong> and press <strong>Create desktop shortcut</strong>. <strong>Grounded 2 with Mods</strong> starts the game with the enabled mods and saved load order, without showing the manager window. Changes made in the manager apply to the next launch through the same shortcut</p>
+<p>Open <strong>Settings</strong>, select <strong>Create desktop shortcut</strong> or press <strong>D</strong>, then confirm with <strong>Create</strong>. <strong>Grounded 2 with Mods</strong> starts the game with the enabled mods and saved load order, without showing the manager window. Changes made in the manager apply to the next launch through the same shortcut</p>
 <p>You can also add an argument to a shortcut or run the manager from a command line:</p>
 <div class="code-block"><div class="code-tools"><span>text</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line">Grounded2ModManager.exe --play</span>
 <span class="code-line">Grounded2ModManager.exe --vanilla</span>
@@ -66,12 +72,13 @@
 <p>If an enabled mod has a missing dependency or an error, direct launch shows the problem instead of silently leaving the mod out. Open the manager to resolve it or choose <strong>Play anyway</strong> there. Yellow cautions do not block launch</p>
 <h2 id="profiles">Profiles</h2>
 <ol>
-<li>Open <strong>Profiles</strong> and choose <strong>New profile</strong></li>
+<li>Open <strong>Profiles</strong> and choose <strong>New</strong></li>
 <li>Enter a name. Leave <strong>Copy current mods</strong> on to copy the active library, load order and settings</li>
-<li>Select the profile and choose <strong>Use profile</strong></li>
+<li>Choose <strong>Create</strong>, then <strong>Switch</strong> to use the new profile</li>
 </ol>
+<p>The name beside <strong>Profiles</strong> shows which profile is active. In the <strong>Active profile</strong> list, the same name has <strong>(current)</strong> beside it. To delete a profile, switch to another one first. <strong>Delete</strong> removes the selected profile and its copies of the mods after you confirm</p>
 <p>Each profile has its own mods folder, so it can keep different mod versions, settings and load order. The desktop shortcut uses the active profile</p>
-<p>Select a profile and choose <strong>Export</strong> to save it as a ZIP with its mods and settings. Open the ZIP through <strong>Import</strong> or drop it onto the manager to add it to <strong>Profiles</strong>. Choose <strong>Use profile</strong> to play with it</p>
+<p>Select a profile and choose <strong>Export</strong> to save it as a ZIP with its mods and settings. Open the ZIP through <strong>Import</strong> or drop it onto the manager to add it to <strong>Profiles</strong>. Choose <strong>Switch</strong> to play with it</p>
 <h2 id="load-order">Load order</h2>
 <p><a class="image-link" href="assets/images/mod-manager-order.png" target="_blank" rel="noopener" aria-label="Open Load order"><img alt="Load order" src="assets/images/mod-manager-order.png" /></a></p>
 <p><strong>Load order</strong> at the bottom opens the list of all mods in the order they load. Drag a mod or use its arrows to move it, then press <strong>Save</strong>. Amber Framework always loads first</p>
@@ -82,9 +89,9 @@
 <h2 id="settings">Settings</h2>
 <p><strong>Settings</strong> at the bottom left holds the game folder, the mods folder, the update check and <strong>Developer mode</strong>. <strong>Select...</strong> next to a folder opens a folder picker</p>
 <p>Developer mode is for making mods. It adds the <strong>Developer</strong> tab and Item Placement in the game's pause menu. Playing with mods does not need it</p>
-<p><strong>When closing</strong> controls the window's Close button. With <strong>Minimize to tray</strong>, select the manager icon in the Windows notification area to open the window again. Right-click the icon and choose <strong>Exit</strong> to quit</p>
-<p>Turn on <strong>Open after game closes</strong> to show the manager when the next game session ends. This also applies to the desktop shortcut</p>
-<p><strong>Reset to defaults</strong> fills in the default folders and options. Choose <strong>Save</strong> to apply them</p>
+<p><strong>Behavior on close</strong> controls the window's Close button. With <strong>Minimize to tray</strong>, select the manager icon in the Windows notification area to open the window again. Right-click the icon and choose <strong>Exit</strong> to quit</p>
+<p>Turn on <strong>Reopen launcher when the game closes</strong> to show the manager when the next game session ends. This also applies to the desktop shortcut</p>
+<p>Choose <strong>Reset to defaults</strong> or press <strong>R</strong> and confirm to fill in the default folders and options. Choose <strong>Save</strong> to apply them</p>
 <h2 id="developer-tab">Developer tab</h2>
 <p>The Developer tab runs the framework's tools for mod authors:</p>
 <ul>
@@ -97,7 +104,10 @@
 <p>The tools write what they do in <strong>Output</strong> on the right. <strong>Stop</strong> ends the one that is running</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="play-setup.html">First setup</a></div><div><span>Next</span><a href="play-in-game.html">Mods screen in the game</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#mod-manager">Mod manager</a><ul>
-<li><a href="#installing-mods">Installing mods</a></li>
+<li><a href="#installing-mods">Installing mods</a><ul>
+<li><a href="#mods-already-in-the-game-folder">Mods already in the game folder</a></li>
+</ul>
+</li>
 <li><a href="#mod-status">Mod status</a></li>
 <li><a href="#playing">Playing</a><ul>
 <li><a href="#launch-from-a-shortcut">Launch from a shortcut</a></li>

@@ -9,19 +9,31 @@
 <div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
 </div></header>
 <div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Play topics"><details open><summary>Playing with mods</summary><ul><li><a href="players.html">Playing with mods</a></li><li><a href="play-setup.html" aria-current="page">First setup</a></li><li><a href="play-manager.html">Mod manager</a></li><li><a href="play-in-game.html">Mods screen in the game</a></li><li><a href="play-together.html">Playing together</a></li><li><a href="play-removing.html">Removing mods</a></li></ul></details></nav></details><main><p class="section-name">Playing with mods</p><article><h1 id="first-setup">First setup</h1>
-<p>Choose the <a href="files.html#Grounded2ModManager-Setup.exe">installer</a> or the <a href="files.html#Grounded2ModManager.zip">launcher ZIP</a></p>
+<p>Close Grounded 2 and choose one download</p>
 <ul>
-<li>With the installer, close Grounded 2, run <code>Grounded2ModManager-Setup.exe</code>, and open <strong>Grounded 2 Mod Manager</strong> from the Start menu or desktop shortcut</li>
-<li>With the launcher ZIP, extract the folder and run <code>Grounded2ModManager.exe</code></li>
+<li><strong><a href="files.html#Grounded2ModManager-Setup.exe">Installer</a></strong>. Run <code>Grounded2ModManager-Setup.exe</code>, then open <strong>Grounded 2 Mod Manager</strong> from the Start menu or the desktop shortcut</li>
+<li><strong><a href="files.html#Grounded2ModManager.zip">Portable ZIP</a></strong>. Extract the whole archive into an empty folder and run <code>Grounded2ModManager.exe</code> from there</li>
 </ul>
-<p>On first start the mod manager finds the game and sets up UE4SS, Amber Framework, and the in-game Mods screen</p>
-<p>To try the examples, download the <a href="files.html#AmberFramework-ExamplePack.zip">Example Pack</a> and drag its ZIP into the mod manager</p>
-<p>If the game already has UE4SS, the mod manager leaves it as it is. The framework is built for the UE4SS that comes with the mod manager. With another version, the mod manager does not install the framework and says why</p>
-<p>Run a newer installer to update the manager. Close the manager and finish any game session before updating</p>
-<p>Remove <strong>Grounded 2 Mod Manager</strong> through Windows <strong>Settings &gt; Apps</strong>. Updates and removal keep your settings, profiles and installed mods</p>
-<p>To remove the game's mod loader too, delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from <code>Augusta\Binaries\Win64</code> in the game folder</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="players.html">Playing with mods</a></div><div><span>Next</span><a href="play-manager.html">Mod manager</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<h2 id="first-launch">First launch</h2>
+<p>The manager looks for Grounded 2. If it cannot find the game, open <strong>Settings</strong> and select the folder that contains <code>Augusta</code> under <strong>Game folder</strong></p>
+<p>Amber Framework and the examples need UE4SS. The manager installs the bundled loader, Amber Framework and the in-game Mods menu on first launch. If you already have UE4SS, the manager leaves it in place. If the versions are incompatible, back up your loader and its mods before switching to the bundled version</p>
+<p>To try the <a href="files.html#AmberFramework-ExamplePack.zip">Example Pack</a>, drag the ZIP onto the manager window. Choose the mods you want under <strong>Installed Mods</strong>, then select <strong>Play Modded</strong></p>
+<h2 id="updating">Updating</h2>
+<p>Close the game and the manager first</p>
 <ul>
-<li><a href="#first-setup">First setup</a></li>
+<li>If you used the installer, run the new installer. It finds the previous folder and replaces the program files</li>
+<li>If you use the portable version, extract the new ZIP into an empty folder. Both versions use the same settings, profiles and mods for your Windows account</li>
+</ul>
+<h2 id="removing-the-manager">Removing the manager</h2>
+<p>For an installed copy, open Windows <strong>Settings &gt; Apps</strong> and uninstall <strong>Grounded 2 Mod Manager</strong>. For a portable copy, remove the extracted program folder. Keep any mods you placed there yourself</p>
+<p>Uninstalling the manager leaves your profiles, mods and the game's UE4SS installation in place</p></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="players.html">Playing with mods</a></div><div><span>Next</span><a href="play-manager.html">Mod manager</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#first-setup">First setup</a><ul>
+<li><a href="#first-launch">First launch</a></li>
+<li><a href="#updating">Updating</a></li>
+<li><a href="#removing-the-manager">Removing the manager</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </details></aside></div>
