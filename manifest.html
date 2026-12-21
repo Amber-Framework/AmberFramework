@@ -11,6 +11,7 @@
 <div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html" aria-current="page">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-attack-fields.html">Native attack fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="manifest-reference">Manifest reference</h1>
 <p>The manifest is <code>content/main.lua</code>. It describes what a mod adds and changes. A mod may split it over several <code>.lua</code> files in <code>content/</code>. They are merged in file name order. Files in <code>content/scripts/</code> are gameplay scripts (<a href="scripting.html">Scripting</a>)</p>
 <p>Row and field names come from the game. Look them up in the <a href="game-data.html">game data export</a></p>
+<p><strong>0.2.9 preview</strong> covers mutation ordering, saved loadouts, stat filters, sign sets and row names containing <code>+</code>. The public downloads still contain 0.2.8</p>
 <h2 id="contents">Contents</h2>
 <ul>
 <li><a href="#shape-of-a-manifest">Shape of a manifest</a></li>
@@ -64,13 +65,13 @@
 <td><code>namespace</code></td>
 <td>string</td>
 <td>the mod id</td>
-<td>Prefix of every row the mod creates: <code>&lt;namespace&gt;_&lt;name&gt;</code>. Letters, digits, <code>_</code> and <code>-</code>, starts with a letter, at most 64 characters. All files of a mod must use the same one</td>
+<td>Prefix of every row the mod creates: <code>&lt;namespace&gt;_&lt;name&gt;</code>. Start with a letter and use up to 64 letters, digits, underscores or hyphens. All files of a mod must use the same one</td>
 </tr>
 <tr>
 <td><code>exactNames</code></td>
 <td>boolean</td>
 <td><code>false</code></td>
-<td><code>true</code> keeps the names of all new items, buildings, recipes and rows of this file, without the prefix, as <code>exactName</code> does for one row (<a href="#common-rules-for-new-rows">Common rules</a>)</td>
+<td><code>true</code> keeps the names of new items, buildings, recipes, mutations and raw rows in this file (<a href="#common-rules-for-new-rows">Common rules</a>)</td>
 </tr>
 <tr>
 <td><code>assets</code> to <code>loot</code></td>
@@ -128,12 +129,13 @@
 <h2 id="common-rules-for-new-rows">Common rules for new rows</h2>
 <p>Items, recipes, buildings, rows and imports create new rows by copying an existing one</p>
 <ul>
-<li><code>name</code> becomes the row name <code>&lt;namespace&gt;_&lt;name&gt;</code>. Letters, digits, <code>_</code> and <code>-</code>, starts with a letter, at most 64 characters</li>
+<li><code>name</code> becomes the row name <code>&lt;namespace&gt;_&lt;name&gt;</code>. Start with a letter and use up to 64 letters, digits, underscores or hyphens</li>
 <li><code>template</code> is the existing row to copy. It must exist in the target table. While it does not, the mod waits ("not ready"). If it is still missing when a world starts loading, the mod is turned off</li>
 <li><code>template</code> can also be a new row of the same mod in the same section, by its full name (<code>MyMod_Burn</code>). The copy gets that entry's keys and fields, and its own <code>fields</code> on top</li>
 <li><code>fields</code> sets fields of the copy: <code>{FieldName = value}</code>. Nested fields use dots, such as <code>["PlacementData.bPermitForUGC"] = false</code>. A name that stands inside a struct fails with its full path: "property not found, it is PlacementData.UGCSubcategoryTag". Values are described in <a href="#values">Values</a></li>
 <li>A field can name any new row of the mod, also one declared further down or in another file</li>
-<li><code>exactName = true</code> keeps <code>name</code> as it is, without the namespace. It works for <code>rows</code>, <code>items</code>, <code>buildings</code> and <code>recipes</code>. Other keys that name the row, such as <code>crafts</code>, <code>world</code> and <code>storage</code>, use the name as it is. Use it for rows that other assets or old saves know by their exact name, for example when a mod moves from table files to the framework. An item or building with its own model names the same row in its <code>SourceArt/assets.json</code> entry, <code>"row": "OldName"</code> (<a href="models.html#item-entry">Models</a>). <code>exactNames = true</code> at the top of a file does this for every new row of the file, and <code>exactName = false</code> keeps the prefix for one of them. With <code>upsert = true</code> as well, a row of that name that already exists gets the fields set instead of being a collision</li>
+<li><code>exactName = true</code> keeps the declared name for <code>rows</code>, <code>items</code>, <code>buildings</code>, <code>recipes</code> and <code>mutations</code>. Use the final row name in an <code>order</code> list or a native handle. An item or building model references the same row from <code>SourceArt/assets.json</code> with <code>"row": "OldName"</code> (<a href="models.html#item-entry">Models</a>). <code>exactNames = true</code> applies the default to the current file and <code>exactName = false</code> keeps the prefix for one row. Raw <code>rows</code> also accept <code>upsert = true</code> with an exact name to write fields into an existing row</li>
+<li>In 0.2.9 a new data table row name can also contain <code>+</code>, as in <code>SmoothieNew+</code>. Keep the plus sign in references and handles. Mutation names and mod IDs still follow their own naming rules</li>
 <li><code>table</code> takes the registry name (<code>StatusEffectsTable</code>) or the object path (<code>/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects</code>). Both name the same table</li>
 <li>The same row may not be declared twice in a manifest ("duplicate row declaration"). A row name another mod already uses is a collision and turns the mod off</li>
 <li>A copy made in a composite table, such as <code>AllItemsTable</code>, also goes into the smaller table that holds the template, such as <code>Table_Items_Accessories</code>. Game lists built from the smaller tables, like the Playground catalog, show it too</li>
@@ -791,7 +793,7 @@
 <span class="code-line"><span class="w">    </span><span class="p">},</span></span>
 <span class="code-line"><span class="p">}</span></span>
 </code></pre></div>
-<p>The first swing of the Red Ant Sword now counts toward Sickle Master and keeps its original sword and red ant weapon tags. For a custom sickle, put the same <code>Tags</code> value in the fields of each attack that should count, including combo finishers. Keep any other tags you still need in the array</p>
+<p>A killing blow with the first swing of the Red Ant Sword counts toward Sickle Master. The attack keeps its original sword and red ant weapon tags. For a custom sickle, put the same <code>Tags</code> value in the fields of each attack that should count, including combo finishers. Keep any other tags you still need in the array</p>
 <p>In <code>text/enus.json</code>, give the mutation a name and a goal the player can check</p>
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
 <span class="code-line"><span class="w">    </span><span class="nt">&quot;master.name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sickle Master&quot;</span><span class="p">,</span></span>
@@ -808,7 +810,87 @@
 <span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">patch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">axe</span><span class="p">,</span><span class="w"> </span><span class="nv">attackTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Stats.Attacks.Axe&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Stats.Attacks.Sickle&quot;</span><span class="p">}},</span></span>
 <span class="code-line"><span class="p">}</span></span>
 </code></pre></div>
-<p>Both forms accept <code>fields</code> for native properties of the stat, such as <code>fields = {DisplayString = {text = "counter.title"}}</code>. The fields depend on the template's class. To add the sickle tag to a custom attack, its <code>rows.fields</code> can include <code>Tags = {struct = {GameplayTags = {array = {{tag = "Stats.Attacks.Sickle"}}}}}</code>. Include any other tags the attack needs in the same array</p>
+<p><strong>Stat filters in 0.2.9</strong></p>
+<p>Both forms accept <code>fields</code> for native properties of the stat, such as <code>fields = {DisplayString = {text = "counter.title"}}</code>. A top-level tag list replaces the filter, so include any tags you want to keep. Omitted filters keep the template's value</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AntSickleKills&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">axe</span><span class="p">,</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;player&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">AttackTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Stats.Attacks.Sickle&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">TargetTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Stats.Creatures.Ant&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">patch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Design/Perks/Stats/Kills/Creatures/Stat_AmbushHitCount.Stat_AmbushHitCount&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">     </span><span class="nv">DamageSourceTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Stats.Attacks.Sickle&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Stats.Attacks.Dagger&quot;</span><span class="p">}},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><code>attackTags</code> is an alias for the kill stat's <code>AttackTags</code>. Use <code>DamageSourceTags</code> on an ambush stat. Each property must exist on the chosen stat class. A pickup or crafting stat can use <code>TargetItem = {handle = {table = "AllItemsTable", row = "AcornShell"}}</code></p>
+<table>
+<thead>
+<tr>
+<th>Native class</th>
+<th>Gameplay tag filters</th>
+<th>Row handle filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StatKillConfig</code> and <code>StatKillWithRecruiteeConfig</code></td>
+<td><code>AttackTags</code>, <code>TargetTags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatAmbushHitConfig</code></td>
+<td><code>DamageSourceTags</code>, <code>TargetTags</code>, <code>TargetBlockTags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatAttackConfig</code> and <code>StatRangedAttackConfig</code></td>
+<td><code>DamageSourceTags</code>, <code>TargetTags</code>, <code>TargetCharacterTags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatAOEAttackConfig</code></td>
+<td><code>DamageSourceTags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatItemConfig</code>, including pickup, craft, crafting tier and use item</td>
+<td><code>Tags</code></td>
+<td><code>TargetItem</code></td>
+</tr>
+<tr>
+<td><code>StatProcessItemConfig</code></td>
+<td><code>TargetProcessingBuildingTypes</code>, <code>ItemTags</code></td>
+<td><code>TargetItem</code></td>
+</tr>
+<tr>
+<td><code>StatDiscoverConfig</code></td>
+<td><code>Tags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatPerfectDodgeConfig</code></td>
+<td><code>RequiredTagsOnDodger</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatBlockConfig</code></td>
+<td><code>RequiredTagsOnBlocker</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatStaminaSpentConfig</code></td>
+<td><code>SourceTags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatTamePetConfig</code></td>
+<td><code>TargetTags</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StatBuildingConfig</code></td>
+<td></td>
+<td><code>TargetBuilding</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="mutations">mutations</h2>
 <p>Mutations on the game's Mutations screen, each with tiers the game unlocks from a counter. Tutorial: <a href="tutorial-mutation.html">Mutations</a></p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">mutations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
@@ -854,7 +936,13 @@
 </tr>
 </tbody>
 </table>
-<p><code>before</code> or <code>after</code> takes another mutation's full row name in the same tab. The equivalent <a href="#order">order</a> entry for the example above is <code>{table = "PerksTable", row = "SickleTest_Master", before = "KillFists"}</code></p>
+<p><code>before</code> or <code>after</code> takes another mutation's full row name in the same tab. For the Sickle Master example in <a href="#stats">stats</a>, a mod with the namespace <code>SickleTest</code> can use this <a href="#order">order</a> entry instead of the inline <code>before</code> field</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PerksTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SickleTest_Master&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KillFists&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p><strong>Saved mutations in 0.2.9</strong></p>
+<p>For a mutation declared with <code>exactName = true</code>, Amber moves saved progress and loadout slots from its former prefixed name when that row no longer exists. Keep the mutation's short name, namespace and counter identity stable across the update</p>
 <p>A mutation that is on gives the effects of its highest tier. A buggy's mutation counts by a world variable of the mod: the game counts its own buggy mutations for each buggy, so the framework raises a mod's from the variable, for every player</p>
 <h2 id="storage">storage</h2>
 <p>Chest sizes. A new chest sets its size on the building:</p>
@@ -921,6 +1009,7 @@
 <p>When two mods give the same window a title or columns, the later one in load order is used. For more, a script gets the window itself, see <a href="scripting.html#buttons-in-building-windows">Buttons in building windows</a> and <code>api.onWindow</code></p>
 <h2 id="signs">signs</h2>
 <p>Pictures for Sign Frames and Picture Frames</p>
+<p><strong>0.2.9 preview</strong> adds <code>table</code> and <code>set</code>. See <a href="tutorial-signs.html">Sign pictures</a> for the matching authoring tools and a complete example</p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">signs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
 <span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">picture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Textures/T_Sign_Rifle.T_Sign_Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/MyMod/Icons/T_SignIcon_Rifle.T_SignIcon_Rifle&quot;</span><span class="p">},</span></span>
 <span class="code-line"><span class="p">}</span></span>
@@ -935,7 +1024,7 @@
 <tbody>
 <tr>
 <td><code>name</code></td>
-<td>New row <code>&lt;namespace&gt;_&lt;name&gt;</code> in the game's default sign set</td>
+<td>New row <code>&lt;namespace&gt;_&lt;name&gt;</code></td>
 </tr>
 <tr>
 <td><code>picture</code></td>
@@ -949,9 +1038,18 @@
 <td><code>icon</code></td>
 <td>Texture in the picture list. Default: <code>picture</code>. Required with <code>material</code></td>
 </tr>
+<tr>
+<td><code>table</code></td>
+<td>Object path of an existing set's <code>SignBuildingData</code> table. Omit it to use the default set</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Name of a new set declared in this mod's <code>signSets</code>. Use either <code>set</code> or <code>table</code></td>
+</tr>
 </tbody>
 </table>
 <p>For a <code>picture</code>, the framework makes the frame material in the game from the game's sign material. Tutorial: <a href="tutorial-signs.html">Sign pictures</a></p>
+<p><code>signSets</code> registers independently unlockable sets. Each entry has a <code>name</code>, a dedicated cooked <code>SignBuildingData</code> <code>table</code> under <code>/Game/Mods/</code>, and a <code>purchase</code> with <code>title</code>, <code>description</code> and <code>cost</code>. Use a <code>signTable</code> entry in <code>SourceArt/assets.json</code> to generate the table during cooking. An optional <code>purchase.terminal</code> selects the terminal's recipe table. Keep the names and paths stable for existing saves</p>
 <h2 id="markers">markers</h2>
 <p>Icons and colors players pick for Trail Markers</p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">markers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
@@ -1420,6 +1518,40 @@
 </tr>
 </tbody>
 </table>
+<h3 id="class-defaults-and-arrays">Class defaults and arrays</h3>
+<p>Amber starts at the class default object. For fields on <code>Default__BP_Trap_Shock_Tower_C</code>, use <code>TriggerDelay</code> directly. A component adds one step to the path, as in <code>StatusEffectComponent.DefaultStatusEffects</code></p>
+<p>For an array of row handles, <code>classes.set</code> accepts Unreal text. The outer parentheses enclose the whole array and each inner pair holds one table and row. This replaces the full array, so include every original effect you want to keep. Use the final row name for any effect added by a mod</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects&quot;</span></span>
+<span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="nv">row</span><span class="p">)</span></span>
+<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[[(DataTable=&quot;/Script/Engine.DataTable&#39;%s&#39;&quot;,RowName=&quot;%s&quot;)]]</span></span>
+<span class="code-line"><span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="nv">handle</span><span class="p">,</span><span class="w"> </span><span class="nv">effects</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="p">)</span></span>
+<span class="code-line"><span class="kr">end</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Player/BP_SurvivalPlayerCharacter.BP_SurvivalPlayerCharacter_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">[</span><span class="s2">&quot;StatusEffectComponent.DefaultStatusEffects&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">                    </span><span class="nv">unreal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;(&quot;</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nb">table.concat</span><span class="p">({</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nf">effect</span><span class="p">(</span><span class="s2">&quot;DefaultAmbushAttackDamage&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nf">effect</span><span class="p">(</span><span class="s2">&quot;DefaultAmbushSFXTrigger&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nf">effect</span><span class="p">(</span><span class="s2">&quot;NoStaggerFromPerfectBlock&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nf">effect</span><span class="p">(</span><span class="s2">&quot;CriticalHitSuperTiny&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">                        </span><span class="nf">effect</span><span class="p">(</span><span class="s2">&quot;RemoveExtraEffects&quot;</span><span class="p">),</span></span>
+<span class="code-line"><span class="w">                    </span><span class="p">},</span><span class="w"> </span><span class="s2">&quot;,&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">&quot;)&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">                </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Releases/Release_0_5_0/Blueprints/Items/Buildings/BP_Trap_Shock_Tower.BP_Trap_Shock_Tower_C&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">            </span><span class="nv">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">TriggerDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">TriggerRearmTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nv">SelfDamageOnTrigger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000000</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">},</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The <code>{array = ...}</code> and <code>{handles = ...}</code> forms in <a href="#values">Values</a> apply to data table fields. In <code>classes.set</code> those forms can produce a misleading <code>must be a number</code> warning</p>
+<h3 id="creatures-and-cards">Creatures and cards</h3>
 <p>A <code>creatures</code> entry with <code>name</code> and <code>template</code> adds a new creature instead. It gets its own row copied from the template, with <code>displayName</code>, <code>health</code>, the keys above and <code>loot</code>, loot rules on its own class. <code>model</code> names the <code>creature</code> entry of <code>SourceArt/assets.json</code> that makes its class with the model and size, or <code>class</code> names a Blueprint class of the mod. <a href="#world">world</a> places it. See <a href="tutorial-creatures.html">Custom creatures</a></p>
 <p><code>card</code> gives a new creature its creature card, which the player gets by peeping at the creature with the PEEP.R:</p>
 <table>
@@ -1892,7 +2024,8 @@
 </tr>
 </tbody>
 </table>
-<p>Both menus sort by <code>Tier</code> first and use table order only among rows of the same tier:</p>
+<p>In 0.2.9, use <code>PerksTable</code> for the Mutations screen. Supply both final row names and keep them in the same in-game category. For example, <code>{table = "PerksTable", row = "Master", before = "KillFists"}</code> places an exact-name mutation called <code>Master</code> before <code>KillFists</code>. This changes the display order and keeps the saved counter slots in place</p>
+<p>The Data and crafting menus sort by <code>Tier</code> first and use table order only among rows of the same tier:</p>
 <ul>
 <li>The Data menu sorts the creature cards of a section by the card's <code>Tier</code>, lowest first. The sections themselves follow the table order of their first cards: the first entry above puts the Harmless section above Neutral</li>
 <li>The crafting menu sorts the recipes of a section by the <code>Tier</code> of the crafted item, highest first</li>
@@ -2119,7 +2252,11 @@
 <li><a href="#foliage">foliage</a></li>
 <li><a href="#terrain">terrain</a></li>
 <li><a href="#levels">levels</a></li>
-<li><a href="#classes">classes</a></li>
+<li><a href="#classes">classes</a><ul>
+<li><a href="#class-defaults-and-arrays">Class defaults and arrays</a></li>
+<li><a href="#creatures-and-cards">Creatures and cards</a></li>
+</ul>
+</li>
 <li><a href="#quests">quests</a></li>
 <li><a href="#speakers">speakers</a></li>
 <li><a href="#vfx">vfx</a></li>

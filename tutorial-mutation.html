@@ -56,6 +56,7 @@
 </ul>
 <p><a href="manifest.html#mutations">All the keys of a mutation</a> are in the manifest reference</p>
 <p>For a weapon that tracks its own kills, <a href="manifest.html#stats">clone a stat</a> and use its name in <code>counter.stat</code>. To place Lucky Streak ahead of another mutation in its tab, set <code>before</code> to that mutation's full row name</p>
+<p><strong>In 0.2.9</strong> set <code>exactName = true</code> when an existing asset or order file expects the row to be named <code>LuckyStreak</code>. With the default namespace, the row is <code>SlotMachine_LuckyStreak</code>. Use the final name in a separate <code>order</code> list. Each tier can award several effects through one list, such as <code>effects = {"SlotMachine_Luck3", "LuckAllPerk"}</code></p>
 <p>For direct changes to <code>PerksTable</code>, see <a href="native-mutation-fields.html">Native mutation fields</a>, including tier conditions, recipe rewards and character filters</p>
 <h2 id="4-the-icon">4. The icon</h2>
 <p>A white picture on a transparent background, 256x256, like the game's mutation icons. List it in <code>SourceArt/assets.json</code> as a <code>texture</code> of kind <code>icon</code> and in the manifest's <code>assets</code>, as for <a href="tutorial-enhancement.html#3-the-icon">an enhancement's icon</a></p>
