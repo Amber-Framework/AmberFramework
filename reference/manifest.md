@@ -985,7 +985,7 @@ creatures = {
 | Key | Meaning |
 | --- | --- |
 | `class` | Class path of a game Blueprint |
-| `set`, `add`, `subtract`, `multiply`, `divide` | `{Property = value}`, or a dotted path through components and structs, such as `["HealthComponent.MaxHealth"]` or `["ReplicatedMovement.Location.X"]`. Values are numbers. `set` also takes `true`/`false` or `{unreal = "..."}`. All but `set` start from the game's value |
+| `set`, `add`, `subtract`, `multiply`, `divide` | `{Property = value}`, or a dotted path through components and structs, such as `["HealthComponent.MaxHealth"]` or `["ReplicatedMovement.Location.X"]`. Arithmetic uses the original numeric value. `set` also accepts booleans and Unreal text. For row handles and arrays in 0.2.9, see [Class defaults and arrays](#class-defaults-and-arrays) |
 | `creature` | Row in `Table_CharacterData`. The framework finds its class |
 | `health`, `healthMultiplier` | Short forms for `HealthComponent.MaxHealth` |
 | `wanderRange`, `tetherRange`, `stationary`, `behavior` | The creature's AI settings, on its AI class and its far record |
@@ -995,16 +995,14 @@ creatures = {
 
 ### Class defaults and arrays
 
-Amber starts at the class default object. For fields on `Default__BP_Trap_Shock_Tower_C`, use `TriggerDelay` directly. A component adds one step to the path, as in `StatusEffectComponent.DefaultStatusEffects`
+Amber starts at the class default object. A property on the tower itself takes just its name, such as `TriggerDelay`. A property on a component includes the component name, as in `StatusEffectComponent.DefaultStatusEffects`
 
-For an array of row handles, `classes.set` accepts Unreal text. The outer parentheses enclose the whole array and each inner pair holds one table and row. This replaces the full array, so include every original effect you want to keep. Use the final row name for any effect added by a mod
+**0.2.9 preview** also accepts a matching default object prefix. For the Shock Tower, `["Default__BP_Trap_Shock_Tower_C.TriggerDelay"] = 1` and `TriggerDelay = 1` change the same property. Use one spelling per entry
+
+This example keeps the player's three starting effects and adds a fourth. The Shock Tower triggers after one second, rearms after six seconds and deals a million damage to itself when it triggers
 
 ```lua
 local effects = "/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects"
-local function effect(row)
-    local handle = [[(DataTable="/Script/Engine.DataTable'%s'",RowName="%s")]]
-    return string.format(handle, effects, row)
-end
 
 return {
     classes = {
@@ -1012,25 +1010,32 @@ return {
             class = "/Game/Blueprints/Player/BP_SurvivalPlayerCharacter.BP_SurvivalPlayerCharacter_C",
             set = {
                 ["StatusEffectComponent.DefaultStatusEffects"] = {
-                    unreal = "(" .. table.concat({
-                        effect("DefaultAmbushAttackDamage"),
-                        effect("DefaultAmbushSFXTrigger"),
-                        effect("NoStaggerFromPerfectBlock"),
-                        effect("CriticalHitSuperTiny"),
-                        effect("RemoveExtraEffects"),
-                    }, ",") .. ")",
+                    array = {handles = {
+                        {table = effects, row = "DefaultAmbushAttackDamage"},
+                        {table = effects, row = "DefaultAmbushSFXTrigger"},
+                        {table = effects, row = "NoStaggerFromPerfectBlock"},
+                        {table = effects, row = "CriticalHitSuperTiny"},
+                    }},
                 },
             },
         },
         {
             class = "/Game/Releases/Release_0_5_0/Blueprints/Items/Buildings/BP_Trap_Shock_Tower.BP_Trap_Shock_Tower_C",
-            set = {TriggerDelay = 1, TriggerRearmTime = 6, SelfDamageOnTrigger = 1000000},
+            set = {
+                TriggerDelay = 1,
+                TriggerRearmTime = 6,
+                SelfDamageOnTrigger = 1000000,
+            },
         },
     },
 }
 ```
 
-The `{array = ...}` and `{handles = ...}` forms in [Values](#values) apply to data table fields. In `classes.set` those forms can produce a misleading `must be a number` warning
+`set` replaces the whole array. Both `{handles = {...}}` and `{array = {handles = {...}}}` produce one array of row handles in 0.2.9. For a single row handle, use `{handle = {table = effects, row = "CriticalHitSuperTiny"}}`
+
+If an effect comes from your mod, use its final row name. For example, a row declared as `ExtraEffect` in the `MyMod` namespace becomes `MyMod_ExtraEffect` unless you set `exactName = true`. A missing row holds up the entire manifest, including other class changes in that file
+
+In 0.2.8, omit the default object prefix and use `{unreal = "..."}` for an array. The `must be a number` warning in that version also appears when you pass a Lua list to `classes.set`
 
 ### Creatures and cards
 
