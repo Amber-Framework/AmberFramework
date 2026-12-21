@@ -76,6 +76,8 @@ mutations = {
 
 For a weapon that tracks its own kills, [clone a stat](../reference/manifest.md#stats) and use its name in `counter.stat`. To place Lucky Streak ahead of another mutation in its tab, set `before` to that mutation's full row name
 
+Set `exactName = true` when an existing asset or order file expects the row to be named `LuckyStreak`. With the default namespace, the row is `SlotMachine_LuckyStreak`. Use the final name in a separate `order` list. Each tier can award several effects through one list, such as `effects = {"SlotMachine_Luck3", "LuckAllPerk"}`
+
 For direct changes to `PerksTable`, see [Native mutation fields](../reference/native-mutation-fields.md), including tier conditions, recipe rewards and character filters
 
 ## 4. The icon

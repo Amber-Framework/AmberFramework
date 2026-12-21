@@ -16,7 +16,7 @@ The finished mod is in `ModSource/Tutorials/ArmorySigns`
 
 ![A Sign Frame with the rifle picture of Armory Signs](../assets/images/sign-picture.jpg)
 
-You need Unreal Engine only to cook the textures ([Authoring setup](../reference/authoring.md))
+Use the [Unreal authoring project](../reference/authoring.md) to cook the textures and the sign table
 
 ## 1. The pictures
 
@@ -59,13 +59,42 @@ return {
 | `material` | A ready material instead of `picture` |
 | `icon` | The texture in the picture list. Default: `picture` |
 
-The pictures join the game's default set, so every player has them without unlocking anything. The framework makes the frame material from the game's own sign material with your picture
+With this declaration, the pictures join the default set. The framework makes the frame material from the game's own sign material with your picture
+
+Use `table = "/Game/Blueprints/Items/Table_SignsBuggies.Table_SignsBuggies"` to add a picture to the game's Buggy sign set
 
 ![Image Selector with the three pictures of Armory Signs](../assets/images/sign-picker.jpg)
 
+## 3. A purchasable set
+
+The finished Armory Signs example uses a new set for all three pictures. Add this entry to `SourceArt/assets.json` to generate its empty native `SignBuildingData` table during the cook
+
+```json
+{"type": "signTable", "folder": "Signs", "name": "Table_ArmoryPosters"}
+```
+
+You can also create a Data Table in Unreal and choose the `SignBuildingData` row type. Give each set its own table and reference the cooked object path in `signSets`
+
+```lua
+return {
+    signSets = {
+        {
+            name = "ArmoryPosters",
+            table = "/Game/Mods/ArmorySigns/Signs/Table_ArmoryPosters.Table_ArmoryPosters",
+            purchase = {title = "posters.title", description = "posters.description", cost = 500},
+        },
+    },
+    signs = {
+        {name = "Rifle", set = "ArmoryPosters", picture = "/Game/Mods/ArmorySigns/Textures/T_Sign_Rifle.T_Sign_Rifle"},
+    },
+}
+```
+
+Define `posters.title` and `posters.description` in `text/enus.json`. The set appears at the starter Ranger terminal. To sell it at a different terminal, supply its recipe table path as `purchase.terminal`. Restart the game after adding the purchase so the terminal indexes it during startup
+
 ## Check
 
-[Build and install](../reference/build.md) the mod. Build a Sign Frame, open its Image Selector and choose one of the Armory Signs pictures
+[Build and install](../reference/build.md) the mod and restart the game. Build a Sign Frame and confirm the Armory Signs pictures are locked. Buy Armory Posters at the Ranger terminal for 500 Raw Science, select a picture and save. Restart again to check that your purchase and selected picture were saved
 
 Next: [Map locations](tutorial-places.md)
 <!-- {% endraw %} -->

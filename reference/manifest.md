@@ -57,7 +57,7 @@ return {
 | --- | --- | --- | --- |
 | `id` | string | the mod id | Must equal `id` in `mod.json` |
 | `namespace` | string | the mod id | Prefix of every row the mod creates: `<namespace>_<name>`. Letters, digits, `_` and `-`, starts with a letter, at most 64 characters. All files of a mod must use the same one |
-| `exactNames` | boolean | `false` | `true` keeps the names of all new items, buildings, recipes and rows of this file, without the prefix, as `exactName` does for one row ([Common rules](#common-rules-for-new-rows)) |
+| `exactNames` | boolean | `false` | `true` keeps the names of new items, buildings, recipes, mutations and raw rows in this file ([Common rules](#common-rules-for-new-rows)) |
 | `assets` to `loot` | lists | empty | The sections below |
 
 Other keys are ignored
@@ -106,7 +106,8 @@ Items, recipes, buildings, rows and imports create new rows by copying an existi
 - `template` can also be a new row of the same mod in the same section, by its full name (`MyMod_Burn`). The copy gets that entry's keys and fields, and its own `fields` on top
 - `fields` sets fields of the copy: `{FieldName = value}`. Nested fields use dots, such as `["PlacementData.bPermitForUGC"] = false`. A name that stands inside a struct fails with its full path: "property not found, it is PlacementData.UGCSubcategoryTag". Values are described in [Values](#values)
 - A field can name any new row of the mod, also one declared further down or in another file
-- `exactName = true` keeps `name` as it is, without the namespace. It works for `rows`, `items`, `buildings` and `recipes`. Other keys that name the row, such as `crafts`, `world` and `storage`, use the name as it is. Use it for rows that other assets or old saves know by their exact name, for example when a mod moves from table files to the framework. An item or building with its own model names the same row in its `SourceArt/assets.json` entry, `"row": "OldName"` ([Models](models.md#item-entry)). `exactNames = true` at the top of a file does this for every new row of the file, and `exactName = false` keeps the prefix for one of them. With `upsert = true` as well, a row of that name that already exists gets the fields set instead of being a collision
+- `exactName = true` keeps the declared name for `rows`, `items`, `buildings`, `recipes` and `mutations`. Use the final row name in an `order` list or a native handle. An item or building model references the same row from `SourceArt/assets.json` with `"row": "OldName"` ([Models](models.md#item-entry)). `exactNames = true` applies the default to the current file and `exactName = false` keeps the prefix for one row. Raw `rows` also accept `upsert = true` with an exact name to write fields into an existing row
+- An authored table row name can contain `+`, as in `SmoothieNew+`. Use that character literally in references and handles
 - `table` takes the registry name (`StatusEffectsTable`) or the object path (`/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects`). Both name the same table
 - The same row may not be declared twice in a manifest ("duplicate row declaration"). A row name another mod already uses is a collision and turns the mod off
 - A copy made in a composite table, such as `AllItemsTable`, also goes into the smaller table that holds the template, such as `Table_Items_Accessories`. Game lists built from the smaller tables, like the Playground catalog, show it too
@@ -587,7 +588,33 @@ stats = {
 }
 ```
 
-Both forms accept `fields` for native properties of the stat, such as `fields = {DisplayString = {text = "counter.title"}}`. The fields depend on the template's class. To add the sickle tag to a custom attack, its `rows.fields` can include `Tags = {struct = {GameplayTags = {array = {{tag = "Stats.Attacks.Sickle"}}}}}`. Include any other tags the attack needs in the same array
+Both forms accept `fields` for native properties of the stat, such as `fields = {DisplayString = {text = "counter.title"}}`. A top-level tag list replaces the filter, and an empty list clears it. Filters omitted from a clone keep the template's value
+
+```lua
+stats = {
+    {name = "AntSickleKills", template = axe, scope = "player",
+     AttackTags = {"Stats.Attacks.Sickle"}, TargetTags = {"Stats.Creatures.Ant"}},
+    {patch = "/Game/Design/Perks/Stats/Kills/Creatures/Stat_AmbushHitCount.Stat_AmbushHitCount",
+     DamageSourceTags = {"Stats.Attacks.Sickle", "Stats.Attacks.Dagger"}},
+}
+```
+
+`attackTags` is an alias for the kill stat's `AttackTags`. Use `DamageSourceTags` on an ambush stat. Each property must exist on the chosen stat class. A pickup or crafting stat can use `TargetItem = {handle = {table = "AllItemsTable", row = "AcornShell"}}`
+
+| Native class | Gameplay tag filters | Row handle filter |
+| --- | --- | --- |
+| `StatKillConfig` and `StatKillWithRecruiteeConfig` | `AttackTags`, `TargetTags` | |
+| `StatAmbushHitConfig` | `DamageSourceTags`, `TargetTags`, `TargetBlockTags` | |
+| `StatAttackConfig` and `StatRangedAttackConfig` | `DamageSourceTags`, `TargetTags`, `TargetCharacterTags` | |
+| `StatAOEAttackConfig` | `DamageSourceTags` | |
+| `StatItemConfig`, including pickup, craft, crafting tier and use item | `Tags` | `TargetItem` |
+| `StatProcessItemConfig` | `TargetProcessingBuildingTypes`, `ItemTags` | `TargetItem` |
+| `StatDiscoverConfig` | `Tags` | |
+| `StatPerfectDodgeConfig` | `RequiredTagsOnDodger` | |
+| `StatBlockConfig` | `RequiredTagsOnBlocker` | |
+| `StatStaminaSpentConfig` | `SourceTags` | |
+| `StatTamePetConfig` | `TargetTags` | |
+| `StatBuildingConfig` | | `TargetBuilding` |
 
 ## mutations
 
@@ -614,6 +641,8 @@ mutations = {
 | `tiers` | Each tier: `at`, the counter value that unlocks it, higher than the tier before; `text`, its line in the list; `description`, the goal shown until it is reached; `effects`, full rows of `Table_StatusEffects` it gives |
 
 `before` or `after` takes another mutation's full row name in the same tab. The equivalent [order](#order) entry for the example above is `{table = "PerksTable", row = "SickleTest_Master", before = "KillFists"}`
+
+For a mutation declared with `exactName = true`, Amber moves saved progress and loadout slots from its former prefixed name when that row no longer exists. Keep the mutation's short name, namespace and counter identity stable across the update
 
 A mutation that is on gives the effects of its highest tier. A buggy's mutation counts by a world variable of the mod: the game counts its own buggy mutations for each buggy, so the framework raises a mod's from the variable, for every player
 
@@ -673,12 +702,16 @@ signs = {
 
 | Key | Meaning |
 | --- | --- |
-| `name` | New row `<namespace>_<name>` in the game's default sign set |
+| `name` | New row `<namespace>_<name>` |
 | `picture` | Texture on the frame |
 | `material` | A ready material for the frame instead of `picture`, for example another game sign |
 | `icon` | Texture in the picture list. Default: `picture`. Required with `material` |
+| `table` | Object path of an existing set's `SignBuildingData` table. Omit it to use the default set |
+| `set` | Name of a new set declared in this mod's `signSets`. Use either `set` or `table` |
 
 For a `picture`, the framework makes the frame material in the game from the game's sign material. Tutorial: [Sign pictures](../examples/tutorial-signs.md)
+
+`signSets` registers independently unlockable sets. Each entry has a `name`, a dedicated cooked `SignBuildingData` `table` under `/Game/Mods/`, and a `purchase` with `title`, `description` and `cost`. Use a `signTable` entry in `SourceArt/assets.json` to generate the table during cooking. An optional `purchase.terminal` selects the terminal's recipe table. Keep the names and paths stable for existing saves
 
 ## markers
 
