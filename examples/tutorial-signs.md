@@ -8,15 +8,13 @@ nav_order: 35
 
 # Sign pictures
 
-Finished project: `ModSource/Tutorials/ArmorySigns` in the [Modder Kit](https://amber-framework.github.io/AmberFramework/files.html#AmberFramework-ModderKit.zip)
+Find `ModSource/Tutorials/ArmorySigns` in the [Modder Kit](https://amber-framework.github.io/AmberFramework/files.html#AmberFramework-ModderKit.zip)
 
-Players label chests with Sign Frames and Picture Frames and pick a picture for each. A mod can add its own pictures to that list. The example is part of `ModSource/BaseBuildings`, three pictures with the rifle, the dagger and the chest of the other examples. The steps below build them as a separate mod, ArmorySigns
-
-The finished mod is in `ModSource/Tutorials/ArmorySigns`
+Armory Signs adds three pictures to the Image Selector for Sign Frames and Picture Frames. The 0.2.8 example puts them in the default set. The 0.2.9 example sells them together at the Ranger terminal
 
 ![A Sign Frame with the rifle picture of Armory Signs](../assets/images/sign-picture.jpg)
 
-Use the [Unreal authoring project](../reference/authoring.md) to cook the textures and the sign table
+Use the [Unreal authoring project](../reference/authoring.md) to cook the textures. With 0.2.8, stop after step 2 and check that all three pictures appear in the Image Selector
 
 ## 1. The pictures
 
@@ -67,7 +65,9 @@ Use `table = "/Game/Blueprints/Items/Table_SignsBuggies.Table_SignsBuggies"` to 
 
 ## 3. A purchasable set
 
-The finished Armory Signs example uses a new set for all three pictures. Add this entry to `SourceArt/assets.json` to generate its empty native `SignBuildingData` table during the cook
+**Requires 0.2.9** of Amber Framework, the Modder Kit and the Unreal project. The 0.2.8 tools lack the `signTable` importer and the `SignBuildingData` row type
+
+Add this entry to `SourceArt/assets.json` to generate its empty native `SignBuildingData` table during the cook
 
 ```json
 {"type": "signTable", "folder": "Signs", "name": "Table_ArmoryPosters"}
@@ -75,8 +75,14 @@ The finished Armory Signs example uses a new set for all three pictures. Add thi
 
 You can also create a Data Table in Unreal and choose the `SignBuildingData` row type. Give each set its own table and reference the cooked object path in `signSets`
 
+Replace the manifest from step 2 with this one
+
 ```lua
+local function texture(folder, name) return "/Game/Mods/ArmorySigns/" .. folder .. "/" .. name .. "." .. name end
+
 return {
+    id = "ArmorySigns",
+
     signSets = {
         {
             name = "ArmoryPosters",
@@ -84,13 +90,25 @@ return {
             purchase = {title = "posters.title", description = "posters.description", cost = 500},
         },
     },
+
     signs = {
-        {name = "Rifle", set = "ArmoryPosters", picture = "/Game/Mods/ArmorySigns/Textures/T_Sign_Rifle.T_Sign_Rifle"},
+        {name = "Rifle", set = "ArmoryPosters", picture = texture("Textures", "T_Sign_Rifle"), icon = texture("Icons", "T_SignIcon_Rifle")},
+        {name = "Dagger", set = "ArmoryPosters", picture = texture("Textures", "T_Sign_Dagger"), icon = texture("Icons", "T_SignIcon_Dagger")},
+        {name = "Chest", set = "ArmoryPosters", picture = texture("Textures", "T_Sign_Chest"), icon = texture("Icons", "T_SignIcon_Chest")},
     },
 }
 ```
 
-Define `posters.title` and `posters.description` in `text/enus.json`. The set appears at the starter Ranger terminal. To sell it at a different terminal, supply its recipe table path as `purchase.terminal`. Restart the game after adding the purchase so the terminal indexes it during startup
+Add these keys to `text/enus.json`
+
+```json
+{
+    "posters.title": "Armory Posters",
+    "posters.description": "Unlock the rifle, dagger and chest pictures"
+}
+```
+
+The set appears at the starter Ranger terminal. To sell it at a different terminal, supply its recipe table path as `purchase.terminal`. Restart the game after adding the purchase so the terminal indexes it during startup
 
 ## Check
 

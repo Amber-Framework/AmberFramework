@@ -12,6 +12,8 @@ The manifest is `content/main.lua`. It describes what a mod adds and changes. A 
 
 Row and field names come from the game. Look them up in the [game data export](game-data.md)
 
+**0.2.9 preview** covers mutation ordering, saved loadouts, stat filters, sign sets and row names containing `+`. The public downloads still contain 0.2.8
+
 ## Contents
 
 - [Shape of a manifest](#shape-of-a-manifest)
@@ -56,7 +58,7 @@ return {
 | Key | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `id` | string | the mod id | Must equal `id` in `mod.json` |
-| `namespace` | string | the mod id | Prefix of every row the mod creates: `<namespace>_<name>`. Letters, digits, `_` and `-`, starts with a letter, at most 64 characters. All files of a mod must use the same one |
+| `namespace` | string | the mod id | Prefix of every row the mod creates: `<namespace>_<name>`. Start with a letter and use up to 64 letters, digits, underscores or hyphens. All files of a mod must use the same one |
 | `exactNames` | boolean | `false` | `true` keeps the names of new items, buildings, recipes, mutations and raw rows in this file ([Common rules](#common-rules-for-new-rows)) |
 | `assets` to `loot` | lists | empty | The sections below |
 
@@ -101,13 +103,13 @@ Errors such as "Asset could not be loaded" or "Asset class mismatch" turn the mo
 
 Items, recipes, buildings, rows and imports create new rows by copying an existing one
 
-- `name` becomes the row name `<namespace>_<name>`. Letters, digits, `_` and `-`, starts with a letter, at most 64 characters
+- `name` becomes the row name `<namespace>_<name>`. Start with a letter and use up to 64 letters, digits, underscores or hyphens
 - `template` is the existing row to copy. It must exist in the target table. While it does not, the mod waits ("not ready"). If it is still missing when a world starts loading, the mod is turned off
 - `template` can also be a new row of the same mod in the same section, by its full name (`MyMod_Burn`). The copy gets that entry's keys and fields, and its own `fields` on top
 - `fields` sets fields of the copy: `{FieldName = value}`. Nested fields use dots, such as `["PlacementData.bPermitForUGC"] = false`. A name that stands inside a struct fails with its full path: "property not found, it is PlacementData.UGCSubcategoryTag". Values are described in [Values](#values)
 - A field can name any new row of the mod, also one declared further down or in another file
 - `exactName = true` keeps the declared name for `rows`, `items`, `buildings`, `recipes` and `mutations`. Use the final row name in an `order` list or a native handle. An item or building model references the same row from `SourceArt/assets.json` with `"row": "OldName"` ([Models](models.md#item-entry)). `exactNames = true` applies the default to the current file and `exactName = false` keeps the prefix for one row. Raw `rows` also accept `upsert = true` with an exact name to write fields into an existing row
-- An authored table row name can contain `+`, as in `SmoothieNew+`. Use that character literally in references and handles
+- In 0.2.9 a new data table row name can also contain `+`, as in `SmoothieNew+`. Keep the plus sign in references and handles. Mutation names and mod IDs still follow their own naming rules
 - `table` takes the registry name (`StatusEffectsTable`) or the object path (`/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects`). Both name the same table
 - The same row may not be declared twice in a manifest ("duplicate row declaration"). A row name another mod already uses is a collision and turns the mod off
 - A copy made in a composite table, such as `AllItemsTable`, also goes into the smaller table that holds the template, such as `Table_Items_Accessories`. Game lists built from the smaller tables, like the Playground catalog, show it too
@@ -561,7 +563,7 @@ return {
 }
 ```
 
-The first swing of the Red Ant Sword now counts toward Sickle Master and keeps its original sword and red ant weapon tags. For a custom sickle, put the same `Tags` value in the fields of each attack that should count, including combo finishers. Keep any other tags you still need in the array
+A killing blow with the first swing of the Red Ant Sword counts toward Sickle Master. The attack keeps its original sword and red ant weapon tags. For a custom sickle, put the same `Tags` value in the fields of each attack that should count, including combo finishers. Keep any other tags you still need in the array
 
 In `text/enus.json`, give the mutation a name and a goal the player can check
 
@@ -588,7 +590,9 @@ stats = {
 }
 ```
 
-Both forms accept `fields` for native properties of the stat, such as `fields = {DisplayString = {text = "counter.title"}}`. A top-level tag list replaces the filter, and an empty list clears it. Filters omitted from a clone keep the template's value
+**Stat filters in 0.2.9**
+
+Both forms accept `fields` for native properties of the stat, such as `fields = {DisplayString = {text = "counter.title"}}`. A top-level tag list replaces the filter, so include any tags you want to keep. Omitted filters keep the template's value
 
 ```lua
 stats = {
@@ -640,7 +644,15 @@ mutations = {
 | `counter` | `{variable = name}`, a [world variable](scripting.md#world-variables) of the mod, `{stat = "Sickle"}` for a [custom stat](#stats), or `{stat = path}`, one of the game's counters such as `/Game/Design/Perks/Stats/Discoveries/Stat_Discover_AllPOI.Stat_Discover_AllPOI` |
 | `tiers` | Each tier: `at`, the counter value that unlocks it, higher than the tier before; `text`, its line in the list; `description`, the goal shown until it is reached; `effects`, full rows of `Table_StatusEffects` it gives |
 
-`before` or `after` takes another mutation's full row name in the same tab. The equivalent [order](#order) entry for the example above is `{table = "PerksTable", row = "SickleTest_Master", before = "KillFists"}`
+`before` or `after` takes another mutation's full row name in the same tab. For the Sickle Master example in [stats](#stats), a mod with the namespace `SickleTest` can use this [order](#order) entry instead of the inline `before` field
+
+```lua
+order = {
+    {table = "PerksTable", row = "SickleTest_Master", before = "KillFists"},
+}
+```
+
+**Saved mutations in 0.2.9**
 
 For a mutation declared with `exactName = true`, Amber moves saved progress and loadout slots from its former prefixed name when that row no longer exists. Keep the mutation's short name, namespace and counter identity stable across the update
 
@@ -693,6 +705,8 @@ When two mods give the same window a title or columns, the later one in load ord
 ## signs
 
 Pictures for Sign Frames and Picture Frames
+
+**0.2.9 preview** adds `table` and `set`. See [Sign pictures](../examples/tutorial-signs.md) for the matching authoring tools and a complete example
 
 ```lua
 signs = {
@@ -979,6 +993,47 @@ creatures = {
 | `behaviorTree` | The object path of a behavior tree the creature's AI runs instead of its own |
 | `sounds` | `{Death = sound, ...}`: the creature's sounds by the game's kinds after `Audio.Creatures.`, such as `Idle`, `Death`, `HitFlinch`, `Fidget2.Fidget2Part1`. Full tags starting with `Audio.` are used as written. For all creatures of a game kind, or only a new creature's. See [Sound and music](../examples/tutorial-sounds.md#5-creature-sounds) |
 
+### Class defaults and arrays
+
+Amber starts at the class default object. For fields on `Default__BP_Trap_Shock_Tower_C`, use `TriggerDelay` directly. A component adds one step to the path, as in `StatusEffectComponent.DefaultStatusEffects`
+
+For an array of row handles, `classes.set` accepts Unreal text. The outer parentheses enclose the whole array and each inner pair holds one table and row. This replaces the full array, so include every original effect you want to keep. Use the final row name for any effect added by a mod
+
+```lua
+local effects = "/Game/Blueprints/Attacks/Table_StatusEffects.Table_StatusEffects"
+local function effect(row)
+    local handle = [[(DataTable="/Script/Engine.DataTable'%s'",RowName="%s")]]
+    return string.format(handle, effects, row)
+end
+
+return {
+    classes = {
+        {
+            class = "/Game/Blueprints/Player/BP_SurvivalPlayerCharacter.BP_SurvivalPlayerCharacter_C",
+            set = {
+                ["StatusEffectComponent.DefaultStatusEffects"] = {
+                    unreal = "(" .. table.concat({
+                        effect("DefaultAmbushAttackDamage"),
+                        effect("DefaultAmbushSFXTrigger"),
+                        effect("NoStaggerFromPerfectBlock"),
+                        effect("CriticalHitSuperTiny"),
+                        effect("RemoveExtraEffects"),
+                    }, ",") .. ")",
+                },
+            },
+        },
+        {
+            class = "/Game/Releases/Release_0_5_0/Blueprints/Items/Buildings/BP_Trap_Shock_Tower.BP_Trap_Shock_Tower_C",
+            set = {TriggerDelay = 1, TriggerRearmTime = 6, SelfDamageOnTrigger = 1000000},
+        },
+    },
+}
+```
+
+The `{array = ...}` and `{handles = ...}` forms in [Values](#values) apply to data table fields. In `classes.set` those forms can produce a misleading `must be a number` warning
+
+### Creatures and cards
+
 A `creatures` entry with `name` and `template` adds a new creature instead. It gets its own row copied from the template, with `displayName`, `health`, the keys above and `loot`, loot rules on its own class. `model` names the `creature` entry of `SourceArt/assets.json` that makes its class with the model and size, or `class` names a Blueprint class of the mod. [world](#world) places it. See [Custom creatures](../advanced/tutorial-creatures.md)
 
 `card` gives a new creature its creature card, which the player gets by peeping at the creature with the PEEP.R:
@@ -1237,7 +1292,9 @@ order = {
 | `row` | The row to move. Rows of your own mod include the namespace |
 | `before`, `after` | The row it goes before or after. Use one of them |
 
-Both menus sort by `Tier` first and use table order only among rows of the same tier:
+In 0.2.9, use `PerksTable` for the Mutations screen. Supply both final row names and keep them in the same in-game category. For example, `{table = "PerksTable", row = "Master", before = "KillFists"}` places an exact-name mutation called `Master` before `KillFists`. This changes the display order and keeps the saved counter slots in place
+
+The Data and crafting menus sort by `Tier` first and use table order only among rows of the same tier:
 
 - The Data menu sorts the creature cards of a section by the card's `Tier`, lowest first. The sections themselves follow the table order of their first cards: the first entry above puts the Harmless section above Neutral
 - The crafting menu sorts the recipes of a section by the `Tier` of the crafted item, highest first
