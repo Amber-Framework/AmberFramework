@@ -12,7 +12,7 @@ The manifest is `content/main.lua`. It describes what a mod adds and changes. A 
 
 Row and field names come from the game. Look them up in the [game data export](game-data.md)
 
-**0.2.9 preview** covers mutation ordering, saved loadouts, stat filters, sign sets and row names containing `+`. The public downloads still contain 0.2.8
+**0.2.9** covers mutation ordering, saved loadouts, stat filters, sign sets and row names containing `+`
 
 ## Contents
 
@@ -495,6 +495,8 @@ enhancements = {
 
 Each entry creates a row in `/Game/Blueprints/Attacks/Table_DeathMessages.Table_DeathMessages`. In a mod called `SickleTest`, the short name `Sickle` becomes `SickleTest_Sickle`
 
+In 0.2.9, add `exactName = true` to the death message entry to keep the name `Sickle`. Change the handle below to `row = "Sickle"` as well. With `exactNames = true` at the file level, use `exactName = false` on an entry to keep its mod prefix
+
 ```lua
 local attacks = "/Game/Blueprints/Attacks/AllAttacks.AllAttacks"
 local message = {handle = {
@@ -706,7 +708,7 @@ When two mods give the same window a title or columns, the later one in load ord
 
 Pictures for Sign Frames and Picture Frames
 
-**0.2.9 preview** adds `table` and `set`. See [Sign pictures](../examples/tutorial-signs.md) for the matching authoring tools and a complete example
+**0.2.9** adds `table` and `set`. See [Sign pictures](../examples/tutorial-signs.md) for the matching authoring tools and a complete example
 
 ```lua
 signs = {
@@ -997,7 +999,7 @@ creatures = {
 
 Amber starts at the class default object. A property on the tower itself takes just its name, such as `TriggerDelay`. A property on a component includes the component name, as in `StatusEffectComponent.DefaultStatusEffects`
 
-**0.2.9 preview** also accepts a matching default object prefix. For the Shock Tower, `["Default__BP_Trap_Shock_Tower_C.TriggerDelay"] = 1` and `TriggerDelay = 1` change the same property. Use one spelling per entry
+**0.2.9** also accepts a matching default object prefix. For the Shock Tower, `["Default__BP_Trap_Shock_Tower_C.TriggerDelay"] = 1` and `TriggerDelay = 1` change the same property. Use one spelling per entry
 
 This example keeps the player's three starting effects and adds a fourth. The Shock Tower triggers after one second, rearms after six seconds and deals a million damage to itself when it triggers
 
