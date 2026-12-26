@@ -120,10 +120,13 @@ end
 | --- | --- |
 | `api.effects.add(target, row)` | Gives the effect. Returns `false` when the target is immune or blocks it |
 | `api.effects.remove(target, row)` | Takes every copy of it away. Returns how many |
-| `api.effects.count(target, row)` | How many copies the target has |
+| `api.effects.count(target, row)` | How many separate effect instances the target has |
+| `api.effects.stacks(target, row)` | The game's stack count for this row (0.3.0) |
 | `api.effects.on(row, {added = fn, removed = fn})` | Calls `fn(target)` on the host when the game adds or removes the effect on any character |
 
 `target` is a character: the one a handler receives, a creature from `api.onCreature`, or `nil` for the local player. `row` is the full row name, the mod id in front for the mod's own effects
+
+To limit a new effect to five seconds, use `api.effects.add(target, row, {duration = 5})`. A shorter effect still expires on time. The limit leaves existing stacks and later refreshes alone
 
 ## Check
 

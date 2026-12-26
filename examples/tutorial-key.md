@@ -77,7 +77,7 @@ end)
 ## What to know
 
 - The game saves the player's key in its own settings, so it stays through restarts
-- All mods share 64 action slots. Registration reports an error when that capacity is reached
+- In 0.3.0, mods can register more than 64 actions in total. Register them when your script loads so the game can list the keys in Controls
 
 ## Check
 

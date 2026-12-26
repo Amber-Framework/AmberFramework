@@ -27,6 +27,8 @@ Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: 
 - [api reference](#api-reference)
 - [Buildings](#buildings)
 - [Creatures](#creatures)
+  - [Combat phases and reinforcements](#combat-phases-and-reinforcements)
+  - [MIX.R defense](#mixr-defense)
 - [Scanner and pickup banners](#scanner-and-pickup-banners)
 - [Text on a model](#text-on-a-model)
 - [Keys](#keys)
@@ -45,7 +47,13 @@ Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: 
 | --- | --- | --- |
 | `api.log(text)` | | Writes `[CF] <mod>: text` to the UE4SS log |
 | `api.onBuilding(row, fn)` | | Calls `fn(building)` for every building of that row, see [Buildings](#buildings) |
+| `api.encounters.phases(creature, phases)` | Handle with `cancel()` | [Timed and health phases](#combat-phases-and-reinforcements) |
+| `api.encounters.reinforce(at, group)` | Spawn count | [Summon creatures](#combat-phases-and-reinforcements) |
+| `api.encounters.boss(creature, spec)` | Phase controls | [Give a creature boss phases](#boss-phases) |
+| `api.encounters.wave(at, spec)` | Encounter actor | [Spawn an encounter](#encounter-waves) |
+| `api.encounters.mixr(spec)` | Building actor | [Place a MIX.R](#mixr-defense) |
 | `api.onCreature(row, fn)` | | Calls `fn(creature)` for every creature of that row near the players, see [Creatures](#creatures) |
+| `api.actionKeys(name)` | List of key bindings | [Read an action's current keys](#keys) |
 | `api.onKey(name, fn)` | | Calls `fn()` when the key is pressed, see [Keys](#keys) |
 | `api.onContentReady(fn)` | | Calls `fn()` after this mod's table declarations and asset preloading succeed, and again if that content is rebuilt. Register native data here, then use `onWorld` for restored actors |
 | `api.onWorld(fn)` | | Calls `fn()` once each time a world is loaded |
@@ -53,7 +61,7 @@ Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: 
 | `api.text(key, args)` | string | The mod's text for a key of its [language files](../examples/tutorial-localization.md), in the player's language. `{name}` in the text is replaced by `args.name` |
 | `api.onLanguage(fn)` | | Calls `fn()` when the player switches the game's language |
 | `api.onSettings(fn)` | | Calls `fn(key, value)` when the player changes a setting in the game or presses a `button` setting |
-| `api.after(ms, fn)` | | Calls `fn()` once after `ms` milliseconds. Cannot be cancelled |
+| `api.after(ms, fn)` | | Calls `fn()` once after `ms` milliseconds. Call `cancel()` on the returned handle to stop it |
 | `api.random(n)` | 1 to n | Whole random number |
 | `api.player()` | `{X, Y, Z}` | Player position in cm |
 | `api.playSound(path, volume, pitch)` | | Plays a sound asset of a mod or the game for this player, at the same volume wherever they stand. `volume` and `pitch` default to 1. Example: [Chest replacements](../examples/tutorial-chest.md) |
@@ -61,6 +69,7 @@ Tutorial: [Scripted buildings](../advanced/tutorial-building.md). Full example: 
 | `api.view()` | `{origin, forward}` | Camera position and direction |
 | `api.vfx.play(effect, at, {rotate, scale, everyone})` | handle | Plays an effect at `at = {x, y, z}` in this player's game: a Niagara system, an old particle system or a game effect asset of the mod (`VFX/NS_Sparkles`) or the game (full path). With `everyone = true` on the host it plays in every player's game. Tutorial: [Visual effects](../examples/tutorial-vfx.md) |
 | `api.vfx.attach(effect, target, {socket, at, rotate, scale})` | handle | An effect that moves with `target`: `nil` for this player, a creature, a building or an actor. `socket` is a bone or socket of its mesh, such as the player's `r_hand_JNT`. `at` and `rotate` are relative to it |
+| `api.scanner.setRange(kind, distance)` | Previous range | Changes the local player's detection distance for a whole channel |
 | `api.scanner.track{at, kind, icon, pickup}` | signal | Adds a target to the SCA.B scanner. Use `actor` instead of `at` for moving targets |
 | `api.ui.pickup{text, title, icon, style, amount, sound}` | | Queues a local [pickup banner](#scanner-and-pickup-banners) |
 | `api.sound.play(sound, at, {volume, pitch, distance, everyone})` | handle | Plays a sound of the mod (`Audio/SFX_Chirp`) or the game at `at = {x, y, z}`, heard as far as `distance` cm, or flat for this player without `at`. With `everyone = true` on the host it plays in every player's game. Tutorial: [Sound and music](../examples/tutorial-sounds.md) |
@@ -180,6 +189,118 @@ end)
 
 A creature's AI runs on the host, so in multiplayer `onDamaged` and `moveTo` work in the host's scripts. Behavior settings and own behavior trees are in [Custom creatures](../advanced/tutorial-creatures.md#5-behavior-and-loot)
 
+### Combat phases and reinforcements
+
+Requires Amber Framework 0.3.0 or later
+
+This larva calls two mites when its health falls to half. After ten seconds in combat it calls an Orb Weaver Jr. Either can happen first
+
+```lua
+local spider = "/Game/Blueprints/Creatures/Spider/Small/BP_Spider_Small_Wave.BP_Spider_Small_Wave_C"
+
+api.onCreature("Larva", function(creature)
+    if not api.net.isHost() then return end
+    api.encounters.phases(creature, {
+        {health = 0.5, radius = 180, enemies = {{creature = "Mite", count = 2}}},
+        {seconds = 10, enemies = {{class = spider}}},
+    })
+end)
+```
+
+Each entry fires once per registration. Use either a fraction of maximum health or seconds spent in combat. Use `0 < health <= 1` for a living creature and `creature.onDeath(fn)` for death. Amber samples health and combat about every quarter second. The timer pauses outside combat. If one hit crosses several thresholds, they fire in list order while the creature is alive
+
+An entry can run `enter(creature, index)` with or without `enemies`. If a summon fails, Amber logs the error and still calls `enter` once while the phase is active. It leaves any creatures already spawned in place. For example, `{health = 0.25, enter = function(c) api.effects.add(c, "MyMod_Frenzy") end}` applies your own effect. The returned handle has a `cancel()` function that stops pending phases
+
+Call `api.encounters.reinforce(creature.location(), {radius = 180, enemies = {{creature = "Mite", count = 2}}})` to spawn the same pair from a script. It returns the number spawned. Reinforcements use their own AI. Avoid summoning the same creature from every member of its own species
+
+### Boss phases
+
+In 0.3.0 the host can give a living creature the game's BossComponent. The creature must not already have one. This example gives a larva three health phases and lets the game alternate two timed phases in combat
+
+```lua
+api.onCreature("Larva", function(creature)
+    if not api.net.isHost() then return end
+    local boss = api.encounters.boss(creature, {
+        health = {{health = 1}, {health = 0.7}, {health = 0.4}},
+        timed = {{duration = 2}, {duration = 3}},
+        scripted = {{}, {effects = {"DefaultAmbushAttackDamage"}}},
+        randomizeTimed = false,
+    })
+    boss.setScripted(2)
+    local health, timed, scripted = boss.current()
+end)
+```
+
+Health starts at 1 and decreases to a fraction above zero. Timed phases take a positive duration in seconds. Each phase can list `effects` and `abilities` by row name and a `music` path to a MusicTrackData asset. The creature keeps its original abilities when a phase ends
+
+Outside a boss arena, phase music plays on the host while the creature targets the local player. Scripted phases take priority over timed phases, then health phases. An existing scripted track takes priority over all three
+
+`boss.current()` returns the three phase numbers starting at 1. An inactive scripted phase or an omitted list returns `nil`. Use `boss.setScripted(index)` to select a scripted phase or `boss.advanceTimed()` to advance the timer early. With `matchScripted = true`, the health and scripted lists must have equal lengths and the scripted phase must match before health advances
+
+### Encounter waves
+
+Use `wave` in 0.3.0 when the game should choose spawn points and manage an encounter. For example, the host can call this from a creature handler to send two mites to a nearby position
+
+```lua
+local encounter = api.encounters.wave(creature.location(), {
+    enemies = {{creature = "Mite", count = 2}},
+    offset = {X = 400, Y = 0, Z = 0},
+    radius = 160,
+    navMesh = true,
+    minimumPlayers = 1,
+    respawnHours = 12,
+})
+```
+
+An enemy takes either a creature row or a Blueprint `class` and a count from 1 to 256. Set `target` to a live game actor to assign a combat target. The player minimum ranges from 1 to 4. Omit `respawnHours` for a single wave. The return value is the encounter actor. Terrain and spawn conditions can reduce the number of creatures that appear
+
+### MIX.R defense
+
+Requires Amber Framework 0.3.0 or later
+
+Place a MIX.R in the field east of the Snackbar. Activating it starts a 45-second defense. Two larvae arrive first, then three Orb Weaver Jrs join from the other side
+
+```lua
+return function(api)
+    local larva = "/Game/Blueprints/Creatures/Larva/Base/BP_Larva_Wave.BP_Larva_Wave_C"
+    local spider = "/Game/Blueprints/Creatures/Spider/Small/BP_Spider_Small_Wave.BP_Spider_Small_Wave_C"
+    local site = {X=-116300, Y=96000, Z=-4087}
+
+    api.onWorld(function()
+        if not api.net.isHost() then return end
+        api.encounters.mixr{
+            id="SnackbarEast", at=site, health=900, duration=45,
+            waves={
+                {at=0, offset={X=650,Y=0,Z=80}, radius=180, enemies={{class=larva,count=2}}},
+                {at=20, offset={X=-700,Y=0,Z=80}, radius=200, enemies={{class=spider,count=3}}},
+            },
+        }
+    end)
+end
+```
+
+`mixr` returns the building actor. Set `at` to the world position of the device and `yaw` to its rotation in degrees. Wave times are seconds from activation. The offset uses world axes relative to the device. Set a radius around each spawn point and leave room for enemies on walkable ground
+
+Call `mixr` from `api.onWorld` with the same `id` each time. On first placement Amber finishes construction through the game. Grounded 2 saves the building, its damage and the cooldown after victory. When the building returns, Amber finds it by its native ID and attaches the wave definitions from your mod. The saved location takes precedence over `at`
+
+Use a different ID for each device in your mod. Renaming an ID creates a separate building. Keep the mod installed for its wave definitions
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `id` | Required | Stable name within the mod using letters, digits, underscores or hyphens |
+| `health` | 1200 | Maximum HP after the world applies its building health multiplier |
+| `duration` | 40 | Seconds to reach full charge |
+| `yaw` | 0 | Rotation in degrees |
+| `waves[].at` | Required | Start time in seconds, in ascending order and before full charge |
+| `waves[].offset` | Zero | Spawn center relative to the MIX.R, in world units |
+| `waves[].radius` | 150 | Distance around that center where the game can place enemies |
+
+For waves, phases and reinforcements, use either a creature table row with a placement actor or a cooked creature Blueprint class. A group can mix both forms, for example `enemies = {{creature = "Mite", count = 2}, {class = spider}}`. Counts range from 1 to 256 per entry and default to 1. Amber checks the classes before it schedules a phase or places a device
+
+The activation panel shows one icon for each distinct creature card in the waves. A creature without a bestiary item has no icon
+
+Waves with the same start time spawn together. You can place several devices, but only one defense can run at a time. Test the route from each spawn area to the device. A ground creature can spawn below a ledge and have no way up. Passive creatures can appear without attacking the MIX.R
+
 ## Scanner and pickup banners
 
 ![Scarab on the SCA.B proximity detector](../assets/images/amber-scanner.png)
@@ -210,6 +331,8 @@ end
 
 `kind` selects a detector the player has unlocked. The default `"science"` follows Raw Science. `"molar"` and `"party"` use the personal and party collectible channels. The game chooses the nearest eligible target and adjusts the signal strength as you move
 
+In 0.3.0 you can also select `"fieldStation"`, `"tutorialStation"`, `"scab"` or `"lab"`. With a local player in the world, `local old = api.scanner.setRange("science", 9000)` changes the maximum distance in centimeters for **all** science signals, including the game's own. Restore it with `api.scanner.setRange("science", old)`. The distance must exceed the receiver's full-signal distance. For the sound alone, set `audioRange` on the target
+
 For a fixed target, use `at = {x, y, z}` in centimeters. For a creature, use `actor = creature.actor()`. A top-level `sound` sets the transmitter's audio cue. The sound inside `pickup` plays when you collect it
 
 Call `signal.collect()` from your pickup handler after granting the reward. It stops the signal, queues the banner and returns true once. `signal.remove()` stops tracking silently. Both leave an existing actor in the world. To keep a collectible gone after reloading, save the collected flag in a [world variable](#world-variables) and check it before registering the signal again
@@ -227,6 +350,8 @@ api.ui.pickup{
 ![Five Amber Shards in a science banner](../assets/images/amber-shards.png)
 
 The default `"molar"` banner shows a heading above the item name. The `"science"` banner shows a large number beside the name. Both accept literal text or a language key such as `text = {text = "scale.name"}`. The banner displays the amount you supply. Your script handles the inventory or currency change
+
+In 0.3.0 the HUD stacks your banner below any active Raw Science or Milk Molar notifications. If several mods send banners together, Amber shows them one at a time
 
 For sound alone, a full game path plays an existing sound asset. A relative path starts in your mod's folder
 
@@ -280,6 +405,8 @@ building.label("sign", "TEXT", position, rotation, size, color, {font = "body"})
 ```lua
 api.onAction{name = "Mark", label = {text = "action.mark"}, key = "K", onPress = function() ... end}
 ```
+
+In 0.3.0 call `api.actionKeys("Mark")` when you draw the prompt. It reads your action's current bindings each time. Each entry has a `key` and four modifier flags, `shift`, `ctrl`, `alt` and `cmd`. If the player cleared the binding, the list is empty
 
 `api.onKey` listens to one fixed key, which the player cannot change:
 

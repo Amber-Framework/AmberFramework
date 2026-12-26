@@ -88,6 +88,16 @@ storage = {
 
 The size applies to new chests and to chests already built, also in old saves. Items past a lowered size stay in the save. See [storage](../reference/manifest.md#storage)
 
+## Storing planks
+
+To let the Vault hold grass planks and weed stems, change its storage entry in step 3 to
+
+```lua
+storage = {slots = 60, hauledItems = true},
+```
+
+Carry a plank up to the Vault. Press **Store** to put one away or hold **Store all** to put away the whole load. Retrieve a plank from the chest and it goes straight onto your shoulders
+
 ## Check
 
 [Build and install](../reference/build.md) the mod. Buy the Vault recipe at the Ranger terminal, build the chest and open it. Its storage window has 60 slots

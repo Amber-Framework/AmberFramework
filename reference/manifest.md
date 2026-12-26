@@ -12,6 +12,8 @@ The manifest is `content/main.lua`. It describes what a mod adds and changes. A 
 
 Row and field names come from the game. Look them up in the [game data export](game-data.md)
 
+**0.3.0** adds [recipe rewards for mutations](#mutations), [storage options](#storage) and [MIX.R defenses](scripting.md#mixr-defense)
+
 **0.2.9** covers mutation ordering, saved loadouts, stat filters, sign sets and row names containing `+`
 
 ## Contents
@@ -644,7 +646,15 @@ mutations = {
 | `icon` | Its picture, a texture of the mod. Default: Royal Termissary's |
 | `tab` | The group on the screen. `Abilities` (shown as Combat Abilities), `Exploration` (default) or `Survival`: the player turns it on. `Combat`: passive, it works on the player from its first tier, and not while the player rides a buggy. `Ants`, `Ladybugs`, `Spiders` or `ToeBiter`: passive, it works on that kind of buggy while the player rides it |
 | `counter` | `{variable = name}`, a [world variable](scripting.md#world-variables) of the mod, `{stat = "Sickle"}` for a [custom stat](#stats), or `{stat = path}`, one of the game's counters such as `/Game/Design/Perks/Stats/Discoveries/Stat_Discover_AllPOI.Stat_Discover_AllPOI` |
-| `tiers` | Each tier: `at`, the counter value that unlocks it, higher than the tier before; `text`, its line in the list; `description`, the goal shown until it is reached; `effects`, full rows of `Table_StatusEffects` it gives |
+| `tiers` | Each tier has an increasing counter value (`at`), a name (`text`), a goal (`description`) and a reward. Use `effects` for full rows of `Table_StatusEffects`, `recipes` for crafting recipes, or both |
+
+In 0.3.0 a tier can unlock a recipe. If your mod adds a recipe named `Dressing`, this tier unlocks it when the counter reaches three
+
+```lua
+{at = 3, text = "medic", description = "reward", recipes = {"Dressing"}},
+```
+
+Use the short name for a recipe defined in the same mod or the full row name for an existing recipe
 
 `before` or `after` takes another mutation's full row name in the same tab. For the Sickle Master example in [stats](#stats), a mod with the namespace `SickleTest` can use this [order](#order) entry instead of the inline `before` field
 
@@ -682,6 +692,29 @@ storage = {
 | --- | --- |
 | `building` | Row in `BuildingsTable` of a chest |
 | `slots` | Number of slots, 1 to 1000. The game's chests have 20 (Storage Basket), 40 (Storage Chest) and 60 (Large Storage Chest). A chest with more than 6 rows scrolls in its window |
+
+In 0.3.0 the same options work in `storage` on a custom building. This chest keeps food fresh and stays out of nearby crafting and mass deposits
+
+```lua
+storage = {
+    {building = "StorageBig", slots = 53, suspendSpoiling = true,
+        nearbyCrafting = false, massDeposit = false},
+}
+```
+
+Each switch takes `true` or `false`. Omitted switches keep the game's defaults
+
+| Switch | What it controls |
+| --- | --- |
+| `massDeposit` | Whether a mass deposit can put items in this chest |
+| `nearbyCrafting` | Whether nearby crafting can use its contents |
+| `suspendSpoiling` | Whether spoil timers stop inside the chest |
+| `stacking` | Whether items can stack |
+| `hauledItems` | Lets players store and retrieve carried items such as grass planks in a storage chest |
+| `exposedToAI` | Whether AI can see this inventory |
+| `allowAdding` | Whether the inventory accepts new items |
+
+With `hauledItems = true`, face the chest while carrying planks. Press the drop button to store one or hold it to store all that fit. Open the chest to retrieve a plank. **Take All** puts as many planks as you can carry on your shoulders and leaves the rest in the chest. Ordinary items still go into your backpack
 
 When two mods size the same chest, the later one in load order is used. The size applies to new chests and to chests already built, including chests loaded from a save. If the size goes down again, for example when the mod is removed, a chest keeps the items past the new size in the save, but has more items than slots. Empty the extra slots before lowering a size. A row that also has a [skin](#skins) is different: only chests built from then on get the size and chests already built keep theirs. Tutorial: [Storage chests](../examples/tutorial-storage.md)
 
@@ -783,6 +816,10 @@ Each name is a gameplay tag `KeyItem.<name>`. `gameplayTags = {"MyMod.Stunned"}`
 
 Items, game objects and creatures placed once per saved world
 
+Give a placement a unique `id` such as `"GardenChest"` to keep the same save key when you edit its coordinates. This leaves existing objects in place. Changing the ID or adding one to an existing placement creates a new key
+
+In 0.3.0 Amber completes construction before recording a placed building. If a group of creatures only partly spawns, Amber records the successful ones and resumes with the first missing creature on retry
+
 ```lua
 world = {
     {item = "ArsenalWeapons_Rifle", at = {-114700, 121850, -2680}},
@@ -796,7 +833,7 @@ world = {
 | `item` | Full row name, or the short name of an item of this mod |
 | `count` | 1 to 999 for items, 1 to 20 for creatures. Default 1 |
 | `at` | Position `{x, y, z}`. The console command `cfwhere` prints the player's |
-| `actor` | Instead of `item`: a game Blueprint class (`/Game/....BP_X_C`) placed once, such as a mushroom or a pickup. The game saves it with what happens to it |
+| `actor` | Instead of `item`: a game Blueprint class (`/Game/....BP_X_C`) placed once, such as a mushroom or a pickup. Choose a class with native save support if it should survive a reload |
 | `rotate` | With `actor`: `{pitch, yaw, roll}` |
 | `creature` | Instead of `item`: a row of `Table_CharacterData`, or the short name of a creature of this mod. The game's creature system makes them and saves them, a killed one stays a body |
 | `yaw` | With `creature`: the direction they face |
