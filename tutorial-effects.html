@@ -134,7 +134,11 @@
 </tr>
 <tr>
 <td><code>api.effects.count(target, row)</code></td>
-<td>How many copies the target has</td>
+<td>How many separate effect instances the target has</td>
+</tr>
+<tr>
+<td><code>api.effects.stacks(target, row)</code></td>
+<td>The game's stack count for this row (0.3.0)</td>
 </tr>
 <tr>
 <td><code>api.effects.on(row, {added = fn, removed = fn})</code></td>
@@ -143,6 +147,7 @@
 </tbody>
 </table>
 <p><code>target</code> is a character: the one a handler receives, a creature from <code>api.onCreature</code>, or <code>nil</code> for the local player. <code>row</code> is the full row name, the mod id in front for the mod's own effects</p>
+<p>To limit a new effect to five seconds, use <code>api.effects.add(target, row, {duration = 5})</code>. A shorter effect still expires on time. The limit leaves existing stacks and later refreshes alone</p>
 <h2 id="check">Check</h2>
 <p><a href="build.html">Build and install</a> the mod. Equip the Fire Dagger and hit a creature. Fire Edge appears in the weapon's tooltip and burns the target</p>
 <p>Next: <a href="tutorial-translation.html">Game translation</a></p></article></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
