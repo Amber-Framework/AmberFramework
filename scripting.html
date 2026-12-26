@@ -22,8 +22,6 @@
 <li><a href="#api-reference">api reference</a></li>
 <li><a href="#buildings">Buildings</a></li>
 <li><a href="#creatures">Creatures</a></li>
-<li><a href="#combat-phases-and-reinforcements">Combat phases and reinforcements</a></li>
-<li><a href="#mixr-defense">MIX.R defense</a></li>
 <li><a href="#scanner-and-pickup-banners">Scanner and pickup banners</a></li>
 <li><a href="#text-on-a-model">Text on a model</a></li>
 <li><a href="#keys">Keys</a></li>
@@ -57,39 +55,9 @@
 <td>Calls <code>fn(building)</code> for every building of that row, see <a href="#buildings">Buildings</a></td>
 </tr>
 <tr>
-<td><code>api.encounters.phases(creature, phases)</code></td>
-<td>Handle with <code>cancel()</code></td>
-<td><a href="#combat-phases-and-reinforcements">Timed and health phases</a></td>
-</tr>
-<tr>
-<td><code>api.encounters.reinforce(at, group)</code></td>
-<td>Spawn count</td>
-<td><a href="#combat-phases-and-reinforcements">Summon creatures</a></td>
-</tr>
-<tr>
-<td><code>api.encounters.boss(creature, spec)</code></td>
-<td>Phase controls</td>
-<td><a href="#boss-phases">Give a creature boss phases</a></td>
-</tr>
-<tr>
-<td><code>api.encounters.wave(at, spec)</code></td>
-<td>Encounter actor</td>
-<td><a href="#encounter-waves">Spawn an encounter</a></td>
-</tr>
-<tr>
-<td><code>api.encounters.mixr(spec)</code></td>
-<td>Building actor</td>
-<td><a href="#mixr-defense">Place a MIX.R</a></td>
-</tr>
-<tr>
 <td><code>api.onCreature(row, fn)</code></td>
 <td></td>
 <td>Calls <code>fn(creature)</code> for every creature of that row near the players, see <a href="#creatures">Creatures</a></td>
-</tr>
-<tr>
-<td><code>api.actionKeys(name)</code></td>
-<td>List of key bindings</td>
-<td><a href="#keys">Read an action's current keys</a></td>
 </tr>
 <tr>
 <td><code>api.onKey(name, fn)</code></td>
@@ -129,7 +97,7 @@
 <tr>
 <td><code>api.after(ms, fn)</code></td>
 <td></td>
-<td>Calls <code>fn()</code> once after <code>ms</code> milliseconds. Call <code>cancel()</code> on the returned handle to stop it</td>
+<td>Calls <code>fn()</code> once after <code>ms</code> milliseconds. Cannot be cancelled</td>
 </tr>
 <tr>
 <td><code>api.random(n)</code></td>
@@ -165,11 +133,6 @@
 <td><code>api.vfx.attach(effect, target, {socket, at, rotate, scale})</code></td>
 <td>handle</td>
 <td>An effect that moves with <code>target</code>: <code>nil</code> for this player, a creature, a building or an actor. <code>socket</code> is a bone or socket of its mesh, such as the player's <code>r_hand_JNT</code>. <code>at</code> and <code>rotate</code> are relative to it</td>
-</tr>
-<tr>
-<td><code>api.scanner.setRange(kind, distance)</code></td>
-<td>Previous range</td>
-<td>Changes the local player's detection distance for a whole channel</td>
 </tr>
 <tr>
 <td><code>api.scanner.track{at, kind, icon, pickup}</code></td>
@@ -522,123 +485,6 @@
 </tbody>
 </table>
 <p>A creature's AI runs on the host, so in multiplayer <code>onDamaged</code> and <code>moveTo</code> work in the host's scripts. Behavior settings and own behavior trees are in <a href="tutorial-creatures.html#5-behavior-and-loot">Custom creatures</a></p>
-<h3 id="combat-phases-and-reinforcements">Combat phases and reinforcements</h3>
-<p>Requires Amber Framework 0.3.0 or later</p>
-<p>This larva calls two mites when its health falls to half. After ten seconds in combat it calls an Orb Weaver Jr. Either can happen first</p>
-<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">spider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Creatures/Spider/Small/BP_Spider_Small_Wave.BP_Spider_Small_Wave_C&quot;</span></span>
-<span class="code-line"></span>
-<span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onCreature</span><span class="p">(</span><span class="s2">&quot;Larva&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">creature</span><span class="p">)</span></span>
-<span class="code-line"><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">isHost</span><span class="p">()</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="py">encounters</span><span class="p">.</span><span class="nf">phases</span><span class="p">(</span><span class="nv">creature</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
-<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="nv">enemies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Mite&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">}}},</span></span>
-<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">seconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nv">enemies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">spider</span><span class="p">}}},</span></span>
-<span class="code-line"><span class="w">    </span><span class="p">})</span></span>
-<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
-</code></pre></div>
-<p>Each entry fires once per registration. Use either a fraction of maximum health or seconds spent in combat. Use <code>0 &lt; health &lt;= 1</code> for a living creature and <code>creature.onDeath(fn)</code> for death. Amber samples health and combat about every quarter second. The timer pauses outside combat. If one hit crosses several thresholds, they fire in list order while the creature is alive</p>
-<p>An entry can run <code>enter(creature, index)</code> with or without <code>enemies</code>. If a summon fails, Amber logs the error and still calls <code>enter</code> once while the phase is active. It leaves any creatures already spawned in place. For example, <code>{health = 0.25, enter = function(c) api.effects.add(c, "MyMod_Frenzy") end}</code> applies your own effect. The returned handle has a <code>cancel()</code> function that stops pending phases</p>
-<p>Call <code>api.encounters.reinforce(creature.location(), {radius = 180, enemies = {{creature = "Mite", count = 2}}})</code> to spawn the same pair from a script. It returns the number spawned. Reinforcements use their own AI. Avoid summoning the same creature from every member of its own species</p>
-<h3 id="boss-phases">Boss phases</h3>
-<p>In 0.3.0 the host can give a living creature the game's BossComponent. The creature must not already have one. This example gives a larva three health phases and lets the game alternate two timed phases in combat</p>
-<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onCreature</span><span class="p">(</span><span class="s2">&quot;Larva&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">creature</span><span class="p">)</span></span>
-<span class="code-line"><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">isHost</span><span class="p">()</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span></span>
-<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">boss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">encounters</span><span class="p">.</span><span class="nf">boss</span><span class="p">(</span><span class="nv">creature</span><span class="p">,</span><span class="w"> </span><span class="p">{</span></span>
-<span class="code-line"><span class="w">        </span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.7</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4</span><span class="p">}},</span></span>
-<span class="code-line"><span class="w">        </span><span class="nv">timed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">}},</span></span>
-<span class="code-line"><span class="w">        </span><span class="nv">scripted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{},</span><span class="w"> </span><span class="p">{</span><span class="nv">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;DefaultAmbushAttackDamage&quot;</span><span class="p">}}},</span></span>
-<span class="code-line"><span class="w">        </span><span class="nv">randomizeTimed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></span>
-<span class="code-line"><span class="w">    </span><span class="p">})</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">boss</span><span class="p">.</span><span class="nf">setScripted</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span></span>
-<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">health</span><span class="p">,</span><span class="w"> </span><span class="nv">timed</span><span class="p">,</span><span class="w"> </span><span class="nv">scripted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">boss</span><span class="p">.</span><span class="nf">current</span><span class="p">()</span></span>
-<span class="code-line"><span class="kr">end</span><span class="p">)</span></span>
-</code></pre></div>
-<p>Health starts at 1 and decreases to a fraction above zero. Timed phases take a positive duration in seconds. Each phase can list <code>effects</code> and <code>abilities</code> by row name and a <code>music</code> path to a MusicTrackData asset. The creature keeps its original abilities when a phase ends</p>
-<p>Outside a boss arena, phase music plays on the host while the creature targets the local player. Scripted phases take priority over timed phases, then health phases. An existing scripted track takes priority over all three</p>
-<p><code>boss.current()</code> returns the three phase numbers starting at 1. An inactive scripted phase or an omitted list returns <code>nil</code>. Use <code>boss.setScripted(index)</code> to select a scripted phase or <code>boss.advanceTimed()</code> to advance the timer early. With <code>matchScripted = true</code>, the health and scripted lists must have equal lengths and the scripted phase must match before health advances</p>
-<h3 id="encounter-waves">Encounter waves</h3>
-<p>Use <code>wave</code> in 0.3.0 when the game should choose spawn points and manage an encounter. For example, the host can call this from a creature handler to send two mites to a nearby position</p>
-<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kd">local</span><span class="w"> </span><span class="nv">encounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">encounters</span><span class="p">.</span><span class="nf">wave</span><span class="p">(</span><span class="nv">creature</span><span class="p">.</span><span class="nf">location</span><span class="p">(),</span><span class="w"> </span><span class="p">{</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">enemies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="nv">creature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Mite&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">}},</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">navMesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">minimumPlayers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span></span>
-<span class="code-line"><span class="w">    </span><span class="nv">respawnHours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span></span>
-<span class="code-line"><span class="p">})</span></span>
-</code></pre></div>
-<p>An enemy takes either a creature row or a Blueprint <code>class</code> and a count from 1 to 256. Set <code>target</code> to a live game actor to assign a combat target. The player minimum ranges from 1 to 4. Omit <code>respawnHours</code> for a single wave. The return value is the encounter actor. Terrain and spawn conditions can reduce the number of creatures that appear</p>
-<h3 id="mixr-defense">MIX.R defense</h3>
-<p>Requires Amber Framework 0.3.0 or later</p>
-<p>Place a MIX.R in the field east of the Snackbar. Activating it starts a 45-second defense. Two larvae arrive first, then three Orb Weaver Jrs join from the other side</p>
-<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">api</span><span class="p">)</span></span>
-<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">larva</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Creatures/Larva/Base/BP_Larva_Wave.BP_Larva_Wave_C&quot;</span></span>
-<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">spider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/Game/Blueprints/Creatures/Spider/Small/BP_Spider_Small_Wave.BP_Spider_Small_Wave_C&quot;</span></span>
-<span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">site</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">X</span><span class="o">=-</span><span class="mi">116300</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="o">=</span><span class="mi">96000</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="o">=-</span><span class="mi">4087</span><span class="p">}</span></span>
-<span class="code-line"></span>
-<span class="code-line"><span class="w">    </span><span class="nv">api</span><span class="p">.</span><span class="nf">onWorld</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span></span>
-<span class="code-line"><span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="py">net</span><span class="p">.</span><span class="nf">isHost</span><span class="p">()</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span></span>
-<span class="code-line"><span class="w">        </span><span class="nv">api</span><span class="p">.</span><span class="py">encounters</span><span class="p">.</span><span class="py">mixr</span><span class="p">{</span></span>
-<span class="code-line"><span class="w">            </span><span class="nv">id</span><span class="o">=</span><span class="s2">&quot;SnackbarEast&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="o">=</span><span class="nv">site</span><span class="p">,</span><span class="w"> </span><span class="nv">health</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span><span class="w"> </span><span class="nv">duration</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span></span>
-<span class="code-line"><span class="w">            </span><span class="nv">waves</span><span class="o">=</span><span class="p">{</span></span>
-<span class="code-line"><span class="w">                </span><span class="p">{</span><span class="nv">at</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">offset</span><span class="o">=</span><span class="p">{</span><span class="nv">X</span><span class="o">=</span><span class="mi">650</span><span class="p">,</span><span class="nv">Y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="nv">Z</span><span class="o">=</span><span class="mi">80</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="nv">enemies</span><span class="o">=</span><span class="p">{{</span><span class="nv">class</span><span class="o">=</span><span class="nv">larva</span><span class="p">,</span><span class="nv">count</span><span class="o">=</span><span class="mi">2</span><span class="p">}}},</span></span>
-<span class="code-line"><span class="w">                </span><span class="p">{</span><span class="nv">at</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="nv">offset</span><span class="o">=</span><span class="p">{</span><span class="nv">X</span><span class="o">=-</span><span class="mi">700</span><span class="p">,</span><span class="nv">Y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="nv">Z</span><span class="o">=</span><span class="mi">80</span><span class="p">},</span><span class="w"> </span><span class="nv">radius</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nv">enemies</span><span class="o">=</span><span class="p">{{</span><span class="nv">class</span><span class="o">=</span><span class="nv">spider</span><span class="p">,</span><span class="nv">count</span><span class="o">=</span><span class="mi">3</span><span class="p">}}},</span></span>
-<span class="code-line"><span class="w">            </span><span class="p">},</span></span>
-<span class="code-line"><span class="w">        </span><span class="p">}</span></span>
-<span class="code-line"><span class="w">    </span><span class="kr">end</span><span class="p">)</span></span>
-<span class="code-line"><span class="kr">end</span></span>
-</code></pre></div>
-<p><code>mixr</code> returns the building actor. Set <code>at</code> to the world position of the device and <code>yaw</code> to its rotation in degrees. Wave times are seconds from activation. The offset uses world axes relative to the device. Set a radius around each spawn point and leave room for enemies on walkable ground</p>
-<p>Call <code>mixr</code> from <code>api.onWorld</code> with the same <code>id</code> each time. On first placement Amber finishes construction through the game. Grounded 2 saves the building, its damage and the cooldown after victory. When the building returns, Amber finds it by its native ID and attaches the wave definitions from your mod. The saved location takes precedence over <code>at</code></p>
-<p>Use a different ID for each device in your mod. Renaming an ID creates a separate building. Keep the mod installed for its wave definitions</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Default</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Required</td>
-<td>Stable name within the mod using letters, digits, underscores or hyphens</td>
-</tr>
-<tr>
-<td><code>health</code></td>
-<td>1200</td>
-<td>Maximum HP after the world applies its building health multiplier</td>
-</tr>
-<tr>
-<td><code>duration</code></td>
-<td>40</td>
-<td>Seconds to reach full charge</td>
-</tr>
-<tr>
-<td><code>yaw</code></td>
-<td>0</td>
-<td>Rotation in degrees</td>
-</tr>
-<tr>
-<td><code>waves[].at</code></td>
-<td>Required</td>
-<td>Start time in seconds, in ascending order and before full charge</td>
-</tr>
-<tr>
-<td><code>waves[].offset</code></td>
-<td>Zero</td>
-<td>Spawn center relative to the MIX.R, in world units</td>
-</tr>
-<tr>
-<td><code>waves[].radius</code></td>
-<td>150</td>
-<td>Distance around that center where the game can place enemies</td>
-</tr>
-</tbody>
-</table>
-<p>For waves, phases and reinforcements, use either a creature table row with a placement actor or a cooked creature Blueprint class. A group can mix both forms, for example <code>enemies = {{creature = "Mite", count = 2}, {class = spider}}</code>. Counts range from 1 to 256 per entry and default to 1. Amber checks the classes before it schedules a phase or places a device</p>
-<p>The activation panel shows one icon for each distinct creature card in the waves. A creature without a bestiary item has no icon</p>
-<p>Waves with the same start time spawn together. You can place several devices, but only one defense can run at a time. Test the route from each spawn area to the device. A ground creature can spawn below a ledge and have no way up. Passive creatures can appear without attacking the MIX.R</p>
 <h2 id="scanner-and-pickup-banners">Scanner and pickup banners</h2>
 <p><a class="image-link" href="assets/images/amber-scanner.png" target="_blank" rel="noopener" aria-label="Open Scarab on the SCA.B proximity detector"><img alt="Scarab on the SCA.B proximity detector" src="assets/images/amber-scanner.png" /></a></p>
 <p>This example tracks a stash until the player opens it. Replace <code>MyMod_Stash</code> with your own building row. The building needs an open and close component</p>
@@ -662,7 +508,6 @@
 </code></pre></div>
 <p><a class="image-link" href="assets/images/amber-scale.png" target="_blank" rel="noopener" aria-label="Open Amber Framework announcing a Prismatic Scale"><img alt="Amber Framework announcing a Prismatic Scale" src="assets/images/amber-scale.png" /></a></p>
 <p><code>kind</code> selects a detector the player has unlocked. The default <code>"science"</code> follows Raw Science. <code>"molar"</code> and <code>"party"</code> use the personal and party collectible channels. The game chooses the nearest eligible target and adjusts the signal strength as you move</p>
-<p>In 0.3.0 you can also select <code>"fieldStation"</code>, <code>"tutorialStation"</code>, <code>"scab"</code> or <code>"lab"</code>. With a local player in the world, <code>local old = api.scanner.setRange("science", 9000)</code> changes the maximum distance in centimeters for <strong>all</strong> science signals, including the game's own. Restore it with <code>api.scanner.setRange("science", old)</code>. The distance must exceed the receiver's full-signal distance. For the sound alone, set <code>audioRange</code> on the target</p>
 <p>For a fixed target, use <code>at = {x, y, z}</code> in centimeters. For a creature, use <code>actor = creature.actor()</code>. A top-level <code>sound</code> sets the transmitter's audio cue. The sound inside <code>pickup</code> plays when you collect it</p>
 <p>Call <code>signal.collect()</code> from your pickup handler after granting the reward. It stops the signal, queues the banner and returns true once. <code>signal.remove()</code> stops tracking silently. Both leave an existing actor in the world. To keep a collectible gone after reloading, save the collected flag in a <a href="#world-variables">world variable</a> and check it before registering the signal again</p>
 <p>A pickup can also show a count without a scanner target</p>
@@ -674,7 +519,6 @@
 </code></pre></div>
 <p><a class="image-link" href="assets/images/amber-shards.png" target="_blank" rel="noopener" aria-label="Open Five Amber Shards in a science banner"><img alt="Five Amber Shards in a science banner" src="assets/images/amber-shards.png" /></a></p>
 <p>The default <code>"molar"</code> banner shows a heading above the item name. The <code>"science"</code> banner shows a large number beside the name. Both accept literal text or a language key such as <code>text = {text = "scale.name"}</code>. The banner displays the amount you supply. Your script handles the inventory or currency change</p>
-<p>In 0.3.0 the HUD stacks your banner below any active Raw Science or Milk Molar notifications. If several mods send banners together, Amber shows them one at a time</p>
 <p>For sound alone, a full game path plays an existing sound asset. A relative path starts in your mod's folder</p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">sound</span><span class="p">.</span><span class="nf">play</span><span class="p">(</span><span class="s2">&quot;/Game/Audio/Sfx/User_Interface/HUD_Global/Scab/ui_radar_detect_molar_Cue&quot;</span><span class="p">)</span></span>
 <span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">sound</span><span class="p">.</span><span class="nf">play</span><span class="p">(</span><span class="s2">&quot;Audio/SFX_Chirp&quot;</span><span class="p">)</span></span>
@@ -742,7 +586,6 @@
 <p><code>api.onAction</code> adds a key the player can bind in the game's Options, under Keyboard. Tutorial: <a href="tutorial-key.html">Rebindable controls</a></p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="py">onAction</span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Mark&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;action.mark&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;K&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">onPress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="kr">end</span><span class="p">}</span></span>
 </code></pre></div>
-<p>In 0.3.0 call <code>api.actionKeys("Mark")</code> when you draw the prompt. It reads your action's current bindings each time. Each entry has a <code>key</code> and four modifier flags, <code>shift</code>, <code>ctrl</code>, <code>alt</code> and <code>cmd</code>. If the player cleared the binding, the list is empty</p>
 <p><code>api.onKey</code> listens to one fixed key, which the player cannot change:</p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">api</span><span class="p">.</span><span class="nf">onKey</span><span class="p">(</span><span class="s2">&quot;E&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span></span>
 <span class="code-line"><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">bone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">api</span><span class="p">.</span><span class="nf">aimedBone</span><span class="p">(</span><span class="nv">building</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;b_lever&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;b_button_plus&quot;</span><span class="p">},</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">)</span></span>
@@ -860,13 +703,7 @@
 <li><a href="#buildings-a-player-uses">Buildings a player uses</a></li>
 </ul>
 </li>
-<li><a href="#creatures">Creatures</a><ul>
-<li><a href="#combat-phases-and-reinforcements">Combat phases and reinforcements</a></li>
-<li><a href="#boss-phases">Boss phases</a></li>
-<li><a href="#encounter-waves">Encounter waves</a></li>
-<li><a href="#mixr-defense">MIX.R defense</a></li>
-</ul>
-</li>
+<li><a href="#creatures">Creatures</a></li>
 <li><a href="#scanner-and-pickup-banners">Scanner and pickup banners</a></li>
 <li><a href="#text-on-a-model">Text on a model</a></li>
 <li><a href="#keys">Keys</a></li>

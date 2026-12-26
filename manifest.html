@@ -11,7 +11,6 @@
 <div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Reference topics"><details open><summary>Framework</summary><ul><li><a href="reference.html">Reference</a></li><li><a href="how-it-works.html">What Amber Framework does</a></li><li><a href="manifest.html" aria-current="page">Manifest reference</a></li><li><a href="scripting.html">Scripting</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="models.html">Models</a></li><li><a href="game-data.html">Game data</a></li><li><a href="native-mods.html">Game files, DLL and UE4SS mods</a></li><li><a href="converting.html">Converting old mods</a></li></ul></details><details><summary>Game data fields</summary><ul><li><a href="item-fields.html">Item fields</a></li><li><a href="native-item-fields.html">Native item fields</a></li><li><a href="native-recipe-fields.html">Native recipe fields</a></li><li><a href="native-building-fields.html">Native building fields</a></li><li><a href="native-creature-fields.html">Native creature-row fields</a></li><li><a href="native-attack-fields.html">Native attack fields</a></li><li><a href="native-effect-fields.html">Native status-effect fields</a></li><li><a href="native-mutation-fields.html">Native mutation fields</a></li><li><a href="native-quest-fields.html">Native quest fields</a></li><li><a href="native-values.html">Native values</a></li></ul></details></nav></details><main><p class="section-name">Framework</p><article><h1 id="manifest-reference">Manifest reference</h1>
 <p>The manifest is <code>content/main.lua</code>. It describes what a mod adds and changes. A mod may split it over several <code>.lua</code> files in <code>content/</code>. They are merged in file name order. Files in <code>content/scripts/</code> are gameplay scripts (<a href="scripting.html">Scripting</a>)</p>
 <p>Row and field names come from the game. Look them up in the <a href="game-data.html">game data export</a></p>
-<p><strong>0.3.0</strong> adds <a href="#mutations">recipe rewards for mutations</a>, <a href="#storage">storage options</a> and <a href="scripting.html#mixr-defense">MIX.R defenses</a></p>
 <p><strong>0.2.9</strong> covers mutation ordering, saved loadouts, stat filters, sign sets and row names containing <code>+</code></p>
 <h2 id="contents">Contents</h2>
 <ul>
@@ -934,14 +933,10 @@
 </tr>
 <tr>
 <td><code>tiers</code></td>
-<td>Each tier has an increasing counter value (<code>at</code>), a name (<code>text</code>), a goal (<code>description</code>) and a reward. Use <code>effects</code> for full rows of <code>Table_StatusEffects</code>, <code>recipes</code> for crafting recipes, or both</td>
+<td>Each tier: <code>at</code>, the counter value that unlocks it, higher than the tier before; <code>text</code>, its line in the list; <code>description</code>, the goal shown until it is reached; <code>effects</code>, full rows of <code>Table_StatusEffects</code> it gives</td>
 </tr>
 </tbody>
 </table>
-<p>In 0.3.0 a tier can unlock a recipe. If your mod adds a recipe named <code>Dressing</code>, this tier unlocks it when the counter reaches three</p>
-<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;medic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;reward&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">recipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;Dressing&quot;</span><span class="p">}},</span></span>
-</code></pre></div>
-<p>Use the short name for a recipe defined in the same mod or the full row name for an existing recipe</p>
 <p><code>before</code> or <code>after</code> takes another mutation's full row name in the same tab. For the Sickle Master example in <a href="#stats">stats</a>, a mod with the namespace <code>SickleTest</code> can use this <a href="#order">order</a> entry instead of the inline <code>before</code> field</p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
 <span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PerksTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SickleTest_Master&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;KillFists&quot;</span><span class="p">},</span></span>
@@ -979,52 +974,6 @@
 </tr>
 </tbody>
 </table>
-<p>In 0.3.0 the same options work in <code>storage</code> on a custom building. This chest keeps food fresh and stays out of nearby crafting and mass deposits</p>
-<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
-<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">building</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;StorageBig&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">53</span><span class="p">,</span><span class="w"> </span><span class="nv">suspendSpoiling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></span>
-<span class="code-line"><span class="w">        </span><span class="nv">nearbyCrafting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nv">massDeposit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span></span>
-<span class="code-line"><span class="p">}</span></span>
-</code></pre></div>
-<p>Each switch takes <code>true</code> or <code>false</code>. Omitted switches keep the game's defaults</p>
-<table>
-<thead>
-<tr>
-<th>Switch</th>
-<th>What it controls</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>massDeposit</code></td>
-<td>Whether a mass deposit can put items in this chest</td>
-</tr>
-<tr>
-<td><code>nearbyCrafting</code></td>
-<td>Whether nearby crafting can use its contents</td>
-</tr>
-<tr>
-<td><code>suspendSpoiling</code></td>
-<td>Whether spoil timers stop inside the chest</td>
-</tr>
-<tr>
-<td><code>stacking</code></td>
-<td>Whether items can stack</td>
-</tr>
-<tr>
-<td><code>hauledItems</code></td>
-<td>Lets players store and retrieve carried items such as grass planks in a storage chest</td>
-</tr>
-<tr>
-<td><code>exposedToAI</code></td>
-<td>Whether AI can see this inventory</td>
-</tr>
-<tr>
-<td><code>allowAdding</code></td>
-<td>Whether the inventory accepts new items</td>
-</tr>
-</tbody>
-</table>
-<p>With <code>hauledItems = true</code>, face the chest while carrying planks. Press the drop button to store one or hold it to store all that fit. Open the chest to retrieve a plank. <strong>Take All</strong> puts as many planks as you can carry on your shoulders and leaves the rest in the chest. Ordinary items still go into your backpack</p>
 <p>When two mods size the same chest, the later one in load order is used. The size applies to new chests and to chests already built, including chests loaded from a save. If the size goes down again, for example when the mod is removed, a chest keeps the items past the new size in the save, but has more items than slots. Empty the extra slots before lowering a size. A row that also has a <a href="#skins">skin</a> is different: only chests built from then on get the size and chests already built keep theirs. Tutorial: <a href="tutorial-storage.html">Storage chests</a></p>
 <h2 id="windows">windows</h2>
 <p>The look of the game's window of a building: chests, production stations such as the Oven, and crafting stations such as the workbench. The game still runs the window, so slots, buttons and saving work as in the game</p>
@@ -1184,8 +1133,6 @@
 <p>Each name is a gameplay tag <code>KeyItem.&lt;name&gt;</code>. <code>gameplayTags = {"MyMod.Stunned"}</code> registers other tags. Tags are registered once per game start. Players in one multiplayer session need the same mods. Tutorial: <a href="tutorial-data.html">Data menu</a></p>
 <h2 id="world">world</h2>
 <p>Items, game objects and creatures placed once per saved world</p>
-<p>Give a placement a unique <code>id</code> such as <code>"GardenChest"</code> to keep the same save key when you edit its coordinates. This leaves existing objects in place. Changing the ID or adding one to an existing placement creates a new key</p>
-<p>In 0.3.0 Amber completes construction before recording a placed building. If a group of creatures only partly spawns, Amber records the successful ones and resumes with the first missing creature on retry</p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="nv">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
 <span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ArsenalWeapons_Rifle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114700</span><span class="p">,</span><span class="w"> </span><span class="mi">121850</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
 <span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Ingot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">-</span><span class="mi">114600</span><span class="p">,</span><span class="w"> </span><span class="mi">121950</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2680</span><span class="p">}},</span></span>
@@ -1214,7 +1161,7 @@
 </tr>
 <tr>
 <td><code>actor</code></td>
-<td>Instead of <code>item</code>: a game Blueprint class (<code>/Game/....BP_X_C</code>) placed once, such as a mushroom or a pickup. Choose a class with native save support if it should survive a reload</td>
+<td>Instead of <code>item</code>: a game Blueprint class (<code>/Game/....BP_X_C</code>) placed once, such as a mushroom or a pickup. The game saves it with what happens to it</td>
 </tr>
 <tr>
 <td><code>rotate</code></td>
