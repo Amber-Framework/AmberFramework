@@ -171,6 +171,51 @@ For a specific layer use `{"Roughness": {"value": 0.5, "layer": 0}}` inside `tex
 
 Texture values use linear 8-bit channels, so 0.5 becomes 128 out of 255. Keep a texture path for normal maps. If the parent exposes a separate roughness texture or scalar, the kit uses that parameter first. Use `scalars` for values outside the texture range
 
+### Worn armor
+
+**Requires Amber Modder Kit 0.3.0 or later**
+
+The Clover helmet, chest piece and leggings share one equipped class in the game. Give each piece its own item row and model. The kit reads the slot from the template and creates the matching appearance when you cook the mod
+
+| Template | Slot | Appearance |
+| --- | --- | --- |
+| `HeadClover` | Head | `HeadAppearance` |
+| `ChestClover` | Chest | `ChestAppearance` |
+| `LegsClover` | Legs | `LegsAppearance` |
+
+This example uses the mod ID `LeafSet`. Put three FBX files skinned to the game’s armor skeleton in `SourceArt` and save the following as `SourceArt/assets.json`. Replace `LeafSet` in both files if your mod has a different ID
+
+```json
+{
+  "destination": "/Game/Mods/LeafSet",
+  "assets": [
+    {"type": "skeletalmesh", "source": "SourceArt/SK_LeafHead.fbx", "folder": "Meshes", "name": "SK_LeafHead"},
+    {"type": "skeletalmesh", "source": "SourceArt/SK_LeafChest.fbx", "folder": "Meshes", "name": "SK_LeafChest"},
+    {"type": "skeletalmesh", "source": "SourceArt/SK_LeafLegs.fbx", "folder": "Meshes", "name": "SK_LeafLegs"},
+    {"type": "item", "name": "LeafHead", "template": "HeadClover", "equipped": {"skeletal": "Meshes/SK_LeafHead"}, "world": false},
+    {"type": "item", "name": "LeafChest", "template": "ChestClover", "equipped": {"skeletal": "Meshes/SK_LeafChest"}, "world": false},
+    {"type": "item", "name": "LeafLegs", "template": "LegsClover", "equipped": {"skeletal": "Meshes/SK_LeafLegs"}, "world": false}
+  ]
+}
+```
+
+Save the matching item definitions in `content/main.lua`. If you already have a manifest, add the three rows to its `items` list
+
+```lua
+return {
+    id = "LeafSet",
+    items = {
+        {name = "LeafHead", template = "HeadClover", model = "LeafHead"},
+        {name = "LeafChest", template = "ChestClover", model = "LeafChest"},
+        {name = "LeafLegs", template = "LegsClover", model = "LeafLegs"}
+    }
+}
+```
+
+Leave out `attach` so the kit uses the character’s armor slots. Set materials by slot name on each `skeletalmesh` entry
+
+Each piece keeps the Clover model when dropped. For a custom dropped helmet, import a static mesh and replace `"world": false` with `"world": {"mesh": "Meshes/SM_LeafHead"}` on the `LeafHead` item
+
 ### Inspect actors
 
 An item can use different actors on the ground and in its preview. Add `inspect` to its model entry:
