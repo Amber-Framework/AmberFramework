@@ -81,6 +81,14 @@
 <td>Skeleton asset path, relative to <code>destination</code> or a full <code>/Game</code> path. A <code>skeletalmesh</code> entry can reuse an authored mod skeleton and retain its sockets. List that skeleton as an <code>asset</code> entry. Animation entries include their referenced mod skeleton automatically</td>
 </tr>
 <tr>
+<td><code>postProcess</code></td>
+<td>Animation Blueprint path on a <code>skeletalmesh</code>. The <a href="#dual-daggers">dual daggers</a> use it to follow both hands</td>
+</tr>
+<tr>
+<td><code>physicsAsset</code></td>
+<td>Set to <code>&quot;generate&quot;</code> on a <code>skeletalmesh</code> to build physics bodies from the mesh. They also help the game determine when the moving mesh is visible</td>
+</tr>
+<tr>
 <td><code>additive</code></td>
 <td>On an <code>animation</code> entry, <code>true</code> imports a local-space additive clip relative to the skeleton's reference pose. Bones that do not move add no change to the underlying game pose</td>
 </tr>
@@ -228,7 +236,33 @@
 </tr>
 </tbody>
 </table>
-<p>A skeletal or poseable model, or one with <code>attach</code>, is a component of its own named <code>Model</code>. Without <code>attach</code>, equipped models empty the template's mesh, while dropped models keep it hidden for the game's item physics and collision</p>
+<p>To replace a skeletal weapon directly, use <code>skeletal</code> without <code>attach</code>. The weapon keeps its inherited skeletal component. An attached or poseable model gets a separate component named <code>Model</code></p>
+<h3 id="dual-daggers">Dual daggers</h3>
+<p>In the updated 0.3.0 preview kit, import both blades as one skeletal mesh. Keep the original bone hierarchy and weight each blade to its own weapon bone, <code>l_weapon_NSK</code> or <code>r_weapon_NSK</code>. The kit does not rig an unskinned model</p>
+<p>Add these two entries to the <code>assets</code> list in <code>SourceArt/assets.json</code>. Replace the material path with your own</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">[</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SK_Pair.fbx&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">   </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_Pair&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Pair&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DaggersWeaverFang&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">   </span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_Pair&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;material&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials/MI_Pair&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;world&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span></span>
+<span class="code-line"><span class="p">]</span></span>
+</code></pre></div>
+<p>Use <code>{name = &quot;Pair&quot;, template = &quot;DaggersWeaverFang&quot;, model = &quot;Pair&quot;}</code> in the manifest's <code>items</code> list. Keep <code>&quot;world&quot;: false</code> to use the original dropped model or set <code>&quot;world&quot;: {&quot;mesh&quot;: &quot;Meshes/SM_Pair&quot;}</code> to use a separate static mesh</p>
+<p>Leave out <code>attach</code> and <code>hide</code> when replacing the blades. The kit reads the equipped template and supplies the game's dual-wield skeleton, the animation Blueprint and a physics asset. A different skeleton or a custom animation keeps its own setup</p>
+<p>If you use an earlier 0.3.0 kit with skeletal weapon support, add the following fields to the <code>skeletalmesh</code> entry and cook again. Check <code>postProcess</code> if the blades stay still during a swing and <code>physicsAsset</code> if they disappear in first person</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Items/Equipable/Equipable/Weapons/DualDagger/SK_DualHandedWeapons_Skeleton&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;postProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Items/Equipable/Equipable/Weapons/DualDagger/ABP_DualHandedWeapons_PP&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;physicsAsset&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;generate&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;fallbackMaterial&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial&quot;</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<h3 id="inherited-texture-masks">Inherited texture masks</h3>
+<p>A material inherits every texture you leave out. To check a dark patch on a model, change one mask at a time and compare the same view in the same light</p>
+<p>In the updated 0.3.0 preview kit, use this on a <code>material</code> entry to turn off the parent's Fresnel mask</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;FresnelMask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">}}</span></span>
+</code></pre></div>
+<p><code>&quot;None&quot;</code> binds a black texture to parameters ending in <code>Mask</code> and to <code>Emissive Texture</code>. It sets the RGB channels to zero. The parent material still controls how it uses those channels. For a specific layer use <code>{&quot;path&quot;: &quot;None&quot;, &quot;layer&quot;: 0}</code>. In earlier kits use <code>&quot;/Engine/EngineResources/Black.Black&quot;</code> in place of <code>&quot;None&quot;</code></p>
 <h3 id="inspect-actors">Inspect actors</h3>
 <p>An item can use different actors on the ground and in its preview. Add <code>inspect</code> to its model entry:</p>
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_Charm&quot;</span><span class="p">,</span></span>
@@ -410,6 +444,8 @@
 </ul>
 </li>
 <li><a href="#item-entry">Item entry</a><ul>
+<li><a href="#dual-daggers">Dual daggers</a></li>
+<li><a href="#inherited-texture-masks">Inherited texture masks</a></li>
 <li><a href="#inspect-actors">Inspect actors</a></li>
 </ul>
 </li>
