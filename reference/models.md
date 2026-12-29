@@ -47,6 +47,8 @@ items = {
 | `gameMesh` | An editor stand-in at the `path` of an existing game mesh. The game supplies the real mesh at runtime. `kind` defaults to `static`, optional `source` supplies an FBX preview, and `slots` lists a skeletal stand-in's material-slot names. Item and creature entries set the type and slots automatically when referencing a game mesh |
 | `gameAsset` | An entry type that creates an editor stand-in for a referenced game asset. Its `path` points outside `/Game/Mods`, and it is not shipped |
 | `skeleton` | Skeleton asset path, relative to `destination` or a full `/Game` path. A `skeletalmesh` entry can reuse an authored mod skeleton and retain its sockets. List that skeleton as an `asset` entry. Animation entries include their referenced mod skeleton automatically |
+| `postProcess` | Animation Blueprint path on a `skeletalmesh`. The [dual daggers](#dual-daggers) use it to follow both hands |
+| `physicsAsset` | Set to `"generate"` on a `skeletalmesh` to build physics bodies from the mesh. They also help the game determine when the moving mesh is visible |
 | `additive` | On an `animation` entry, `true` imports a local-space additive clip relative to the skeleton's reference pose. Bones that do not move add no change to the underlying game pose |
 | `rootMotion` | On an `animation` entry, `true` enables Unreal's **Enable Root Motion** setting. A montage can use the movement of the root bone to move the character |
 | `collision` | On a `staticmesh` entry, `"auto"` generates simple collision, `"custom"` imports collision shapes from the source file, and `"complex"` uses the mesh triangles for both simple and complex collision. Use `"complex"` on stationary surfaces where a convex shape would cover an opening or depression. For a decorative mesh without collision shapes, use `"none"` |
@@ -93,7 +95,49 @@ Placement keys:
 | `attach` | Template component the model is attached to, for example `SkeletalMesh` of a ranged weapon. Without it a static mesh replaces the template's mesh |
 | `hide` | Template components to hide. A hidden skeletal mesh keeps its sockets for aiming and firing |
 
-A skeletal or poseable model, or one with `attach`, is a component of its own named `Model`. Without `attach`, equipped models empty the template's mesh, while dropped models keep it hidden for the game's item physics and collision
+To replace a skeletal weapon directly, use `skeletal` without `attach`. The weapon keeps its inherited skeletal component. An attached or poseable model gets a separate component named `Model`
+
+### Dual daggers
+
+In the updated 0.3.0 preview kit, import both blades as one skeletal mesh. Keep the original bone hierarchy and weight each blade to its own weapon bone, `l_weapon_NSK` or `r_weapon_NSK`. The kit does not rig an unskinned model
+
+Add these two entries to the `assets` list in `SourceArt/assets.json`. Replace the material path with your own
+
+```json
+[
+  {"type": "skeletalmesh", "source": "SourceArt/SK_Pair.fbx",
+   "folder": "Meshes", "name": "SK_Pair"},
+  {"type": "item", "name": "Pair", "template": "DaggersWeaverFang",
+   "skeletal": "Meshes/SK_Pair", "material": "Materials/MI_Pair", "world": false}
+]
+```
+
+Use `{name = "Pair", template = "DaggersWeaverFang", model = "Pair"}` in the manifest's `items` list. Keep `"world": false` to use the original dropped model or set `"world": {"mesh": "Meshes/SM_Pair"}` to use a separate static mesh
+
+Leave out `attach` and `hide` when replacing the blades. The kit reads the equipped template and supplies the game's dual-wield skeleton, the animation Blueprint and a physics asset. A different skeleton or a custom animation keeps its own setup
+
+If you use an earlier 0.3.0 kit with skeletal weapon support, add the following fields to the `skeletalmesh` entry and cook again. Check `postProcess` if the blades stay still during a swing and `physicsAsset` if they disappear in first person
+
+```json
+{
+  "skeleton": "/Game/_Augusta/Art/Items/Equipable/Equipable/Weapons/DualDagger/SK_DualHandedWeapons_Skeleton",
+  "postProcess": "/Game/_Augusta/Art/Items/Equipable/Equipable/Weapons/DualDagger/ABP_DualHandedWeapons_PP",
+  "physicsAsset": "generate",
+  "fallbackMaterial": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"
+}
+```
+
+### Inherited texture masks
+
+A material inherits every texture you leave out. To check a dark patch on a model, change one mask at a time and compare the same view in the same light
+
+In the updated 0.3.0 preview kit, use this on a `material` entry to turn off the parent's Fresnel mask
+
+```json
+{"textures": {"FresnelMask": "None"}}
+```
+
+`"None"` binds a black texture to parameters ending in `Mask` and to `Emissive Texture`. It sets the RGB channels to zero. The parent material still controls how it uses those channels. For a specific layer use `{"path": "None", "layer": 0}`. In earlier kits use `"/Engine/EngineResources/Black.Black"` in place of `"None"`
 
 ### Inspect actors
 
