@@ -139,6 +139,38 @@ In the updated 0.3.0 preview kit, use this on a `material` entry to turn off the
 
 `"None"` binds a black texture to parameters ending in `Mask` and to `Emissive Texture`. It sets the RGB channels to zero. The parent material still controls how it uses those channels. For a specific layer use `{"path": "None", "layer": 0}`. In earlier kits use `"/Engine/EngineResources/Black.Black"` in place of `"None"`
 
+### Numeric texture values
+
+In the updated 0.3.0 preview kit, a number from 0 to 1 can replace a texture path on a `material` entry in `SourceArt/assets.json`. Use 0 for black, 1 for white or a fraction for a shade of gray. Leave out a parameter to inherit it
+
+For example, this changes the roughness of the Weaver Fang daggers and turns off the Fresnel mask
+
+```json
+{
+  "type": "material",
+  "folder": "Materials",
+  "name": "MI_Pair",
+  "parent": "/Game/_Augusta/Art/Items/Weapons/Dagger_Fang_Weaver/Texture/MI_Weapon_Dagger_Fang_Weaver_Equip.MI_Weapon_Dagger_Fang_Weaver_Equip",
+  "textures": {"Roughness": 0.5, "FresnelMask": 0}
+}
+```
+
+The parent packs roughness into red, metallic into green and ambient occlusion into blue on a single `RMA` texture. The kit replaces red and keeps the other channels. To use your own map as the starting point, include its path alongside the number
+
+```json
+{"textures": {"RMA": "Textures/T_Pair_RMA", "Metallic": 1}}
+```
+
+Changing part of a packed map keeps a full-sized copy in the mod. For a uniform surface, set all three channels together and leave out the map path. The kit then needs only a 4×4 texture
+
+```json
+{"textures": {"Roughness": 0.5, "Metallic": 0, "AmbientOcclusion": 1}}
+```
+
+For a specific layer use `{"Roughness": {"value": 0.5, "layer": 0}}` inside `textures`. The kit picks the layer automatically when there is only one match
+
+Texture values use linear 8-bit channels, so 0.5 becomes 128 out of 255. Keep a texture path for normal maps. If the parent exposes a separate roughness texture or scalar, the kit uses that parameter first. Use `scalars` for values outside the texture range
+
 ### Inspect actors
 
 An item can use different actors on the ground and in its preview. Add `inspect` to its model entry:
@@ -199,7 +231,7 @@ A `material` entry is an instance of a game material with the mod's textures, so
 | Key | Meaning |
 | --- | --- |
 | `parent` | Object path of a game material. The paintball gun material suits most props and hand-held items |
-| `textures` | `{"Parameter": texture path}`. The paintball material uses `Albedo`, `Normal`, `RMA` (roughness, metallic, ambient occlusion), `Emissive Texture`, `FresnelMask` and `SSSMask` |
+| `textures` | Texture paths or [numeric values](#numeric-texture-values). The paintball material uses `Albedo`, `Normal`, `RMA` (roughness, metallic, ambient occlusion), `Emissive Texture`, `FresnelMask` and `SSSMask` |
 | `vectors` | `{"Parameter": [r, g, b, a]}`. `Emissive Color` above 1 makes the glow brighter |
 | `scalars` | `{"Parameter": number}` |
 
