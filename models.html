@@ -263,6 +263,25 @@
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;FresnelMask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="p">}}</span></span>
 </code></pre></div>
 <p><code>&quot;None&quot;</code> binds a black texture to parameters ending in <code>Mask</code> and to <code>Emissive Texture</code>. It sets the RGB channels to zero. The parent material still controls how it uses those channels. For a specific layer use <code>{&quot;path&quot;: &quot;None&quot;, &quot;layer&quot;: 0}</code>. In earlier kits use <code>&quot;/Engine/EngineResources/Black.Black&quot;</code> in place of <code>&quot;None&quot;</code></p>
+<h3 id="numeric-texture-values">Numeric texture values</h3>
+<p>In the updated 0.3.0 preview kit, a number from 0 to 1 can replace a texture path on a <code>material</code> entry in <code>SourceArt/assets.json</code>. Use 0 for black, 1 for white or a fraction for a shade of gray. Leave out a parameter to inherit it</p>
+<p>For example, this changes the roughness of the Weaver Fang daggers and turns off the Fresnel mask</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;material&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MI_Pair&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;parent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Items/Weapons/Dagger_Fang_Weaver/Texture/MI_Weapon_Dagger_Fang_Weaver_Equip.MI_Weapon_Dagger_Fang_Weaver_Equip&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Roughness&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;FresnelMask&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The parent packs roughness into red, metallic into green and ambient occlusion into blue on a single <code>RMA</code> texture. The kit replaces red and keeps the other channels. To use your own map as the starting point, include its path alongside the number</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;RMA&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures/T_Pair_RMA&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Metallic&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}}</span></span>
+</code></pre></div>
+<p>Changing part of a packed map keeps a full-sized copy in the mod. For a uniform surface, set all three channels together and leave out the map path. The kit then needs only a 4×4 texture</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Roughness&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Metallic&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;AmbientOcclusion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}}</span></span>
+</code></pre></div>
+<p>For a specific layer use <code>{&quot;Roughness&quot;: {&quot;value&quot;: 0.5, &quot;layer&quot;: 0}}</code> inside <code>textures</code>. The kit picks the layer automatically when there is only one match</p>
+<p>Texture values use linear 8-bit channels, so 0.5 becomes 128 out of 255. Keep a texture path for normal maps. If the parent exposes a separate roughness texture or scalar, the kit uses that parameter first. Use <code>scalars</code> for values outside the texture range</p>
 <h3 id="inspect-actors">Inspect actors</h3>
 <p>An item can use different actors on the ground and in its preview. Add <code>inspect</code> to its model entry:</p>
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_Charm&quot;</span><span class="p">,</span></span>
@@ -377,7 +396,7 @@
 </tr>
 <tr>
 <td><code>textures</code></td>
-<td><code>{"Parameter": texture path}</code>. The paintball material uses <code>Albedo</code>, <code>Normal</code>, <code>RMA</code> (roughness, metallic, ambient occlusion), <code>Emissive Texture</code>, <code>FresnelMask</code> and <code>SSSMask</code></td>
+<td>Texture paths or <a href="#numeric-texture-values">numeric values</a>. The paintball material uses <code>Albedo</code>, <code>Normal</code>, <code>RMA</code> (roughness, metallic, ambient occlusion), <code>Emissive Texture</code>, <code>FresnelMask</code> and <code>SSSMask</code></td>
 </tr>
 <tr>
 <td><code>vectors</code></td>
@@ -446,6 +465,7 @@
 <li><a href="#item-entry">Item entry</a><ul>
 <li><a href="#dual-daggers">Dual daggers</a></li>
 <li><a href="#inherited-texture-masks">Inherited texture masks</a></li>
+<li><a href="#numeric-texture-values">Numeric texture values</a></li>
 <li><a href="#inspect-actors">Inspect actors</a></li>
 </ul>
 </li>
