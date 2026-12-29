@@ -282,6 +282,60 @@
 </code></pre></div>
 <p>For a specific layer use <code>{&quot;Roughness&quot;: {&quot;value&quot;: 0.5, &quot;layer&quot;: 0}}</code> inside <code>textures</code>. The kit picks the layer automatically when there is only one match</p>
 <p>Texture values use linear 8-bit channels, so 0.5 becomes 128 out of 255. Keep a texture path for normal maps. If the parent exposes a separate roughness texture or scalar, the kit uses that parameter first. Use <code>scalars</code> for values outside the texture range</p>
+<h3 id="worn-armor">Worn armor</h3>
+<p><strong>Requires Amber Modder Kit 0.3.0 or later</strong></p>
+<p>The Clover helmet, chest piece and leggings share one equipped class in the game. Give each piece its own item row and model. The kit reads the slot from the template and creates the matching appearance when you cook the mod</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Slot</th>
+<th>Appearance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HeadClover</code></td>
+<td>Head</td>
+<td><code>HeadAppearance</code></td>
+</tr>
+<tr>
+<td><code>ChestClover</code></td>
+<td>Chest</td>
+<td><code>ChestAppearance</code></td>
+</tr>
+<tr>
+<td><code>LegsClover</code></td>
+<td>Legs</td>
+<td><code>LegsAppearance</code></td>
+</tr>
+</tbody>
+</table>
+<p>This example uses the mod ID <code>LeafSet</code>. Put three FBX files skinned to the game’s armor skeleton in <code>SourceArt</code> and save the following as <code>SourceArt/assets.json</code>. Replace <code>LeafSet</code> in both files if your mod has a different ID</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;destination&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/LeafSet&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SK_LeafHead.fbx&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_LeafHead&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SK_LeafChest.fbx&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_LeafChest&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SK_LeafLegs.fbx&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_LeafLegs&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LeafHead&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HeadClover&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_LeafHead&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;world&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LeafChest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ChestClover&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_LeafChest&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;world&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LeafLegs&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LegsClover&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_LeafLegs&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;world&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">  </span><span class="p">]</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Save the matching item definitions in <code>content/main.lua</code>. If you already have a manifest, add the three rows to its <code>items</code> list</p>
+<div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafSet&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">    </span><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafHead&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;HeadClover&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafHead&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafChest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ChestClover&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafChest&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">        </span><span class="p">{</span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafLegs&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LegsClover&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafLegs&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="w">    </span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>Leave out <code>attach</code> so the kit uses the character’s armor slots. Set materials by slot name on each <code>skeletalmesh</code> entry</p>
+<p>Each piece keeps the Clover model when dropped. For a custom dropped helmet, import a static mesh and replace <code>&quot;world&quot;: false</code> with <code>&quot;world&quot;: {&quot;mesh&quot;: &quot;Meshes/SM_LeafHead&quot;}</code> on the <code>LeafHead</code> item</p>
 <h3 id="inspect-actors">Inspect actors</h3>
 <p>An item can use different actors on the ground and in its preview. Add <code>inspect</code> to its model entry:</p>
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_Charm&quot;</span><span class="p">,</span></span>
@@ -466,6 +520,7 @@
 <li><a href="#dual-daggers">Dual daggers</a></li>
 <li><a href="#inherited-texture-masks">Inherited texture masks</a></li>
 <li><a href="#numeric-texture-values">Numeric texture values</a></li>
+<li><a href="#worn-armor">Worn armor</a></li>
 <li><a href="#inspect-actors">Inspect actors</a></li>
 </ul>
 </li>
