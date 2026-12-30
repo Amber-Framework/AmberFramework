@@ -48,7 +48,7 @@ items = {
 | `gameAsset` | An entry type that creates an editor stand-in for a referenced game asset. Its `path` points outside `/Game/Mods`, and it is not shipped |
 | `skeleton` | Skeleton asset path, relative to `destination` or a full `/Game` path. A `skeletalmesh` entry can reuse an authored mod skeleton and retain its sockets. List that skeleton as an `asset` entry. Animation entries include their referenced mod skeleton automatically |
 | `postProcess` | Animation Blueprint path on a `skeletalmesh`. The [dual daggers](#dual-daggers) use it to follow both hands |
-| `physicsAsset` | Set to `"generate"` on a `skeletalmesh` to build physics bodies from the mesh. They also help the game determine when the moving mesh is visible |
+| `physicsAsset` | Set to `"generate"` on a `skeletalmesh` to build physics bodies from the mesh. They also help the game determine when the moving mesh is visible. A full game path uses the bodies and constraints from an existing [physics asset](#armor-with-moving-cloth) |
 | `additive` | On an `animation` entry, `true` imports a local-space additive clip relative to the skeleton's reference pose. Bones that do not move add no change to the underlying game pose |
 | `rootMotion` | On an `animation` entry, `true` enables Unreal's **Enable Root Motion** setting. A montage can use the movement of the root bone to move the character |
 | `collision` | On a `staticmesh` entry, `"auto"` generates simple collision, `"custom"` imports collision shapes from the source file, and `"complex"` uses the mesh triangles for both simple and complex collision. Use `"complex"` on stationary surfaces where a convex shape would cover an opening or depression. For a decorative mesh without collision shapes, use `"none"` |
@@ -187,7 +187,7 @@ In this example, the `LeafSet` helmet inherits its slot from `HeadClover`. When 
 
 **`SourceArt/assets.json`**
 
-Each FBX file in `SourceArt` contains one mesh skinned to the game’s armor skeleton. You can specify materials by slot name in each `skeletalmesh` entry. The example leaves out `attach` because the character already has a slot for each piece
+Each FBX file in `SourceArt` contains one mesh skinned to the game’s armor skeleton. The [armor materials example](#armor-materials) shows how to assign materials in slot order. The example leaves out `attach` because the character already has a slot for each piece
 
 ```json
 {
@@ -219,6 +219,69 @@ return {
     }
 }
 ```
+
+If the import stops at `Root_NSK`, see [Armor fails to import](../troubleshooting/trouble-models.md#armor-fails-to-import)
+
+### Armor materials
+
+The 0.3.0 kit reads an armor item's `materials` list in the same order as the slots in Unreal. This helmet uses `MI_Shell` in slot 0 and `MI_Trim` in slot 1
+
+```json
+{
+  "type": "item",
+  "name": "LeafHead",
+  "template": "HeadClover",
+  "equipped": {"skeletal": "Meshes/SK_LeafHead"},
+  "materials": ["Materials/MI_Shell", "Materials/MI_Trim"],
+  "world": false
+}
+```
+
+For a single slot, `"material": "Materials/MI_Shell"` sets slot 0. Any remaining slots keep their mesh materials. When the dropped item has its own model, the list inside `equipped` applies only to the worn piece
+
+The `skeletalmesh` import also accepts a list or a map of slot names to paths. For example, `"materials": {"Trim": "Materials/MI_Gold"}` changes only the slot named `Trim`. Two armor items can share one FBX and use different lists. The kit cooks a separate mesh for each distinct set of materials
+
+### Armor with moving cloth
+
+The cloth on the Fighter Armor uses a chain of bones. The post-process Blueprint copies the player’s pose, then the physics asset controls how each section of cloth moves. With `"physicsAsset": "generate"` the editor builds new bodies from the mesh and the cloth can stay rigid
+
+For a chest piece skinned to the Fighter Armor bones, the `skeletalmesh` entry in `SourceArt/assets.json` can use all three game assets together. Game paths in `physicsAsset` require version 0.3.0
+
+```json
+{
+  "type": "skeletalmesh",
+  "source": "SourceArt/SK_LeafChest.fbx",
+  "folder": "Meshes",
+  "name": "SK_LeafChest",
+  "skeleton": "/Game/_Augusta/Art/Characters/Player_Female03/Clothing/SK_Female_Teen_03_CustomArmor_Skeleton",
+  "postProcess": "/Game/_Augusta/Art/Characters/Player_Female03/Clothing/ABP_Female_Teen_03_CustomArmor_PostProcess",
+  "physicsAsset": "/Game/_Augusta/Art/Characters/Player_Female03/Clothing/SK_Female_Teen_03_FighterArmor_Physics"
+}
+```
+
+The cloth vertices need weights on the matching bones in the FBX. For example, the right rear panel uses the chain from `JNT_RearRunner_1_R` to `JNT_RearRunner_6_R`. The kit saves a reference to the game’s physics asset, so the mod only needs the mesh
+
+### Playgrounds placement
+
+In 0.3.0, `model` also sets `PlacementData.Actor` to the cooked world class when the template uses its world actor for Playgrounds. A dedicated placement class stays in place. The template still controls whether Playgrounds lists the item
+
+The item row has to match in the manifest and the cooked assets. If the manifest uses `exactName = true`, set `"exactName": true` on the matching `item` in `assets.json` too. If the model and item have different names, use `"row": "FullItemRowName"` instead. Cook the assets again after changing the row name
+
+### Rusty Spear bindings
+
+On `SM_Spear_Rust`, the second slot (index 1) uses `MI_Spear_Rust_02` for the loose fibers around the bindings. Keep the original first and third materials. With the 0.3.0 kit, cook this instance after importing your recolored texture as `Textures/T_Green`
+
+```json
+{
+  "type": "material",
+  "folder": "Materials",
+  "name": "MI_GreenBindings",
+  "parent": "/Game/Art/Items/Weapons/Spear_Rust/Textures/MI_Spear_Rust_02.MI_Spear_Rust_02",
+  "textures": {"Diffuse Color": "Textures/T_Green"}
+}
+```
+
+This keeps the original cutout. To change the outline too, put the new mask in the alpha channel of the color texture and add `"MaskTexture (sRGB)": "Textures/T_Green"` inside `textures`
 
 ### Inspect actors
 
