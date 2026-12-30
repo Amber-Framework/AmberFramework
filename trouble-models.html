@@ -9,6 +9,12 @@
 <div class="search"><input id="search" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
 </div></header>
 <div class="layout"><details class="topic-drawer" open><summary>Topics</summary><nav class="sidebar" aria-label="Help topics"><details open><summary>Troubleshooting</summary><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="trouble-launcher.html">Mod manager warnings</a></li><li><a href="trouble-playing.html">Playing</a></li><li><a href="trouble-crashes.html">Crashes</a></li><li><a href="trouble-game-data.html">Game data</a></li><li><a href="trouble-models.html" aria-current="page">Models</a></li><li><a href="trouble-buildings.html">Buildings</a></li><li><a href="trouble-scripts.html">Scripts</a></li><li><a href="trouble-text.html">Text and names</a></li><li><a href="trouble-console.html">Console and logs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="credits.html">Credits</a></li></ul></details></nav></details><main><p class="section-name">Troubleshooting</p><article><h1 id="models">Models</h1>
+<h2 id="armor-fails-to-import">Armor fails to import</h2>
+<p>Amber Modder Kit 0.3.0 checks the FBX before Unreal starts. The console and <code>Build/Logs/editor-import-&lt;mod&gt;.log</code> list the files that need attention. For a mod folder named <code>LeafSet</code>, the log is <code>editor-import-LeafSet.log</code></p>
+<p>If the log says Unreal imports <code>SK_Chest.001</code> as an extra root above <code>Root_NSK</code>, the extra name comes from the armature object in Blender. In the Outliner, rename that object to <code>Armature</code> and export it with the mesh. The bone names and vertex weights can stay as they are</p>
+<p>A missing skin binding means the exported FBX has no skin data for the armor. Check the Armature modifier on the mesh and include both the mesh and its rig in the export. Pieces that share a skeleton also need the same parent for each shared bone</p>
+<h2 id="a-material-appears-on-the-wrong-part-of-the-armor">A material appears on the wrong part of the armor</h2>
+<p>The first entry in <a href="models.html#armor-materials">armor materials</a> goes into slot 0. The second goes into slot 1. If only the trim needs a new material, the <code>skeletalmesh</code> entry can use <code>"materials": {"Trim": "Materials/MI_Gold"}</code> when the slot is named <code>Trim</code></p>
 <h2 id="the-model-is-in-the-wrong-place-in-the-hand">The model is in the wrong place in the hand</h2>
 <p>Turn on <strong>Developer mode</strong> in the mod manager's <strong>Settings</strong>, hold the item, open the pause menu and choose <strong>Item Placement</strong>. Adjust the model and select <strong>Save</strong>, then copy the saved values into the item entry in <code>SourceArt/assets.json</code>. See <a href="models.html#item-placement">Item Placement</a></p>
 <h2 id="the-model-is-invisible-or-grey">The model is invisible or grey</h2>
@@ -18,6 +24,8 @@
 </ul></article><nav class="neighbors" aria-label="Related pages"><div><span>Previous</span><a href="trouble-game-data.html">Game data</a></div><div><span>Next</span><a href="trouble-buildings.html">Buildings</a></div></nav></main><aside class="outline"><details class="page-outline" open><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#models">Models</a><ul>
+<li><a href="#armor-fails-to-import">Armor fails to import</a></li>
+<li><a href="#a-material-appears-on-the-wrong-part-of-the-armor">A material appears on the wrong part of the armor</a></li>
 <li><a href="#the-model-is-in-the-wrong-place-in-the-hand">The model is in the wrong place in the hand</a></li>
 <li><a href="#the-model-is-invisible-or-grey">The model is invisible or grey</a></li>
 </ul>

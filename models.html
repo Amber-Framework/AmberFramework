@@ -86,7 +86,7 @@
 </tr>
 <tr>
 <td><code>physicsAsset</code></td>
-<td>Set to <code>&quot;generate&quot;</code> on a <code>skeletalmesh</code> to build physics bodies from the mesh. They also help the game determine when the moving mesh is visible</td>
+<td>Set to <code>&quot;generate&quot;</code> on a <code>skeletalmesh</code> to build physics bodies from the mesh. They also help the game determine when the moving mesh is visible. A full game path uses the bodies and constraints from an existing <a href="#armor-with-moving-cloth">physics asset</a></td>
 </tr>
 <tr>
 <td><code>additive</code></td>
@@ -313,7 +313,7 @@
 </table>
 <p>In this example, the <code>LeafSet</code> helmet inherits its slot from <code>HeadClover</code>. When you cook the mod, the kit uses <code>SK_LeafHead</code> to create the helmet’s <code>HeadAppearance</code></p>
 <p><strong><code>SourceArt/assets.json</code></strong></p>
-<p>Each FBX file in <code>SourceArt</code> contains one mesh skinned to the game’s armor skeleton. You can specify materials by slot name in each <code>skeletalmesh</code> entry. The example leaves out <code>attach</code> because the character already has a slot for each piece</p>
+<p>Each FBX file in <code>SourceArt</code> contains one mesh skinned to the game’s armor skeleton. The <a href="#armor-materials">armor materials example</a> shows how to assign materials in slot order. The example leaves out <code>attach</code> because the character already has a slot for each piece</p>
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
 <span class="code-line"><span class="w">  </span><span class="nt">&quot;destination&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Mods/LeafSet&quot;</span><span class="p">,</span></span>
 <span class="code-line"><span class="w">  </span><span class="nt">&quot;assets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></span>
@@ -326,9 +326,9 @@
 <span class="code-line"><span class="w">  </span><span class="p">]</span></span>
 <span class="code-line"><span class="p">}</span></span>
 </code></pre></div>
-<p>With <code>&quot;world&quot;: false</code>, a dropped helmet looks like the original Clover helmet. If you also have a static mesh for the dropped helmet, the <code>LeafHead</code> entry can use <code>&quot;world&quot;: {&quot;mesh&quot;: &quot;Meshes/SM_LeafHead&quot;}</code></p>
+<p>With <code>"world": false</code>, a dropped helmet looks like the original Clover helmet. If you also have a static mesh for the dropped helmet, the <code>LeafHead</code> entry can use <code>"world": {"mesh": "Meshes/SM_LeafHead"}</code></p>
 <p><strong><code>content/main.lua</code></strong></p>
-<p>The mod ID <code>LeafSet</code> matches the folder name in <code>/Game/Mods/LeafSet</code>. In the helmet row, <code>model = &quot;LeafHead&quot;</code> refers to the <code>item</code> named <code>LeafHead</code> in <code>assets.json</code></p>
+<p>The mod ID <code>LeafSet</code> matches the folder name in <code>/Game/Mods/LeafSet</code>. In the helmet row, <code>model = "LeafHead"</code> refers to the <code>item</code> named <code>LeafHead</code> in <code>assets.json</code></p>
 <div class="code-block"><div class="code-tools"><span>Lua</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="kr">return</span><span class="w"> </span><span class="p">{</span></span>
 <span class="code-line"><span class="w">    </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;LeafSet&quot;</span><span class="p">,</span></span>
 <span class="code-line"><span class="w">    </span><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></span>
@@ -338,6 +338,48 @@
 <span class="code-line"><span class="w">    </span><span class="p">}</span></span>
 <span class="code-line"><span class="p">}</span></span>
 </code></pre></div>
+<p>If the import stops at <code>Root_NSK</code>, see <a href="trouble-models.html#armor-fails-to-import">Armor fails to import</a></p>
+<h3 id="armor-materials">Armor materials</h3>
+<p>The 0.3.0 kit reads an armor item's <code>materials</code> list in the same order as the slots in Unreal. This helmet uses <code>MI_Shell</code> in slot 0 and <code>MI_Trim</code> in slot 1</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LeafHead&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HeadClover&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;equipped&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;skeletal&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SK_LeafHead&quot;</span><span class="p">},</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;materials&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Materials/MI_Shell&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Materials/MI_Trim&quot;</span><span class="p">],</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;world&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>For a single slot, <code>"material": "Materials/MI_Shell"</code> sets slot 0. Any remaining slots keep their mesh materials. When the dropped item has its own model, the list inside <code>equipped</code> applies only to the worn piece</p>
+<p>The <code>skeletalmesh</code> import also accepts a list or a map of slot names to paths. For example, <code>"materials": {"Trim": "Materials/MI_Gold"}</code> changes only the slot named <code>Trim</code>. Two armor items can share one FBX and use different lists. The kit cooks a separate mesh for each distinct set of materials</p>
+<h3 id="armor-with-moving-cloth">Armor with moving cloth</h3>
+<p>The cloth on the Fighter Armor uses a chain of bones. The post-process Blueprint copies the player’s pose, then the physics asset controls how each section of cloth moves. With <code>"physicsAsset": "generate"</code> the editor builds new bodies from the mesh and the cloth can stay rigid</p>
+<p>For a chest piece skinned to the Fighter Armor bones, the <code>skeletalmesh</code> entry in <code>SourceArt/assets.json</code> can use all three game assets together. Game paths in <code>physicsAsset</code> require version 0.3.0</p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;skeletalmesh&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SourceArt/SK_LeafChest.fbx&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SK_LeafChest&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Characters/Player_Female03/Clothing/SK_Female_Teen_03_CustomArmor_Skeleton&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;postProcess&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Characters/Player_Female03/Clothing/ABP_Female_Teen_03_CustomArmor_PostProcess&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;physicsAsset&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/_Augusta/Art/Characters/Player_Female03/Clothing/SK_Female_Teen_03_FighterArmor_Physics&quot;</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>The cloth vertices need weights on the matching bones in the FBX. For example, the right rear panel uses the chain from <code>JNT_RearRunner_1_R</code> to <code>JNT_RearRunner_6_R</code>. The kit saves a reference to the game’s physics asset, so the mod only needs the mesh</p>
+<h3 id="playgrounds-placement">Playgrounds placement</h3>
+<p>In 0.3.0, <code>model</code> also sets <code>PlacementData.Actor</code> to the cooked world class when the template uses its world actor for Playgrounds. A dedicated placement class stays in place. The template still controls whether Playgrounds lists the item</p>
+<p>The item row has to match in the manifest and the cooked assets. If the manifest uses <code>exactName = true</code>, set <code>"exactName": true</code> on the matching <code>item</code> in <code>assets.json</code> too. If the model and item have different names, use <code>"row": "FullItemRowName"</code> instead. Cook the assets again after changing the row name</p>
+<h3 id="rusty-spear-bindings">Rusty Spear bindings</h3>
+<p>On <code>SM_Spear_Rust</code>, the second slot (index 1) uses <code>MI_Spear_Rust_02</code> for the loose fibers around the bindings. Keep the original first and third materials. With the 0.3.0 kit, cook this instance after importing your recolored texture as <code>Textures/T_Green</code></p>
+<div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;material&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;folder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Materials&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MI_GreenBindings&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;parent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/Game/Art/Items/Weapons/Spear_Rust/Textures/MI_Spear_Rust_02.MI_Spear_Rust_02&quot;</span><span class="p">,</span></span>
+<span class="code-line"><span class="w">  </span><span class="nt">&quot;textures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;Diffuse Color&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Textures/T_Green&quot;</span><span class="p">}</span></span>
+<span class="code-line"><span class="p">}</span></span>
+</code></pre></div>
+<p>This keeps the original cutout. To change the outline too, put the new mask in the alpha channel of the color texture and add <code>"MaskTexture (sRGB)": "Textures/T_Green"</code> inside <code>textures</code></p>
 <h3 id="inspect-actors">Inspect actors</h3>
 <p>An item can use different actors on the ground and in its preview. Add <code>inspect</code> to its model entry:</p>
 <div class="code-block"><div class="code-tools"><span>JSON</span><button type="button" data-copy-code>Copy</button></div><pre><code><span class="code-line"><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Charm&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;template&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AccessorySpeed&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Meshes/SM_Charm&quot;</span><span class="p">,</span></span>
@@ -523,6 +565,10 @@
 <li><a href="#inherited-texture-masks">Inherited texture masks</a></li>
 <li><a href="#numeric-texture-values">Numeric texture values</a></li>
 <li><a href="#worn-armor">Worn armor</a></li>
+<li><a href="#armor-materials">Armor materials</a></li>
+<li><a href="#armor-with-moving-cloth">Armor with moving cloth</a></li>
+<li><a href="#playgrounds-placement">Playgrounds placement</a></li>
+<li><a href="#rusty-spear-bindings">Rusty Spear bindings</a></li>
 <li><a href="#inspect-actors">Inspect actors</a></li>
 </ul>
 </li>
